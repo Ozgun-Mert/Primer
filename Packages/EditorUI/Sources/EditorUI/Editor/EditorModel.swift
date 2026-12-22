@@ -31,8 +31,20 @@ final class EditorModel {
     /// How far saving has got.
     private(set) var saving = SaveProgress.notStarted
 
+    /// The tool whose controls are open below the photo, or nil.
+    var openTool: EditorTool?
+
     /// True while the crop tool is open.
-    var isCropping = false
+    var isCropping: Bool {
+        openTool == .crop
+    }
+
+    /// Auto's correction, worked out once, so a second tap switches it back on at once.
+    var measuredAuto: AutoEdit?
+
+    /// The number of the newest preview asked for. An older preview that finishes later is
+    /// dropped, so the screen never jumps back while a slider moves.
+    @ObservationIgnored private var newestDrawing = 0
 
     /// What the crop tool needs: the whole photo and what Vision found in it.
     var cropSession = CropSession()
@@ -118,11 +130,27 @@ final class EditorModel {
 
     private func redraw() {
         keepForLater()
+        draw(history.current)
+    }
+
+    /// Draws a recipe for the screen, such as one with a slider that is still moving.
+    func draw(_ recipe: EditRecipe) {
+        newestDrawing += 1
+        let number = newestDrawing
         Task {
             let side = Self.previewSide
-            preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
+            let drawn = await renderer.preview(of: photo, with: recipe, longestSide: side)
+            guard number == newestDrawing else { return }
+            preview = drawn
         }
     }
+}
+
+/// The tools that open their controls below the photo.
+enum EditorTool {
+    case crop
+    case light
+    case filters
 }
 
 /// How far saving has got.

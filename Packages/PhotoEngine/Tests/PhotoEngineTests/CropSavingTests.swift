@@ -71,7 +71,7 @@ func croppedPhotoKeepsExactlyTheChosenPart(orientation: CGImagePropertyOrientati
         types.lazy.compactMap { CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, $0) }.first)
 
     let cut = try #require(
-        GainMapCrop.cropped(info, to: keptArea, scale: CGSize(width: 1, height: 1)))
+        GainMapCrop.fitted(info, turn: 0, area: keptArea, scale: CGSize(width: 1, height: 1)))
 
     let layout =
         (cut as? [CFString: Any])?[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any]

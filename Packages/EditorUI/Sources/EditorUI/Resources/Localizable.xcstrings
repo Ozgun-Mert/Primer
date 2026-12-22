@@ -45,6 +45,17 @@
         }
       }
     },
+    "Auto" : {
+      "comment" : "The tool button that corrects light, colour and a tilted horizon in one tap",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto"
+          }
+        }
+      }
+    },
     "Check your authority's own photo rules. Retouching is off for ID photos." : {
       "comment" : "Shown on the crop screen for every ID photo",
       "localizations" : {

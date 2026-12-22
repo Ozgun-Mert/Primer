@@ -89,6 +89,36 @@ struct GainMapPixels {
             bytesPerPixel: bytesPerPixel)
     }
 
+    /// The same picture turned around its middle and enlarged like the photo, in the same
+    /// frame. Each pixel copies the nearest pixel it came from.
+    func turned(by turn: Double) -> GainMapPixels {
+        guard turn != 0 else { return self }
+        let enlargement = Straightening.enlargement(
+            for: turn, width: Double(width), height: Double(height))
+        let rowLength = Self.rowLength(width: width, bytesPerPixel: bytesPerPixel)
+        var result = Data(capacity: rowLength * height)
+        let middleX = Double(width) / 2
+        let middleY = Double(height) / 2
+        let (cosine, sine) = (cos(turn), sin(turn))
+        for row in 0..<height {
+            // Upwards is positive in the turn's maths, and rows count downwards.
+            let up = middleY - (Double(row) + 0.5)
+            for column in 0..<width {
+                let across = Double(column) + 0.5 - middleX
+                let fromX = (cosine * across + sine * up) / enlargement
+                let fromUp = (-sine * across + cosine * up) / enlargement
+                let oldColumn = min(max(Int(middleX + fromX), 0), width - 1)
+                let oldRow = min(max(Int(middleY - fromUp), 0), height - 1)
+                let start = oldRow * bytesPerRow + oldColumn * bytesPerPixel
+                result.append(bytes.subdata(in: start..<(start + bytesPerPixel)))
+            }
+            result.append(Data(count: rowLength - width * bytesPerPixel))
+        }
+        return GainMapPixels(
+            bytes: result, width: width, height: height, bytesPerRow: rowLength,
+            bytesPerPixel: bytesPerPixel)
+    }
+
     /// The length of a row of `width` pixels, padded like Apple's gain maps.
     private static func rowLength(width: Int, bytesPerPixel: Int) -> Int {
         let used = width * bytesPerPixel

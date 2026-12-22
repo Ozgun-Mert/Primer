@@ -12,12 +12,27 @@ enum PhotoEncoder {
         [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
     }
 
-    /// Writes the picture like the original. `stored` is the cropped part of the camera's
-    /// pixels, so the gain map can be cut the same way. `pixelsPerInch` is set for ID photos,
-    /// so that they print at their exact size.
-    static func file(
-        from picture: CGImage, like photo: PhotoFile, cutTo stored: Area?, pixelsPerInch: Double?
-    ) throws -> Data {
+    /// How the picture's pixels differ from the original's, so the gain map can follow.
+    struct Geometry {
+        /// The turn that levels the horizon, measured on the camera's stored pixels.
+        var storedTurn = 0.0
+
+        /// The cropped part of the camera's stored pixels, or nil for all of them.
+        var storedArea: Area?
+
+        /// Set for ID photos, so that they print at their exact size.
+        var pixelsPerInch: Double?
+
+        /// True when the gain map must be turned, cut or resized.
+        var movesPixels: Bool {
+            storedTurn != 0 || storedArea != nil
+        }
+    }
+
+    /// Writes the picture like the original, with its gain map changed the same way.
+    static func file(from picture: CGImage, like photo: PhotoFile, geometry: Geometry) throws
+        -> Data
+    {
         guard let source = CGImageSourceCreateWithData(photo.originalData as CFData, nil) else {
             throw UnreadablePhoto()
         }
@@ -30,7 +45,7 @@ enum PhotoEncoder {
         // The highest setting, because the photo is compressed once more. PNG ignores it.
         details[kCGImageDestinationLossyCompressionQuality] = 1.0
         details[kCGImagePropertyExifDictionary] = exif(of: details, sizedLike: picture)
-        if let pixelsPerInch {
+        if let pixelsPerInch = geometry.pixelsPerInch {
             details[kCGImagePropertyDPIWidth] = pixelsPerInch
             details[kCGImagePropertyDPIHeight] = pixelsPerInch
         }
@@ -38,11 +53,13 @@ enum PhotoEncoder {
         for type in gainMapTypes {
             guard let gainMap = CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, type)
             else { continue }
+            let area = geometry.storedArea ?? Area(x: 0, y: 0, width: 1, height: 1)
             let fitting =
-                stored.map {
-                    GainMapCrop.cropped(
-                        gainMap, to: $0, scale: scale(of: picture, from: $0, of: source))
-                } ?? gainMap
+                geometry.movesPixels
+                ? GainMapCrop.fitted(
+                    gainMap, turn: geometry.storedTurn, area: area,
+                    scale: scale(of: picture, from: area, of: source))
+                : gainMap
             if let fitting {
                 CGImageDestinationAddAuxiliaryDataInfo(destination, type, fitting)
             }
