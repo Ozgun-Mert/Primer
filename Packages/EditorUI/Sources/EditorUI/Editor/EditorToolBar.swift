@@ -17,6 +17,9 @@ struct EditorToolBar: View {
                 toolToggle("Light", icon: "sun.max", isOn: model.openTool == .light) {
                     model.toggle(.light)
                 }
+                toolToggle("Filters", icon: "camera.filters", isOn: model.openTool == .filters) {
+                    model.toggle(.filters)
+                }
                 if !model.isCropping {
                     Toggle(isOn: $model.isComparing) {
                         Label {

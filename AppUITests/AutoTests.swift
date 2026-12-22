@@ -55,6 +55,28 @@ final class AutoTests: XCTestCase {
     }
 
     @MainActor
+    func testFilterHasAStrengthSlider() throws {
+        let app = openEditor()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Filters", in: app).tap()
+        let retro = app.buttons["Retro"]
+        XCTAssertTrue(retro.waitForExistence(timeout: 10))
+        retro.tap()
+
+        XCTAssertTrue(retro.isSelected, "The chosen filter is marked.")
+        let strength = app.sliders["Strength"]
+        XCTAssertTrue(strength.waitForExistence(timeout: 5))
+        strength.adjust(toNormalizedSliderPosition: 0.9)
+        attachScreenshot(of: app, named: "Filters")
+        try auditAccessibility(of: app)
+
+        app.buttons["None"].tap()
+        XCTAssertFalse(
+            strength.waitForExistence(timeout: 2), "Without a filter, there is no strength.")
+    }
+
+    @MainActor
     func openEditor(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"] + extraArguments

@@ -56,6 +56,17 @@
         }
       }
     },
+    "Black and white" : {
+      "comment" : "A black and white filter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black and white"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "comment" : "The light slider that makes the photo lighter or darker",
       "localizations" : {
@@ -166,6 +177,17 @@
         }
       }
     },
+    "Cool" : {
+      "comment" : "A filter with cool, film-like colours",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool"
+          }
+        }
+      }
+    },
     "Crop" : {
       "comment" : "The tool button that opens smart crop",
       "localizations" : {
@@ -265,6 +287,28 @@
         }
       }
     },
+    "Faded" : {
+      "comment" : "A filter with soft, pale colours",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faded"
+          }
+        }
+      }
+    },
+    "Filters" : {
+      "comment" : "The tool button that opens the filters",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filters"
+          }
+        }
+      }
+    },
     "Grid" : {
       "comment" : "A crop shape for a profile grid, 3 to 4",
       "localizations" : {
@@ -360,6 +404,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Newer face request"
+          }
+        }
+      }
+    },
+    "None" : {
+      "comment" : "The filter choice that shows the photo without a filter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
           }
         }
       }
@@ -496,6 +551,17 @@
         }
       }
     },
+    "Retro" : {
+      "comment" : "A filter that looks like an old instant photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retro"
+          }
+        }
+      }
+    },
     "Save" : {
       "comment" : "The editor button that saves the photo to Photos",
       "localizations" : {
@@ -573,6 +639,17 @@
         }
       }
     },
+    "Silver" : {
+      "comment" : "A soft black and white filter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silver"
+          }
+        }
+      }
+    },
     "Social media" : {
       "comment" : "The group of crop shapes for social media",
       "localizations" : {
@@ -602,6 +679,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Story"
+          }
+        }
+      }
+    },
+    "Strength" : {
+      "comment" : "The slider that sets how strongly the chosen filter shows",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength"
+          }
+        }
+      }
+    },
+    "Strong black and white" : {
+      "comment" : "A black and white filter with strong contrast",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong black and white"
           }
         }
       }
@@ -760,6 +859,17 @@
         }
       }
     },
+    "Vivid" : {
+      "comment" : "A filter with strong colours",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vivid"
+          }
+        }
+      }
+    },
     "Wallpaper" : {
       "comment" : "The group with the crop shape for a screen wallpaper",
       "localizations" : {
@@ -767,6 +877,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wallpaper"
+          }
+        }
+      }
+    },
+    "Warm" : {
+      "comment" : "A filter with warm, film-like colours",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm"
           }
         }
       }

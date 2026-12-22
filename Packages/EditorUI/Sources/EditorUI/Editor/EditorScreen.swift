@@ -30,6 +30,10 @@ struct EditorScreen: View {
                     LightPanel(model: model)
                         .padding(.top, 8)
                 }
+                if model.openTool == .filters {
+                    FiltersPanel(model: model)
+                        .padding(.top, 8)
+                }
             }
             EditorToolBar(model: model)
         }
