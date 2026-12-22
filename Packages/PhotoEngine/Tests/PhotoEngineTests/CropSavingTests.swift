@@ -63,6 +63,22 @@ func croppedPhotoKeepsExactlyTheChosenPart(orientation: CGImagePropertyOrientati
     #expect(after["Width"] as? Int == Int((Double(widthBefore) * keptArea.width).rounded()))
 }
 
+@Test func gainMapIsCutToTheSamePart() throws {
+    let photo = try makeHEICWithGainMap()
+    let source = try #require(CGImageSourceCreateWithData(photo as CFData, nil))
+    let types = [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
+    let info = try #require(
+        types.lazy.compactMap { CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, $0) }.first)
+
+    let cut = try #require(
+        GainMapCrop.cropped(info, to: keptArea, scale: CGSize(width: 1, height: 1)))
+
+    let layout =
+        (cut as? [CFString: Any])?[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any]
+    #expect(layout?["Width"] as? Int == 32)
+    #expect(layout?["Height"] as? Int == 29)
+}
+
 @Test(arguments: [
     CGImagePropertyOrientation.up, .upMirrored, .down, .downMirrored,
     .leftMirrored, .right, .rightMirrored, .left,

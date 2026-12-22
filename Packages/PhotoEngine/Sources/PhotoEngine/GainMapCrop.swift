@@ -46,9 +46,32 @@ struct GainMapPixels {
     var width: Int
     var height: Int
     var bytesPerRow: Int
+    var bytesPerPixel: Int
 
-    /// The rows may be padded, but never by a whole pixel per pixel.
-    var bytesPerPixel: Int { bytesPerRow / width }
+    /// Rows start at a multiple of this many bytes, as in Apple's own gain maps.
+    static let rowAlignment = 16
+
+    /// The bytes for one pixel of a Core Video pixel format, or nil for one Primer can't cut.
+    static func bytesPerPixel(of format: UInt32) -> Int? {
+        // The formats are four letters, such as L008 for one 8-bit channel.
+        let letters = (0..<4).map {
+            Character(UnicodeScalar(UInt8((format >> (24 - $0 * 8)) & 0xFF)))
+        }
+        switch String(letters) {
+        case "L008": return 1
+        case "L016", "L00h", "2C08": return 2
+        case "24RG": return 3
+        case "L00f", "BGRA", "RGBA", "2C0h": return 4
+        case "RGhA": return 8
+        default: return nil
+        }
+    }
+
+    /// The length of a row of `width` pixels, padded like Apple's gain maps.
+    static func rowLength(width: Int, bytesPerPixel: Int) -> Int {
+        let used = width * bytesPerPixel
+        return (used + rowAlignment - 1) / rowAlignment * rowAlignment
+    }
 
     /// The pixels inside the rectangle, or nil if it reaches past the edges.
     func cut(to rect: PixelRect) -> GainMapPixels? {
@@ -68,17 +91,19 @@ struct GainMapPixels {
     /// The same picture at another size. Each new pixel copies its nearest old pixel, which
     /// works for every kind of gain map, and the gain map's soft brightness hides the steps.
     func resized(width newWidth: Int, height newHeight: Int) -> GainMapPixels {
-        let channels = bytesPerPixel
-        var result = Data(capacity: newWidth * newHeight * channels)
+        let rowLength = Self.rowLength(width: newWidth, bytesPerPixel: bytesPerPixel)
+        var result = Data(capacity: rowLength * newHeight)
         for row in 0..<newHeight {
             let oldRow = min(row * height / newHeight, height - 1)
             for column in 0..<newWidth {
                 let oldColumn = min(column * width / newWidth, width - 1)
-                let start = oldRow * bytesPerRow + oldColumn * channels
-                result.append(bytes.subdata(in: start..<(start + channels)))
+                let start = oldRow * bytesPerRow + oldColumn * bytesPerPixel
+                result.append(bytes.subdata(in: start..<(start + bytesPerPixel)))
             }
+            result.append(Data(count: rowLength - newWidth * bytesPerPixel))
         }
         return GainMapPixels(
-            bytes: result, width: newWidth, height: newHeight, bytesPerRow: newWidth * channels)
+            bytes: result, width: newWidth, height: newHeight, bytesPerRow: rowLength,
+            bytesPerPixel: bytesPerPixel)
     }
 }
