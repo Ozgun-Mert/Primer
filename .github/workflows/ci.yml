@@ -113,10 +113,18 @@ jobs:
             fi
           done
 
+      # A simulator that is still starting up makes the first app launch time out,
+      # so both are started first, and the tests use one device after the other.
+      - name: Start the iPhone and iPad simulators
+        run: |
+          xcrun simctl bootstatus 'iPhone 17' -b
+          xcrun simctl bootstatus 'iPad (A16)' -b
+
       - name: Tap through the app on iPhone and iPad
         run: |
           set -o pipefail
           xcodebuild test \
+            -disable-concurrent-destination-testing \
             -project Primer.xcodeproj \
             -scheme Primer \
             -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
