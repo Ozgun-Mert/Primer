@@ -62,9 +62,10 @@ jobs:
           echo "core=$core" >> "$GITHUB_OUTPUT"
           echo "app=$app" >> "$GITHUB_OUTPUT"
 
+      # The image starts SwiftLint by itself, so the command begins with "lint".
       - name: Check the code structure
         if: steps.needed.outputs.core == 'true'
-        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 swiftlint lint --strict
+        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 lint --strict
 
   core:
     name: Core logic

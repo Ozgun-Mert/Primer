@@ -51,7 +51,7 @@ Run them from the top folder. The Docker commands work in Claude's cloud session
 | Test the rule checker | `python3 -m unittest discover -s scripts/tests` |
 | Test EditCore | `docker run --rm -v "$PWD:/app" -w /app swift:6.4-bookworm swift test --package-path Packages/EditCore` |
 | Format all code | `docker run --rm -v "$PWD:/app" -w /app swift:6.4-bookworm swift format --in-place --recursive .` |
-| Check the structure | `docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 swiftlint lint --strict` |
+| Check the structure | `docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 lint --strict` |
 | Build and test the app | Mark the pull request as ready for review, then read the CI job "App" |
 
 ## Read before you edit
