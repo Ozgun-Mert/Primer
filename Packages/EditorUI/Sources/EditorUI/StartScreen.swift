@@ -1,44 +1,41 @@
+import EditCore
 import PhotoEngine
 import PhotosUI
 import SwiftUI
 
-/// The first screen: one large button that opens Apple's photo picker, and the editor once a
-/// photo is chosen.
+/// The first screen: one large button that opens Apple's photo picker, the recent edits below
+/// it, and the editor once a photo is chosen.
 public struct StartScreen: View {
     @State private var chosenPhoto: PhotosPickerItem?
     @State private var editor: EditorModel?
+    @State private var recentEdits: [RecentEdit] = []
+    @State private var editToDelete: RecentEdit?
     @State private var isOpening = false
     @State private var couldNotOpen = false
 
+    private let store = RecentEditsStore.onThisDevice()
+
     /// Wide enough for a thumb, narrow enough that the button doesn't stretch across a Mac window.
-    private let largestButtonWidth = 400.0
+    private let largestWidth = 400.0
 
     /// Creates the first screen.
     public init() {}
 
     public var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                choosePhotoButton
-                if isOpening {
-                    ProgressView { Text("Opening the photo", bundle: .module) }
-                }
-                if couldNotOpen {
-                    couldNotOpenText.multilineTextAlignment(.center)
-                }
-                #if DEBUG
-                    // Test builds also offer the check of Apple's face detection from milestone 1.
-                    NavigationLink {
-                        FindingsTestScreen()
-                    } label: {
-                        Text("Test face detection", bundle: .module)
-                            .frame(minHeight: 44)
+            ScrollView {
+                VStack(spacing: 24) {
+                    choosePhotoButton
+                    status
+                    if !recentEdits.isEmpty {
+                        recentEditsList
                     }
-                    .buttonStyle(.bordered)
-                #endif
+                    testScreenLink
+                }
+                .padding()
+                .frame(maxWidth: largestWidth)
+                .frame(maxWidth: .infinity)
             }
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationDestination(isPresented: isEditing) {
                 if let editor {
                     EditorScreen(model: editor) { self.editor = nil }
@@ -49,7 +46,21 @@ public struct StartScreen: View {
             guard let item else { return }
             Task { await open(item) }
         }
-        .task { openTestPictureIfAsked() }
+        .onChange(of: editor == nil) { _, isClosed in
+            if isClosed { recentEdits = store.all() }
+        }
+        .confirmationDialog(
+            Text("Delete this edit? The photo in Photos stays.", bundle: .module),
+            isPresented: isAskingToDelete,
+            titleVisibility: .visible
+        ) {
+            Button(role: .destructive) {
+                deleteChosenEdit()
+            } label: {
+                Text("Delete edit", bundle: .module)
+            }
+        }
+        .task { start() }
     }
 
     private var choosePhotoButton: some View {
@@ -62,7 +73,7 @@ public struct StartScreen: View {
             Text("Choose a photo", bundle: .module, comment: "The large button on the first screen")
                 .font(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: largestButtonWidth, minHeight: 44)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 // White on the light accent colour, black on the dark one, for strong contrast.
                 .foregroundStyle(.background)
         }
@@ -70,8 +81,42 @@ public struct StartScreen: View {
         .controlSize(.extraLarge)
     }
 
-    private var couldNotOpenText: Text {
-        Text("This photo can't be opened. Primer opens HEIC, JPEG and PNG photos.", bundle: .module)
+    @ViewBuilder private var status: some View {
+        if isOpening {
+            ProgressView { Text("Opening the photo", bundle: .module) }
+        }
+        if couldNotOpen {
+            let problem = "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos."
+            Text(LocalizedStringKey(problem), bundle: .module)
+                .multilineTextAlignment(.center)
+        }
+    }
+
+    private var recentEditsList: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Recent edits", bundle: .module)
+                .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+            ForEach(recentEdits) { edit in
+                RecentEditRow(edit: edit, store: store) {
+                    continueEditing(edit)
+                } delete: {
+                    editToDelete = edit
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var testScreenLink: some View {
+        #if DEBUG
+            // Test builds also offer the check of Apple's face detection from milestone 1.
+            NavigationLink {
+                FindingsTestScreen()
+            } label: {
+                Text("Test face detection", bundle: .module).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+        #endif
     }
 
     private var isEditing: Binding<Bool> {
@@ -82,6 +127,26 @@ public struct StartScreen: View {
         }
     }
 
+    private var isAskingToDelete: Binding<Bool> {
+        Binding {
+            editToDelete != nil
+        } set: { isShown in
+            if !isShown { editToDelete = nil }
+        }
+    }
+
+    private func start() {
+        #if DEBUG
+            TestLaunch.prepare(store)
+        #endif
+        recentEdits = store.all()
+        #if DEBUG
+            if let data = TestLaunch.pictureToOpen() {
+                openNewEdit(of: data)
+            }
+        #endif
+    }
+
     private func open(_ item: PhotosPickerItem) async {
         isOpening = true
         couldNotOpen = false
@@ -89,25 +154,36 @@ public struct StartScreen: View {
             isOpening = false
             chosenPhoto = nil
         }
-        do {
-            guard let data = try await item.loadTransferable(type: Data.self) else {
-                throw UnreadablePhoto()
-            }
-            editor = EditorModel(photo: try PhotoFile(data: data))
-        } catch {
+        guard let data = try? await item.loadTransferable(type: Data.self) else {
             couldNotOpen = true
+            return
         }
+        openNewEdit(of: data)
     }
 
-    /// UI tests start the app with this argument to open a computer-made photo, because
-    /// they can't use Apple's photo picker.
-    private func openTestPictureIfAsked() {
-        #if DEBUG
-            guard ProcessInfo.processInfo.arguments.contains("-openTestPicture"),
-                let data = TestPicture.jpeg(),
-                let photo = try? PhotoFile(data: data)
-            else { return }
-            editor = EditorModel(photo: photo)
-        #endif
+    private func openNewEdit(of data: Data) {
+        guard let photo = try? PhotoFile(data: data) else {
+            couldNotOpen = true
+            return
+        }
+        // If the copy can't be kept, the photo still opens, and only continuing later is lost.
+        let edit = try? store.add(original: data, format: photo.format, at: Date())
+        editor = EditorModel(photo: photo, recentEdit: edit, recentEdits: store)
+    }
+
+    private func continueEditing(_ edit: RecentEdit) {
+        let data = try? store.original(of: edit)
+        guard let data, let photo = try? PhotoFile(data: data) else {
+            couldNotOpen = true
+            return
+        }
+        editor = EditorModel(photo: photo, recentEdit: edit, recentEdits: store)
+    }
+
+    private func deleteChosenEdit() {
+        guard let edit = editToDelete else { return }
+        try? store.delete(edit)
+        editToDelete = nil
+        recentEdits = store.all()
     }
 }

@@ -46,7 +46,7 @@ final class EditorTests: XCTestCase {
     @MainActor
     private func openEditor(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-openTestPicture"] + extraArguments
+        app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"] + extraArguments
         app.launch()
         return app
     }

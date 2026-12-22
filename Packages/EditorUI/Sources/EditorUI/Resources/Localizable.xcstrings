@@ -45,6 +45,50 @@
         }
       }
     },
+    "Continue editing" : {
+      "comment" : "The button on a recent edit that opens it again",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue editing"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "comment" : "The button on a recent edit that deletes it",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Delete edit" : {
+      "comment" : "Confirms deleting a recent edit",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete edit"
+          }
+        }
+      }
+    },
+    "Delete this edit? The photo in Photos stays." : {
+      "comment" : "Asked before a recent edit is deleted for good",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this edit? The photo in Photos stays."
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Closes the message after saving",
       "localizations" : {
@@ -140,6 +184,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opening the photo"
+          }
+        }
+      }
+    },
+    "Recent edits" : {
+      "comment" : "The heading above the list of recent edits",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recent edits"
           }
         }
       }

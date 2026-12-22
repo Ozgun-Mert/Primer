@@ -33,10 +33,16 @@ final class EditorModel {
 
     @ObservationIgnored private let renderer = Renderer()
 
-    /// Opens a photo, with an empty recipe or the recipe of an edit that is continued.
-    init(photo: PhotoFile, recipe: EditRecipe = EditRecipe()) {
+    /// Where the edit is kept for later, or nil if it couldn't be kept.
+    @ObservationIgnored private var recentEdit: RecentEdit?
+    @ObservationIgnored private let recentEdits: RecentEditsStore
+
+    /// Opens a photo as a new edit, or continues a recent one with its recipe.
+    init(photo: PhotoFile, recentEdit: RecentEdit?, recentEdits: RecentEditsStore) {
         self.photo = photo
-        history = EditHistory(startingWith: recipe)
+        self.recentEdit = recentEdit
+        self.recentEdits = recentEdits
+        history = EditHistory(startingWith: recentEdit?.recipe ?? EditRecipe())
     }
 
     /// What the screen shows right now: the edit, or the original while comparing.
@@ -82,7 +88,18 @@ final class EditorModel {
         saving = .notStarted
     }
 
+    /// Every change goes straight into the recent edit, so nothing is lost if the app closes.
+    private func keepForLater() {
+        guard var edit = recentEdit, edit.recipe != history.current else { return }
+        edit.recipe = history.current
+        edit.changed = Date()
+        recentEdit = edit
+        // If this fails, the edit can't be continued later, but editing still works.
+        try? recentEdits.save(edit)
+    }
+
     private func redraw() {
+        keepForLater()
         Task {
             let side = Self.previewSide
             preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
