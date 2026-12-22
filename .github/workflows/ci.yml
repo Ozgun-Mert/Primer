@@ -134,7 +134,12 @@ jobs:
             CODE_SIGN_IDENTITY=- \
             | xcbeautify --renderer github-actions
 
-      # Only Xcode can open the result file, so the pictures are taken out for Windows users.
+      # Only Xcode can open the result file, so a failure's reason is printed here.
+      - name: Show why tests failed
+        if: ${{ failure() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
+        run: xcrun xcresulttool get test-results summary --path build/ios.xcresult
+
+      # For the same reason, the pictures are taken out for Windows users.
       - name: Collect the screenshots
         if: ${{ !cancelled() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
         run: xcrun xcresulttool export attachments --path build/ios.xcresult --output-path build/screenshots
