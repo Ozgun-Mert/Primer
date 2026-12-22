@@ -5,16 +5,22 @@ extension CropChoice {
     /// The shape's everyday name on its button.
     var name: LocalizedStringKey {
         switch self {
-        case .post: "Post"
-        case .grid: "Grid"
-        case .square: "Square"
-        case .story: "Story"
-        case .videoCover: "Video cover"
-        case .profilePicture: "Profile picture"
         case .print(let size): size.name
         case .wallpaper: "This screen"
         case .idPhoto(let document): document.name
         case .original: "Original shape"
+        default: socialMediaName
+        }
+    }
+
+    private var socialMediaName: LocalizedStringKey {
+        switch self {
+        case .post: "Post"
+        case .grid: "Grid"
+        case .story: "Story"
+        case .videoCover: "Video cover"
+        case .profilePicture: "Profile picture"
+        default: "Square"
         }
     }
 

@@ -34,16 +34,6 @@ public enum CropChoice: Codable, Hashable, Sendable {
     /// The shape to crop to, for a photo of the given size.
     public func shape(for photo: PixelSize) -> CropShape {
         switch self {
-        case .post:
-            CropShape(width: 4, height: 5)
-        case .grid:
-            CropShape(width: 3, height: 4)
-        case .square, .profilePicture:
-            CropShape(width: 1, height: 1)
-        case .story:
-            CropShape(width: 9, height: 16)
-        case .videoCover:
-            CropShape(width: 16, height: 9)
         case .print(let size):
             size.shape(for: photo)
         case .wallpaper(let screen):
@@ -52,6 +42,24 @@ public enum CropChoice: Codable, Hashable, Sendable {
             document.shape
         case .original:
             CropShape(width: photo.width, height: photo.height)
+        default:
+            socialMediaShape
+        }
+    }
+
+    /// The fixed shapes that social media apps use.
+    private var socialMediaShape: CropShape {
+        switch self {
+        case .post:
+            CropShape(width: 4, height: 5)
+        case .grid:
+            CropShape(width: 3, height: 4)
+        case .story:
+            CropShape(width: 9, height: 16)
+        case .videoCover:
+            CropShape(width: 16, height: 9)
+        default:
+            CropShape(width: 1, height: 1)
         }
     }
 }
