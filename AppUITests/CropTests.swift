@@ -45,6 +45,40 @@ final class CropTests: XCTestCase {
     }
 
     @MainActor
+    func testLargePrintWarnsThatItWouldLookBlurry() throws {
+        let app = openEditor()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+        toggle("Crop", in: app).tap()
+        XCTAssertTrue(app.buttons["Print"].waitForExistence(timeout: 10))
+        app.buttons["Print"].tap()
+        let warning = app.staticTexts["This print would look blurry. Choose a smaller size."]
+
+        // The test photo is 1,200 pixels wide: enough for 10 × 15 cm, too few for 20 × 30 cm.
+        app.buttons["10 × 15 cm"].tap()
+        XCTAssertTrue(app.buttons["10 × 15 cm"].isSelected)
+        XCTAssertFalse(warning.exists)
+        app.buttons["20 × 30 cm"].tap()
+
+        XCTAssertTrue(warning.waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: "Crop, blurry print")
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
+    func testWallpaperHasTheScreensShape() throws {
+        let app = openEditor()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+        toggle("Crop", in: app).tap()
+        XCTAssertTrue(app.buttons["Wallpaper"].waitForExistence(timeout: 10))
+
+        app.buttons["Wallpaper"].tap()
+        app.buttons["This screen"].tap()
+
+        XCTAssertTrue(app.buttons["This screen"].isSelected)
+        attachScreenshot(of: app, named: "Crop, wallpaper")
+    }
+
+    @MainActor
     private func openEditor(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"] + extraArguments

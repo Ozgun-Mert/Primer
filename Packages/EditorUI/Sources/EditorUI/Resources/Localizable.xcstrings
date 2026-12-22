@@ -1,6 +1,50 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "10 × 15 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 × 15 cm"
+          }
+        }
+      }
+    },
+    "13 × 18 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "13 × 18 cm"
+          }
+        }
+      }
+    },
+    "20 × 30 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20 × 30 cm"
+          }
+        }
+      }
+    },
+    "A4" : {
+      "comment" : "The A4 paper size for prints",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A4"
+          }
+        }
+      }
+    },
     "Choose a photo" : {
       "comment" : "The large button on the first screen",
       "localizations" : {
@@ -298,6 +342,17 @@
         }
       }
     },
+    "Print" : {
+      "comment" : "The group of crop shapes for paper prints",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
     "Profile picture" : {
       "comment" : "A square crop shape that apps show as a circle",
       "localizations" : {
@@ -419,6 +474,17 @@
         }
       }
     },
+    "Social media" : {
+      "comment" : "The group of crop shapes for social media",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social media"
+          }
+        }
+      }
+    },
     "Square" : {
       "comment" : "A square crop shape",
       "localizations" : {
@@ -507,6 +573,28 @@
         }
       }
     },
+    "This print would look blurry. Choose a smaller size." : {
+      "comment" : "Warning on the crop screen when the photo has too few pixels for the print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This print would look blurry. Choose a smaller size."
+          }
+        }
+      }
+    },
+    "This screen" : {
+      "comment" : "The wallpaper crop shape, exactly the shape of the screen in use",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This screen"
+          }
+        }
+      }
+    },
     "To save, allow Primer to add photos in Settings, under Privacy." : {
       "comment" : "Shown when the user hasn't allowed Primer to add photos",
       "localizations" : {
@@ -536,6 +624,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Video cover"
+          }
+        }
+      }
+    },
+    "Wallpaper" : {
+      "comment" : "The group with the crop shape for a screen wallpaper",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper"
           }
         }
       }

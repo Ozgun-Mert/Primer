@@ -8,6 +8,11 @@ struct EditorScreen: View {
     @Bindable var model: EditorModel
     let close: () -> Void
 
+    @Environment(\.displayScale) private var displayScale
+
+    /// The window's size in points, which on iPhone and iPad is the screen's.
+    @State private var window = CGSize.zero
+
     var body: some View {
         VStack(spacing: 0) {
             EditorTopBar(model: model, close: close)
@@ -27,6 +32,15 @@ struct EditorScreen: View {
                 ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
             }
             EditorToolBar(model: model)
+        }
+        .background {
+            Color.clear
+                .ignoresSafeArea()
+                .onGeometryChange(for: CGSize.self) {
+                    $0.size
+                } action: {
+                    window = $0
+                }
         }
         .navigationBarBackButtonHidden(true)
         .task { await model.drawPreviews() }

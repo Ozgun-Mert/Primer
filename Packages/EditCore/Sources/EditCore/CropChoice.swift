@@ -1,4 +1,4 @@
-/// The shapes on the crop screen, named the way people know them from social media.
+/// The shapes on the crop screen: social media, prints, wallpapers and the photo's own shape.
 public enum CropChoice: Codable, Hashable, Sendable {
     /// An Instagram-style post, 4 to 5.
     case post
@@ -11,6 +11,10 @@ public enum CropChoice: Codable, Hashable, Sendable {
     case videoCover
     /// A square that apps show as a circle.
     case profilePicture
+    /// A paper print, turned the same way as the photo.
+    case print(PrintSize)
+    /// The exact shape of the screen of the device in use, given in pixels.
+    case wallpaper(screen: PixelSize)
     /// The photo's own shape.
     case original
 
@@ -18,6 +22,9 @@ public enum CropChoice: Codable, Hashable, Sendable {
     public static let socialMedia: [CropChoice] = [
         .post, .grid, .square, .story, .videoCover, .profilePicture,
     ]
+
+    /// The print sizes, from small to large.
+    public static let prints: [CropChoice] = PrintSize.allCases.map { .print($0) }
 
     /// The shape to crop to, for a photo of the given size.
     public func shape(for photo: PixelSize) -> CropShape {
@@ -32,6 +39,10 @@ public enum CropChoice: Codable, Hashable, Sendable {
             CropShape(width: 9, height: 16)
         case .videoCover:
             CropShape(width: 16, height: 9)
+        case .print(let size):
+            size.shape(for: photo)
+        case .wallpaper(let screen):
+            CropShape(width: screen.width, height: screen.height)
         case .original:
             CropShape(width: photo.width, height: photo.height)
         }

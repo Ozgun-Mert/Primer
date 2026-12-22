@@ -1,5 +1,5 @@
 /// The width and height of a photo in whole pixels, once it is upright.
-public struct PixelSize: Codable, Equatable, Sendable {
+public struct PixelSize: Codable, Hashable, Sendable {
     /// The number of pixels from left to right.
     public var width: Int
 

@@ -11,6 +11,8 @@ extension CropChoice {
         case .story: "Story"
         case .videoCover: "Video cover"
         case .profilePicture: "Profile picture"
+        case .print(let size): size.name
+        case .wallpaper: "This screen"
         case .original: "Original shape"
         }
     }
@@ -22,7 +24,19 @@ extension CropChoice {
         case .grid: "3:4"
         case .story: "9:16"
         case .videoCover: "16:9"
-        case .square, .profilePicture, .original: nil
+        case .square, .profilePicture, .print, .wallpaper, .original: nil
+        }
+    }
+}
+
+extension PrintSize {
+    /// The size as photo shops write it.
+    var name: LocalizedStringKey {
+        switch self {
+        case .tenByFifteen: "10 × 15 cm"
+        case .thirteenByEighteen: "13 × 18 cm"
+        case .twentyByThirty: "20 × 30 cm"
+        case .a4: "A4"
         }
     }
 }
