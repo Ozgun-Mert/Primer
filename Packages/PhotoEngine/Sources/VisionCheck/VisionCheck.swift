@@ -8,6 +8,7 @@ import Vision
 /// CI shows the table, because some requests need hardware that GitHub's Macs may not have.
 /// It is a separate program, so the app never contains it.
 @main
+@MainActor  // so each check runs where it was written, without crossing to another thread
 struct VisionCheck {
     static func main() async {
         guard let picture = testPicture() else {
