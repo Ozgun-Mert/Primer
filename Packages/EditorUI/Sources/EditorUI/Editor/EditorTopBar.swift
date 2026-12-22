@@ -1,55 +1,70 @@
 import SwiftUI
 
-/// Close, Undo, Redo and Save. With very large text, Undo and Redo show only their icons,
-/// and VoiceOver still reads their names.
+/// Close, Undo, Redo and Save. With large text, the buttons move onto two or four rows, so
+/// every name stays visible.
 struct EditorTopBar: View {
     let model: EditorModel
     let close: () -> Void
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            bar(showsAllNames: true)
-            bar(showsAllNames: false)
+            HStack(spacing: 8) {
+                closeButton
+                Spacer(minLength: 8)
+                undoButton
+                redoButton
+                saveButton
+            }
+            VStack(spacing: 8) {
+                HStack {
+                    closeButton
+                    Spacer(minLength: 8)
+                    saveButton
+                }
+                HStack {
+                    undoButton
+                    redoButton
+                    Spacer(minLength: 0)
+                }
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                closeButton
+                undoButton
+                redoButton
+                saveButton
+            }
         }
+        .buttonStyle(BarButtonStyle())
         .padding(.horizontal)
         .padding(.vertical, 8)
     }
 
-    @ViewBuilder private func bar(showsAllNames: Bool) -> some View {
-        if showsAllNames {
-            buttons.labelStyle(.titleAndIcon)
-        } else {
-            buttons.labelStyle(.iconOnly)
+    private var closeButton: some View {
+        Button(action: close) {
+            Text("Close", bundle: .module)
         }
     }
 
-    private var buttons: some View {
-        HStack(spacing: 8) {
-            Button(action: close) {
-                Text("Close", bundle: .module).frame(minHeight: 44)
+    private var undoButton: some View {
+        Button(action: model.undo) {
+            Label {
+                Text("Undo", bundle: .module)
+            } icon: {
+                Image(systemName: "arrow.uturn.backward")
             }
-            Spacer(minLength: 8)
-            Button(action: model.undo) {
-                Label {
-                    Text("Undo", bundle: .module)
-                } icon: {
-                    Image(systemName: "arrow.uturn.backward")
-                }
-                .frame(minHeight: 44)
-            }
-            .disabled(!model.history.canUndo)
-            Button(action: model.redo) {
-                Label {
-                    Text("Redo", bundle: .module)
-                } icon: {
-                    Image(systemName: "arrow.uturn.forward")
-                }
-                .frame(minHeight: 44)
-            }
-            .disabled(!model.history.canRedo)
-            saveButton
         }
-        .buttonStyle(.bordered)
+        .disabled(!model.history.canUndo)
+    }
+
+    private var redoButton: some View {
+        Button(action: model.redo) {
+            Label {
+                Text("Redo", bundle: .module)
+            } icon: {
+                Image(systemName: "arrow.uturn.forward")
+            }
+        }
+        .disabled(!model.history.canRedo)
     }
 
     private var saveButton: some View {

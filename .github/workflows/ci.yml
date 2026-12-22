@@ -157,6 +157,12 @@ jobs:
         if: ${{ !cancelled() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
         run: xcrun xcresulttool export attachments --path build/ios.xcresult --output-path build/screenshots
 
+      # Apple's accessibility audit writes what it found into text files. They are printed
+      # here, so the reason for a failed audit can be read without Xcode.
+      - name: Show what the accessibility audit found
+        if: ${{ failure() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
+        run: find build/screenshots -name '*.txt' -exec sh -c 'echo "== $1"; cat "$1"; echo' _ {} \;
+
       - name: Upload the screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
