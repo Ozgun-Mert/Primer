@@ -28,12 +28,10 @@ public struct PhotoFile: Sendable {
             let header = PhotoHeader(of: data)
         else { throw UnreadablePhoto() }
         let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
-        let gainMap = CGImageSourceCopyAuxiliaryDataInfoAtIndex(
-            source, 0, kCGImageAuxiliaryDataTypeHDRGainMap)
         originalData = data
         self.format = format
         self.header = header
         bitDepth = properties?[kCGImagePropertyDepth] as? Int ?? 8
-        hasHDRGainMap = gainMap != nil
+        hasHDRGainMap = PhotoEncoder.hasGainMap(source)
     }
 }
