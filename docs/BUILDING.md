@@ -71,7 +71,7 @@ This works from milestone 0 on, when the workflow "Build for my devices" exists.
 
 **Every new version**
 
-1. On GitHub, open **Actions → Build for my devices → Run workflow**, wait, and download `Primer.ipa`.
+1. On GitHub, open **Actions → Build for my devices → Run workflow**, wait until it finishes, open the run and download **Primer.ipa** under Artifacts. GitHub packs every download into a zip file, so unzip it to get `Primer.ipa`.
 2. Connect the iPhone by cable, drag `Primer.ipa` into Sideloadly and start.
 3. The first time, on the iPhone: switch on **Settings → Privacy & Security → Developer Mode**, and trust your Apple ID under **Settings → General → VPN & Device Management**.
 
@@ -83,7 +83,7 @@ This works from milestone 0 on, when the workflow "Build for my devices" exists.
 
 ## Trying it on a Mac
 
-Download the zipped Mac app from the same workflow run, unzip it and open it. macOS blocks it the first time, because it is not signed by a paying developer. Allow it under **System Settings → Privacy & Security → Open Anyway**.
+Download **Primer-Mac.zip** from the same workflow run. Unzip it twice, once for GitHub's zip and once for the app's own, and open `Primer.app`. macOS blocks it the first time, because it is not signed by a paying developer. Allow it under **System Settings → Privacy & Security → Open Anyway**.
 
 ## Going to the App Store
 

@@ -32,7 +32,7 @@ Only the owner can change these. If a task seems to need an exception, stop and 
 
 ## How we work
 
-- One task from the plan is one branch and one pull request. Never commit or push to `main`, and never merge. The owner merges.
+- One milestone from the plan is one branch and one pull request, and each task in it is one or more commits. Never commit or push to `main`, and never merge. The owner merges.
 - Every feature comes with its tests in the same pull request. A bug fix starts with a test that fails.
 - Write code that a newcomer understands on first reading. When a file or function hits a limit in `.swiftlint.yml`, split it up. Never raise a limit or switch off a rule to get CI green.
 - When CI is red, fix the cause. Never delete, skip or loosen a test.
@@ -51,7 +51,7 @@ Run them from the top folder. The Docker commands work in Claude's cloud session
 | Test the rule checker | `python3 -m unittest discover -s scripts/tests` |
 | Test EditCore | `docker run --rm -v "$PWD:/app" -w /app swift:6.4-bookworm swift test --package-path Packages/EditCore` |
 | Format all code | `docker run --rm -v "$PWD:/app" -w /app swift:6.4-bookworm swift format --in-place --recursive .` |
-| Check the structure | `docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 swiftlint lint --strict` |
+| Check the structure | `docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 lint --strict` |
 | Build and test the app | Mark the pull request as ready for review, then read the CI job "App" |
 
 ## Read before you edit

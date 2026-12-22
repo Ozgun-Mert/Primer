@@ -62,9 +62,10 @@ jobs:
           echo "core=$core" >> "$GITHUB_OUTPUT"
           echo "app=$app" >> "$GITHUB_OUTPUT"
 
+      # The image starts SwiftLint by itself, so the command begins with "lint".
       - name: Check the code structure
         if: steps.needed.outputs.core == 'true'
-        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 swiftlint lint --strict
+        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 lint --strict
 
   core:
     name: Core logic
@@ -100,15 +101,30 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
+      # A package gets its first tests with its first logic. Until then it is only built,
+      # because "swift test" fails when a package has no tests at all.
       - name: Test the photo engine and the editor logic
         run: |
-          swift test --package-path Packages/PhotoEngine
-          swift test --package-path Packages/EditorUI
+          for package in PhotoEngine EditorUI; do
+            if [ -d "Packages/$package/Tests" ]; then
+              swift test --package-path "Packages/$package"
+            else
+              swift build --package-path "Packages/$package"
+            fi
+          done
+
+      # A simulator that is still starting up makes the first app launch time out,
+      # so both are started first, and the tests use one device after the other.
+      - name: Start the iPhone and iPad simulators
+        run: |
+          xcrun simctl bootstatus 'iPhone 17' -b
+          xcrun simctl bootstatus 'iPad (A16)' -b
 
       - name: Tap through the app on iPhone and iPad
         run: |
           set -o pipefail
           xcodebuild test \
+            -disable-concurrent-destination-testing \
             -project Primer.xcodeproj \
             -scheme Primer \
             -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
@@ -123,10 +139,15 @@ jobs:
             -project Primer.xcodeproj \
             -scheme Primer \
             -destination 'platform=macOS' \
-            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_ALLOWED=NO \
             | xcbeautify --renderer github-actions
 
-      # Only Xcode can open the result file, so the pictures are taken out for Windows users.
+      # Only Xcode can open the result file, so a failure's reason is printed here.
+      - name: Show why tests failed
+        if: ${{ failure() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
+        run: xcrun xcresulttool get test-results summary --path build/ios.xcresult
+
+      # For the same reason, the pictures are taken out for Windows users.
       - name: Collect the screenshots
         if: ${{ !cancelled() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
         run: xcrun xcresulttool export attachments --path build/ios.xcresult --output-path build/screenshots

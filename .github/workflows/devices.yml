@@ -1,0 +1,94 @@
+name: Build for my devices
+
+# Makes the files to install Primer on your own devices:
+#   Primer.ipa      for iPhone and iPad, signed by Sideloadly with your free Apple ID
+#   Primer-Mac.zip  for a Mac, signed ad hoc without an Apple account
+# Start it under Actions → Build for my devices → Run workflow. docs/BUILDING.md says how to install.
+
+on:
+  workflow_dispatch:
+  # A change to this file or to the project is tried in its pull request, because a workflow
+  # that is only started by hand can't run before it is on main.
+  pull_request:
+    paths: [.github/workflows/devices.yml, project.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build for my devices
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      # Keep this the same as in ci.yml.
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      # Without a paid Apple account the iPhone app is left unsigned. Sideloadly signs it.
+      - name: Build for iPhone and iPad
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Primer.xcodeproj \
+            -scheme Primer \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/Primer-iOS.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      # An .ipa file is a zip file with the app inside a folder called Payload.
+      - name: Pack Primer.ipa
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/Primer-iOS.xcarchive/Products/Applications/Primer.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry ../Primer.ipa Payload
+
+      - name: Build for Mac
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project Primer.xcodeproj \
+            -scheme Primer \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/Primer-Mac.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      # Xcode only signs with an Apple account. A Mac with Apple's chips doesn't open an
+      # unsigned app at all, so it is signed ad hoc here, with the sandbox switched on.
+      - name: Sign the Mac app ad hoc
+        run: |
+          codesign --force --sign - --timestamp=none \
+            --entitlements App/Primer.entitlements \
+            build/Primer-Mac.xcarchive/Products/Applications/Primer.app
+          codesign --verify --verbose build/Primer-Mac.xcarchive/Products/Applications/Primer.app
+
+      - name: Pack Primer-Mac.zip
+        run: |
+          ditto -c -k --keepParent \
+            build/Primer-Mac.xcarchive/Products/Applications/Primer.app \
+            build/Primer-Mac.zip
+
+      - name: Upload Primer.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          name: Primer.ipa
+          path: build/Primer.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Primer-Mac.zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: Primer-Mac.zip
+          path: build/Primer-Mac.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,67 @@
+# XcodeGen turns this file into Primer.xcodeproj, so nobody has to open Xcode.
+# CI runs "xcodegen generate". The created project is not kept in Git.
+
+name: Primer
+
+options:
+  bundleIdPrefix: io.github.ozgun-mert
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+
+packages:
+  EditCore:
+    path: Packages/EditCore
+  PhotoEngine:
+    path: Packages/PhotoEngine
+  EditorUI:
+    path: Packages/EditorUI
+
+targets:
+  Primer:
+    type: application
+    platform: auto
+    supportedDestinations: [iOS, macOS]
+    sources: [App]
+    dependencies:
+      - package: EditorUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.ozgun-mert.primer
+        PRODUCT_NAME: Primer
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Primer
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: App/Primer.entitlements
+
+  AppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies:
+      - target: Primer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.ozgun-mert.primer.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+schemes:
+  Primer:
+    build:
+      targets:
+        Primer: all
+    test:
+      targets:
+        - AppUITests
