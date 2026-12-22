@@ -23,6 +23,7 @@
                     ) {
                         Text("Choose a photo to test", bundle: .module)
                             .frame(minHeight: 44)
+                            .foregroundStyle(.background)
                     }
                     .buttonStyle(.borderedProminent)
                     status

@@ -43,6 +43,8 @@ public struct StartScreen: View {
                 .font(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: largestButtonWidth, minHeight: 44)
+                // White on the light accent colour, black on the dark one, for strong contrast.
+                .foregroundStyle(.background)
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.extraLarge)
