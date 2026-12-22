@@ -15,11 +15,6 @@ settings:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1"
     CURRENT_PROJECT_VERSION: "1"
-    # Builds are signed without a paid Apple account: ad hoc ("Sign to Run Locally") on the
-    # Mac, and by Sideloadly with a free Apple ID on the iPhone.
-    CODE_SIGN_STYLE: Automatic
-    CODE_SIGN_IDENTITY: "-"
-    DEVELOPMENT_TEAM: ""
 
 packages:
   EditCore:

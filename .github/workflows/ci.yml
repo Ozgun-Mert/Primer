@@ -139,7 +139,7 @@ jobs:
             -project Primer.xcodeproj \
             -scheme Primer \
             -destination 'platform=macOS' \
-            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_ALLOWED=NO \
             | xcbeautify --renderer github-actions
 
       # Only Xcode can open the result file, so a failure's reason is printed here.

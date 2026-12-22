@@ -2,7 +2,7 @@ name: Build for my devices
 
 # Makes the files to install Primer on your own devices:
 #   Primer.ipa      for iPhone and iPad, signed by Sideloadly with your free Apple ID
-#   Primer-Mac.zip  for a Mac, signed ad hoc
+#   Primer-Mac.zip  for a Mac, signed ad hoc without an Apple account
 # Start it under Actions → Build for my devices → Run workflow. docs/BUILDING.md says how to install.
 
 on:
@@ -59,7 +59,17 @@ jobs:
             -scheme Primer \
             -destination 'generic/platform=macOS' \
             -archivePath build/Primer-Mac.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
             | xcbeautify --renderer github-actions
+
+      # Xcode only signs with an Apple account. A Mac with Apple's chips doesn't open an
+      # unsigned app at all, so it is signed ad hoc here, with the sandbox switched on.
+      - name: Sign the Mac app ad hoc
+        run: |
+          codesign --force --sign - --timestamp=none \
+            --entitlements App/Primer.entitlements \
+            build/Primer-Mac.xcarchive/Products/Applications/Primer.app
+          codesign --verify --verbose build/Primer-Mac.xcarchive/Products/Applications/Primer.app
 
       - name: Pack Primer-Mac.zip
         run: |
