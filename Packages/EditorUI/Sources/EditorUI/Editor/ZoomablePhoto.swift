@@ -57,8 +57,9 @@ struct ZoomablePhoto: View {
         }
         .toggleStyle(.button)
         .buttonStyle(.bordered)
-        // A solid backing keeps the word readable on light and dark photos alike.
-        .background(.thickMaterial, in: RoundedRectangle(cornerRadius: 8))
+        // A solid backing in the screen's own colour keeps the word readable on light and dark
+        // photos alike. A see-through one failed the contrast check.
+        .background(.background, in: RoundedRectangle(cornerRadius: 8))
         .padding()
     }
 
