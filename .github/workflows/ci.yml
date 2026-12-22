@@ -88,7 +88,9 @@ jobs:
     needs: [rules, core]
     if: needs.rules.outputs.app == 'true'
     runs-on: xcode-27
-    timeout-minutes: 40
+    # The UI tests run on two simulators one after the other, and every milestone adds some.
+    # In milestone 2 they took about 32 minutes, so 40 left no room for the Mac build.
+    timeout-minutes: 75
     env:
       # GitHub removes old versions over time. The current list is here:
       # https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md
@@ -156,6 +158,12 @@ jobs:
       - name: Collect the screenshots
         if: ${{ !cancelled() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
         run: xcrun xcresulttool export attachments --path build/ios.xcresult --output-path build/screenshots
+
+      # Apple's accessibility audit writes what it found into text files. They are printed
+      # here, so the reason for a failed audit can be read without Xcode.
+      - name: Show what the accessibility audit found
+        if: ${{ failure() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
+        run: find build/screenshots -name '*.txt' -exec sh -c 'echo "== $1"; cat "$1"; echo' _ {} \;
 
       - name: Upload the screenshots
         if: ${{ !cancelled() }}

@@ -5,5 +5,8 @@
 	<!-- On the Mac, the sandbox without network permission lets macOS itself keep Primer offline. -->
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
+	<!-- Lets the Mac app add saved photos to Photos, like on the iPhone. -->
+	<key>com.apple.security.personal-information.photos-library</key>
+	<true/>
 </dict>
 </plist>

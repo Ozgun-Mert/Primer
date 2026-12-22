@@ -39,6 +39,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Primer
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        # The only permission Primer asks for, at the first save.
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Primer saves your edited photo as a new copy in Photos. The original stays as it is.
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
