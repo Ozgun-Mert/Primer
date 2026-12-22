@@ -7,10 +7,10 @@ name: Build for my devices
 
 on:
   workflow_dispatch:
-  # A change to this file is tried in its own pull request, because a workflow that is only
-  # started by hand can't run before it is on main.
+  # A change to this file or to the project is tried in its pull request, because a workflow
+  # that is only started by hand can't run before it is on main.
   pull_request:
-    paths: [.github/workflows/devices.yml]
+    paths: [.github/workflows/devices.yml, project.yml]
 
 permissions:
   contents: read
