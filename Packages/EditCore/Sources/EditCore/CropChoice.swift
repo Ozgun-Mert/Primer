@@ -15,6 +15,8 @@ public enum CropChoice: Codable, Hashable, Sendable {
     case print(PrintSize)
     /// The exact shape of the screen of the device in use, given in pixels.
     case wallpaper(screen: PixelSize)
+    /// An ID photo at the document's exact size, with retouching switched off.
+    case idPhoto(IDDocument)
     /// The photo's own shape.
     case original
 
@@ -25,6 +27,9 @@ public enum CropChoice: Codable, Hashable, Sendable {
 
     /// The print sizes, from small to large.
     public static let prints: [CropChoice] = PrintSize.allCases.map { .print($0) }
+
+    /// The ID photos.
+    public static let idPhotos: [CropChoice] = IDDocument.allCases.map { .idPhoto($0) }
 
     /// The shape to crop to, for a photo of the given size.
     public func shape(for photo: PixelSize) -> CropShape {
@@ -43,6 +48,8 @@ public enum CropChoice: Codable, Hashable, Sendable {
             size.shape(for: photo)
         case .wallpaper(let screen):
             CropShape(width: screen.width, height: screen.height)
+        case .idPhoto(let document):
+            document.shape
         case .original:
             CropShape(width: photo.width, height: photo.height)
         }

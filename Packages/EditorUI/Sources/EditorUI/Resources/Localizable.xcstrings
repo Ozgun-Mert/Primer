@@ -45,6 +45,17 @@
         }
       }
     },
+    "Check your authority's own photo rules. Retouching is off for ID photos." : {
+      "comment" : "Shown on the crop screen for every ID photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your authority's own photo rules. Retouching is off for ID photos."
+          }
+        }
+      }
+    },
     "Choose a photo" : {
       "comment" : "The large button on the first screen",
       "localizations" : {
@@ -221,6 +232,17 @@
         }
       }
     },
+    "ID photo" : {
+      "comment" : "The group of crop shapes for passport and visa photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID photo"
+          }
+        }
+      }
+    },
     "Looking for faces" : {
       "comment" : "Shown while the face detection test runs",
       "localizations" : {
@@ -342,6 +364,17 @@
         }
       }
     },
+    "Primer can't find a face. Use a photo that faces the camera." : {
+      "comment" : "Shown on the crop screen when an ID photo is chosen but no face was found",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer can't find a face. Use a photo that faces the camera."
+          }
+        }
+      }
+    },
     "Print" : {
       "comment" : "The group of crop shapes for paper prints",
       "localizations" : {
@@ -426,6 +459,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saved to Photos"
+          }
+        }
+      }
+    },
+    "Schengen visa" : {
+      "comment" : "The crop shape for a Schengen visa photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schengen visa"
           }
         }
       }
@@ -518,6 +562,17 @@
         }
       }
     },
+    "The head is too large for this photo. Take one from a little further away." : {
+      "comment" : "Shown on the crop screen when the face is too close for an ID photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The head is too large for this photo. Take one from a little further away."
+          }
+        }
+      }
+    },
     "The original photo" : {
       "comment" : "VoiceOver's name for the photo while comparing",
       "localizations" : {
@@ -602,6 +657,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To save, allow Primer to add photos in Settings, under Privacy."
+          }
+        }
+      }
+    },
+    "UK passport" : {
+      "comment" : "The crop shape for a printed UK passport photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UK passport"
+          }
+        }
+      }
+    },
+    "US passport" : {
+      "comment" : "The crop shape for a US passport photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US passport"
           }
         }
       }

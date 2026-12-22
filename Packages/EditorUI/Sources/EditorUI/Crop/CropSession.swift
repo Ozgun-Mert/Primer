@@ -11,4 +11,15 @@ struct CropSession {
 
     /// The middle of each face Vision found, so VoiceOver can offer to centre each person.
     var faceMiddles: [Position] = []
+
+    /// What went wrong with the last ID photo, if anything.
+    var idPhotoProblem: IDPhotoProblem?
+}
+
+/// Why an ID photo can't be made as the document asks.
+enum IDPhotoProblem {
+    /// Vision found no face, so the head can't be placed.
+    case noFace
+    /// The head is too large for the photo, because the camera was too close.
+    case tooClose
 }

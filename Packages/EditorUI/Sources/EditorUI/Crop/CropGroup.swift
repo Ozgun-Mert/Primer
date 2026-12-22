@@ -6,6 +6,7 @@ enum CropGroup: CaseIterable, Hashable {
     case socialMedia
     case print
     case wallpaper
+    case idPhoto
 
     /// The group's name on its button.
     var name: LocalizedStringKey {
@@ -13,6 +14,7 @@ enum CropGroup: CaseIterable, Hashable {
         case .socialMedia: "Social media"
         case .print: "Print"
         case .wallpaper: "Wallpaper"
+        case .idPhoto: "ID photo"
         }
     }
 
@@ -25,6 +27,8 @@ enum CropGroup: CaseIterable, Hashable {
             CropChoice.prints
         case .wallpaper:
             screen.map { [.wallpaper(screen: $0)] } ?? []
+        case .idPhoto:
+            CropChoice.idPhotos
         }
     }
 
@@ -33,6 +37,7 @@ enum CropGroup: CaseIterable, Hashable {
         switch choice {
         case .print: self = .print
         case .wallpaper: self = .wallpaper
+        case .idPhoto: self = .idPhoto
         default: self = .socialMedia
         }
     }

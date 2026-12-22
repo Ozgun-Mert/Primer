@@ -85,14 +85,18 @@ Only the owner can change these.
 
 **Done when:** the middle of the face is at most 2% of the picture width away from the centre whenever the photo has enough room, and no face in the front group is ever cut.
 
-**ID photos.** A head outline shows where the face belongs, and all retouching is switched off, because many authorities reject edited photos. The app says that the user must check their authority's own rules. First sizes:
+**ID photos.** A head outline shows where the face belongs, and all retouching is switched off, because many authorities reject edited photos. The app says that the user must check their authority's own rules. Primer offers only documents whose size and head position come from an official source:
 
 | Document | Size | Head position | Checked on 22 December 2026 |
 |---|---|---|---|
 | UK passport, printed | 35 × 45 mm | 29 to 34 mm from crown to chin | [gov.uk](https://www.gov.uk/photos-for-passports/photo-requirements). For online applications the UK asks for uncropped photos. |
 | Schengen visa | 35 × 45 mm | At least 13 mm from eyes to chin | [Czech foreign ministry](https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html). Other countries may add rules. |
-| Turkish passport and ID card | 50 × 60 mm | Not confirmed yet | A Turkish consulate document |
-| US passport | 2 × 2 inches | Not confirmed yet | Size from secondary sources only |
+| US passport | 2 × 2 inches (51 × 51 mm) | 1 to 1 3/8 inches (25 to 35 mm) from chin to top of head | [travel.state.gov](https://travel.state.gov/en/passports/apply/help/photos.html) |
+
+- Primer aims for the middle of each range: 31.5 mm for the UK and 30 mm for the US. For the Schengen visa it aims for 16 mm from eyes to chin, safely above the minimum. It assumes that the eyes sit halfway between the top of the head and the chin.
+- The saved photo has exactly the document's size at 600 pixels per inch, such as 827 × 1,063 pixels for 35 × 45 mm, and says so in its photo details, so it prints at the right size.
+- When the head is too large for the photo, Primer says to take one from a little further away. Without a face, it says to use a photo that faces the camera.
+- **Turkish passport and ID card:** not offered yet. A [Turkish consulate](https://newyork-bk.mfa.gov.tr/Content/assets/consulate/images/localCache/1/e4de8dcf-3c57-42d8-adae-46d1352f1cfc.pdf) gives the size, 50 × 60 mm, but no head position. The format comes back once an official source for the head position is found.
 
 Germany has not accepted private phone photos for passports and ID cards [since May 2025](https://brandenburg.de/de/25107), so the app does not offer a German format.
 

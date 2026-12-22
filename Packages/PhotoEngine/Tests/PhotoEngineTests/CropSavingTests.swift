@@ -94,3 +94,25 @@ private func uprightPicture(of file: Data) -> CGImage? {
     ]
     return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
 }
+
+@Test(arguments: [CGImagePropertyOrientation.up, .right])
+func idPhotoHasTheDocumentsExactSize(orientation: CGImagePropertyOrientation) async throws {
+    // Both photos are 900 × 1,200 pixels once upright.
+    let sideways = orientation == .right
+    let original = try makeJPEG(
+        width: sideways ? 1_200 : 900, height: sideways ? 900 : 1_200, orientation: orientation)
+    let photo = try PhotoFile(data: original)
+    var recipe = EditRecipe()
+    // 630 × 810 pixels: the 7 to 9 shape of a UK passport photo.
+    let area = Area(x: 0.1, y: 0.1, width: 0.7, height: 0.675)
+    recipe.crop = CropEdit(choice: .idPhoto(.ukPassport), area: area)
+
+    let saved = try await Renderer().finishedFile(of: photo, with: recipe)
+
+    let header = try #require(PhotoHeader(of: saved))
+    #expect(header.uprightWidth == IDDocument.ukPassport.pixelSize.width)
+    #expect(header.uprightHeight == IDDocument.ukPassport.pixelSize.height)
+    let source = try #require(CGImageSourceCreateWithData(saved as CFData, nil))
+    let details = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
+    #expect((details?[kCGImagePropertyDPIWidth] as? Double) == IDDocument.pixelsPerInch)
+}

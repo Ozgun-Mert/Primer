@@ -43,6 +43,12 @@ extension EditorModel {
 
     /// Crops to a shape with the people in the middle. With `tapped`, that person alone.
     func crop(to choice: CropChoice, tapped: Position? = nil) async {
+        cropSession.idPhotoProblem = nil
+        if case .idPhoto(let document) = choice,
+            await cropIDPhoto(document, tapped: tapped)
+        {
+            return
+        }
         guard choice != .original else {
             var recipe = history.current
             recipe.crop = CropEdit()
@@ -54,6 +60,28 @@ extension EditorModel {
         var recipe = history.current
         recipe.crop = CropEdit(choice: choice, area: plan.rect.area(on: photoSize))
         change(to: recipe)
+    }
+
+    /// Places the head the way the document asks. Returns false without a face, after noting
+    /// the problem, so the photo is cropped to the shape in the middle instead.
+    private func cropIDPhoto(_ document: IDDocument, tapped: Position?) async -> Bool {
+        let faces = await findings.faces
+        let tappedFace = tapped.flatMap { point in
+            faces.first {
+                point.x >= $0.box.x && point.x <= $0.box.x + $0.box.width
+                    && point.y >= $0.box.y && point.y <= $0.box.y + $0.box.height
+            }
+        }
+        guard let face = tappedFace ?? faces.max(by: { $0.box.height < $1.box.height }) else {
+            cropSession.idPhotoProblem = .noFace
+            return false
+        }
+        let plan = IDPhotoPlanner(photo: photoSize).plan(for: document, face: face)
+        cropSession.idPhotoProblem = plan.isTooClose ? .tooClose : nil
+        var recipe = history.current
+        recipe.crop = CropEdit(choice: .idPhoto(document), area: plan.rect.area(on: photoSize))
+        change(to: recipe)
+        return true
     }
 
     /// Puts the tapped person in the middle of the chosen shape.

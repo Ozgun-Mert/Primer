@@ -79,6 +79,24 @@ final class CropTests: XCTestCase {
     }
 
     @MainActor
+    func testIDPhotoTakesThreeTapsAndExplainsWhatIsMissing() throws {
+        let app = openEditor()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Crop", in: app).tap()
+        XCTAssertTrue(app.buttons["ID photo"].waitForExistence(timeout: 10))
+        app.buttons["ID photo"].tap()
+        app.buttons["UK passport"].tap()
+
+        // The test photo shows no one, so Primer says what kind of photo works.
+        let noFace = app.staticTexts["Primer can't find a face. Use a photo that faces the camera."]
+        XCTAssertTrue(noFace.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["UK passport"].isSelected)
+        attachScreenshot(of: app, named: "Crop, ID photo")
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
     private func openEditor(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"] + extraArguments

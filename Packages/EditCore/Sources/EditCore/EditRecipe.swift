@@ -12,6 +12,19 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     /// The crop, which is drawn last.
     public var crop = CropEdit()
 
+    /// False for ID photos, because many authorities reject retouched photos. The face tools
+    /// check it before they change skin, teeth, eyes or makeup.
+    public var allowsRetouching: Bool {
+        guard case .idPhoto = crop.choice else { return true }
+        return false
+    }
+
+    /// The exact size the saved photo must have, or nil to keep the cropped pixels as they are.
+    public var exactSize: PixelSize? {
+        guard case .idPhoto(let document) = crop.choice else { return nil }
+        return document.pixelSize
+    }
+
     /// Creates a recipe that changes nothing.
     public init() {}
 

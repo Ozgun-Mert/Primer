@@ -1,19 +1,17 @@
 import EditCore
 import SwiftUI
 
-/// The line above the shapes: what to do next, or a warning when a print would look blurry.
+/// The line above the shapes: what to do next, a warning when a print would look blurry, or
+/// what to know about an ID photo.
 struct CropHint: View {
     let model: EditorModel
 
     var body: some View {
         Group {
-            if isBlurryPrint {
-                Label {
-                    Text("This print would look blurry. Choose a smaller size.", bundle: .module)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle")
-                }
-                .foregroundStyle(.primary)
+            if case .idPhoto = model.cropChoice {
+                warning(idPhotoText)
+            } else if isBlurryPrint {
+                warning("This print would look blurry. Choose a smaller size.")
             } else {
                 Text(
                     "Choose a shape, then tap a person to put them in the middle.", bundle: .module
@@ -24,6 +22,27 @@ struct CropHint: View {
         .font(.callout)
         .multilineTextAlignment(.center)
         .padding(.horizontal)
+    }
+
+    private func warning(_ text: LocalizedStringKey) -> some View {
+        Label {
+            Text(text, bundle: .module)
+        } icon: {
+            Image(systemName: "exclamationmark.triangle")
+        }
+        .foregroundStyle(.primary)
+    }
+
+    /// ID photos always remind people to check the rules, unless something needs fixing first.
+    private var idPhotoText: LocalizedStringKey {
+        switch model.cropSession.idPhotoProblem {
+        case .noFace:
+            "Primer can't find a face. Use a photo that faces the camera."
+        case .tooClose:
+            "The head is too large for this photo. Take one from a little further away."
+        case nil:
+            "Check your authority's own photo rules. Retouching is off for ID photos."
+        }
     }
 
     private var isBlurryPrint: Bool {

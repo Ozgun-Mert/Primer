@@ -13,6 +13,7 @@ extension CropChoice {
         case .profilePicture: "Profile picture"
         case .print(let size): size.name
         case .wallpaper: "This screen"
+        case .idPhoto(let document): document.name
         case .original: "Original shape"
         }
     }
@@ -24,7 +25,7 @@ extension CropChoice {
         case .grid: "3:4"
         case .story: "9:16"
         case .videoCover: "16:9"
-        case .square, .profilePicture, .print, .wallpaper, .original: nil
+        case .square, .profilePicture, .print, .wallpaper, .idPhoto, .original: nil
         }
     }
 }
@@ -37,6 +38,17 @@ extension PrintSize {
         case .thirteenByEighteen: "13 × 18 cm"
         case .twentyByThirty: "20 × 30 cm"
         case .a4: "A4"
+        }
+    }
+}
+
+extension IDDocument {
+    /// The document's everyday name.
+    var name: LocalizedStringKey {
+        switch self {
+        case .ukPassport: "UK passport"
+        case .schengenVisa: "Schengen visa"
+        case .usPassport: "US passport"
         }
     }
 }

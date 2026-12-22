@@ -42,8 +42,10 @@ public actor Renderer {
         let stored = recipe.crop.area.map {
             StoredArea.of($0, orientation: photo.header.orientation)
         }
+        let pixelsPerInch = recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch
         return try PhotoEncoder.file(
-            from: fullSizePicture(of: photo, with: recipe), like: photo, cutTo: stored)
+            from: fullSizePicture(of: photo, with: recipe), like: photo, cutTo: stored,
+            pixelsPerInch: pixelsPerInch)
     }
 
     /// The photo drawn at full size and cropped, still turned the way the camera stored it, in
@@ -54,14 +56,18 @@ public actor Renderer {
         guard let original = CIImage(data: photo.originalData, options: options) else {
             throw UnreadablePhoto()
         }
-        let picture = edited(original, with: recipe)
+        var picture = edited(original, with: recipe)
+        var drawnPart = kept(of: original.extent, by: recipe, photo: photo)
+        if let size = storedExactSize(of: recipe, photo: photo) {
+            picture = resized(picture.cropped(to: drawnPart), to: size)
+            drawnPart = CGRect(x: 0, y: 0, width: size.width, height: size.height)
+        }
         let colours = original.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)
         let format: CIFormat = photo.bitDepth > 8 ? .RGBA16 : .RGBA8
         guard
             let colours,
             let drawn = context.createCGImage(
-                picture, from: kept(of: original.extent, by: recipe, photo: photo), format: format,
-                colorSpace: colours)
+                picture, from: drawnPart, format: format, colorSpace: colours)
         else { throw SavingFailed() }
         return drawn
     }
@@ -75,6 +81,31 @@ public actor Renderer {
         let rect = stored.pixels(on: size)
         let bottom = size.height - rect.y - rect.height
         return CGRect(x: rect.x, y: bottom, width: rect.width, height: rect.height)
+    }
+
+    /// The exact size an ID photo must have, measured on the camera's stored pixels, which are
+    /// turned sideways in some photos.
+    private func storedExactSize(of recipe: EditRecipe, photo: PhotoFile) -> PixelSize? {
+        guard let size = recipe.exactSize else { return nil }
+        let sideways: [CGImagePropertyOrientation] = [.left, .leftMirrored, .right, .rightMirrored]
+        guard sideways.contains(photo.header.orientation) else { return size }
+        return PixelSize(width: size.height, height: size.width)
+    }
+
+    /// The picture scaled to exactly the given size, starting at the bottom left corner. Only
+    /// ID photos are scaled, because authorities ask for an exact size.
+    private func resized(_ picture: CIImage, to size: PixelSize) -> CIImage {
+        let extent = picture.extent
+        let scaleY = Double(size.height) / extent.height
+        let scaleX = Double(size.width) / extent.width
+        // Repeating the edge pixels outward keeps the borders from fading while scaling.
+        return picture.clampedToExtent()
+            .transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
+            .applyingFilter(
+                "CILanczosScaleTransform",
+                parameters: [kCIInputScaleKey: scaleY, kCIInputAspectRatioKey: scaleX / scaleY]
+            )
+            .cropped(to: CGRect(x: 0, y: 0, width: size.width, height: size.height))
     }
 
     /// The recipe's edits, in the order from docs/ARCHITECTURE.md, section 3.

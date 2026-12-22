@@ -24,7 +24,8 @@ struct CropCanvas: View {
                         .position(x: photo.midX, y: photo.midY)
                     if let area = shownArea {
                         CropFrame(
-                            photo: photo, area: area, isRound: model.cropChoice == .profilePicture)
+                            photo: photo, area: area,
+                            isRound: model.cropChoice == .profilePicture, head: headOutline)
                     }
                 }
                 .contentShape(Rectangle())
@@ -37,6 +38,11 @@ struct CropCanvas: View {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+    }
+
+    private var headOutline: (crown: Double, chin: Double)? {
+        guard case .idPhoto(let document) = model.cropChoice else { return nil }
+        return document.headOutline
     }
 
     /// The frame as it is now, while a finger is still moving it.
