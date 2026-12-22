@@ -10,6 +10,11 @@ let package = Package(
     ],
     targets: [
         .target(name: "EditCore"),
-        .testTarget(name: "EditCoreTests", dependencies: ["EditCore"]),
+        .testTarget(
+            name: "EditCoreTests",
+            dependencies: ["EditCore"],
+            // The tests read these files from the source folder themselves.
+            exclude: ["RecordedFindings"]
+        ),
     ]
 )

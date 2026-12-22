@@ -12,6 +12,9 @@ let package = Package(
         .package(path: "../EditCore")
     ],
     targets: [
-        .target(name: "PhotoEngine", dependencies: ["EditCore"])
+        .target(name: "PhotoEngine", dependencies: ["EditCore"]),
+        // A check that CI runs on GitHub's Mac. It is not part of the app.
+        .executableTarget(name: "VisionCheck"),
+        .testTarget(name: "PhotoEngineTests", dependencies: ["PhotoEngine", "EditCore"]),
     ]
 )
