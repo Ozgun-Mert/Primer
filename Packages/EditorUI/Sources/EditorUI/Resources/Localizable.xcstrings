@@ -1,6 +1,61 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "10 × 15 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 × 15 cm"
+          }
+        }
+      }
+    },
+    "13 × 18 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "13 × 18 cm"
+          }
+        }
+      }
+    },
+    "20 × 30 cm" : {
+      "comment" : "A photo print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "20 × 30 cm"
+          }
+        }
+      }
+    },
+    "A4" : {
+      "comment" : "The A4 paper size for prints",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A4"
+          }
+        }
+      }
+    },
+    "Check your authority's own photo rules. Retouching is off for ID photos." : {
+      "comment" : "Shown on the crop screen for every ID photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your authority's own photo rules. Retouching is off for ID photos."
+          }
+        }
+      }
+    },
     "Choose a photo" : {
       "comment" : "The large button on the first screen",
       "localizations" : {
@@ -19,6 +74,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose a photo to test"
+          }
+        }
+      }
+    },
+    "Choose a shape, then tap a person to put them in the middle." : {
+      "comment" : "The help line on the crop screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a shape, then tap a person to put them in the middle."
           }
         }
       }
@@ -52,6 +118,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue editing"
+          }
+        }
+      }
+    },
+    "Crop" : {
+      "comment" : "The tool button that opens smart crop",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop"
+          }
+        }
+      }
+    },
+    "Crop frame" : {
+      "comment" : "VoiceOver name of the frame that shows what the crop keeps",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop frame"
           }
         }
       }
@@ -133,6 +221,28 @@
         }
       }
     },
+    "Grid" : {
+      "comment" : "A crop shape for a profile grid, 3 to 4",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grid"
+          }
+        }
+      }
+    },
+    "ID photo" : {
+      "comment" : "The group of crop shapes for passport and visa photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID photo"
+          }
+        }
+      }
+    },
     "Looking for faces" : {
       "comment" : "Shown while the face detection test runs",
       "localizations" : {
@@ -140,6 +250,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looking for faces"
+          }
+        }
+      }
+    },
+    "Move down" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        }
+      }
+    },
+    "Move left" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move left"
+          }
+        }
+      }
+    },
+    "Move right" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move right"
+          }
+        }
+      }
+    },
+    "Move up" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
           }
         }
       }
@@ -184,6 +338,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opening the photo"
+          }
+        }
+      }
+    },
+    "Original shape" : {
+      "comment" : "The crop choice that keeps the photo's own shape",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original shape"
+          }
+        }
+      }
+    },
+    "Post" : {
+      "comment" : "A crop shape for social media posts, 4 to 5",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post"
+          }
+        }
+      }
+    },
+    "Primer can't find a face. Use a photo that faces the camera." : {
+      "comment" : "Shown on the crop screen when an ID photo is chosen but no face was found",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer can't find a face. Use a photo that faces the camera."
+          }
+        }
+      }
+    },
+    "Print" : {
+      "comment" : "The group of crop shapes for paper prints",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print"
+          }
+        }
+      }
+    },
+    "Profile picture" : {
+      "comment" : "A square crop shape that apps show as a circle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile picture"
+          }
+        }
+      }
+    },
+    "Put person %lld in the middle" : {
+      "comment" : "VoiceOver action that centres the crop on one person",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put person %lld in the middle"
           }
         }
       }
@@ -243,6 +463,17 @@
         }
       }
     },
+    "Schengen visa" : {
+      "comment" : "The crop shape for a Schengen visa photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schengen visa"
+          }
+        }
+      }
+    },
     "Share" : {
       "comment" : "The button that shares the saved photo",
       "localizations" : {
@@ -287,6 +518,39 @@
         }
       }
     },
+    "Social media" : {
+      "comment" : "The group of crop shapes for social media",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Social media"
+          }
+        }
+      }
+    },
+    "Square" : {
+      "comment" : "A square crop shape",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Square"
+          }
+        }
+      }
+    },
+    "Story" : {
+      "comment" : "A crop shape for full-screen stories, 9 to 16",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Story"
+          }
+        }
+      }
+    },
     "Test face detection" : {
       "comment" : "The button on the first screen of test builds that opens the face detection test",
       "localizations" : {
@@ -294,6 +558,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Test face detection"
+          }
+        }
+      }
+    },
+    "The head is too large for this photo. Take one from a little further away." : {
+      "comment" : "Shown on the crop screen when the face is too close for an ID photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The head is too large for this photo. Take one from a little further away."
           }
         }
       }
@@ -320,6 +595,17 @@
         }
       }
     },
+    "The whole photo" : {
+      "comment" : "VoiceOver value of the crop frame when nothing is cropped",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The whole photo"
+          }
+        }
+      }
+    },
     "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos." : {
       "comment" : "Shown when a chosen photo can't be opened",
       "localizations" : {
@@ -342,6 +628,28 @@
         }
       }
     },
+    "This print would look blurry. Choose a smaller size." : {
+      "comment" : "Warning on the crop screen when the photo has too few pixels for the print size",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This print would look blurry. Choose a smaller size."
+          }
+        }
+      }
+    },
+    "This screen" : {
+      "comment" : "The wallpaper crop shape, exactly the shape of the screen in use",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This screen"
+          }
+        }
+      }
+    },
     "To save, allow Primer to add photos in Settings, under Privacy." : {
       "comment" : "Shown when the user hasn't allowed Primer to add photos",
       "localizations" : {
@@ -353,6 +661,28 @@
         }
       }
     },
+    "UK passport" : {
+      "comment" : "The crop shape for a printed UK passport photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UK passport"
+          }
+        }
+      }
+    },
+    "US passport" : {
+      "comment" : "The crop shape for a US passport photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US passport"
+          }
+        }
+      }
+    },
     "Undo" : {
       "comment" : "The editor button that takes back the last change",
       "localizations" : {
@@ -360,6 +690,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Undo"
+          }
+        }
+      }
+    },
+    "Video cover" : {
+      "comment" : "A crop shape for the cover of a video, 16 to 9",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video cover"
+          }
+        }
+      }
+    },
+    "Wallpaper" : {
+      "comment" : "The group with the crop shape for a screen wallpaper",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wallpaper"
           }
         }
       }
@@ -382,6 +734,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your photo"
+          }
+        }
+      }
+    },
+    "Zoom in" : {
+      "comment" : "VoiceOver action that makes the crop frame cover less of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in"
+          }
+        }
+      }
+    },
+    "Zoom out" : {
+      "comment" : "VoiceOver action that makes the crop frame cover more of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom out"
           }
         }
       }

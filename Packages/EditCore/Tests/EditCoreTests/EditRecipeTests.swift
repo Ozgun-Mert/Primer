@@ -67,3 +67,26 @@ import Testing
     #expect(brighter != EditRecipe())
     #expect(brighter != warmer)
 }
+
+@Test func recipeSavedBeforeCropHasNoCrop() throws {
+    let saved = #"{"version":1,"light":{"brightness":0,"contrast":0,"warmth":0,"colour":0}}"#
+
+    let loaded = try JSONDecoder().decode(EditRecipe.self, from: Data(saved.utf8))
+
+    #expect(loaded.crop == CropEdit())
+}
+
+@Test func cropSurvivesSavingAndLoading() throws {
+    var recipe = EditRecipe()
+    recipe.crop = CropEdit(choice: .story, area: Area(x: 0.2, y: 0, width: 0.4, height: 1))
+
+    let loaded = try JSONDecoder().decode(EditRecipe.self, from: JSONEncoder().encode(recipe))
+
+    #expect(loaded == recipe)
+}
+
+@Test func originalShapeIsThePhotosOwn() {
+    let shape = CropChoice.original.shape(for: PixelSize(width: 4_032, height: 3_024))
+
+    #expect(shape == CropShape(width: 4, height: 3))
+}

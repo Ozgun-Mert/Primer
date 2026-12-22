@@ -2,6 +2,7 @@ import CoreGraphics
 import CoreImage
 import EditCore
 import Foundation
+import ImageIO
 
 /// Draws a photo from its original and the recipe, away from the screen.
 ///
@@ -24,35 +25,87 @@ public actor Renderer {
     public func preview(
         of photo: PhotoFile, with recipe: EditRecipe, longestSide: Int
     ) -> CGImage? {
-        // No tool changes pixels yet. Each tool adds its step to `edited` in its own milestone,
-        // and then the preview is drawn through it too.
-        PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
+        // The light tools add their steps to `edited` in milestone 4, and then the preview is
+        // drawn through it too.
+        let whole = PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
+        guard let whole, let area = recipe.crop.area else { return whole }
+        let size = PixelSize(width: whole.width, height: whole.height)
+        let kept = area.pixels(on: size)
+        return whole.cropping(
+            to: CGRect(x: kept.x, y: kept.y, width: kept.width, height: kept.height))
     }
 
     /// The finished file at full size, in the original's format and with its photo details.
     public func finishedFile(of photo: PhotoFile, with recipe: EditRecipe) throws -> Data {
         // With nothing changed, the original bytes are the best possible copy.
         guard recipe != EditRecipe() else { return photo.originalData }
-        return try PhotoEncoder.file(from: fullSizePicture(of: photo, with: recipe), like: photo)
+        let stored = recipe.crop.area.map {
+            StoredArea.of($0, orientation: photo.header.orientation)
+        }
+        let pixelsPerInch = recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch
+        return try PhotoEncoder.file(
+            from: fullSizePicture(of: photo, with: recipe), like: photo, cutTo: stored,
+            pixelsPerInch: pixelsPerInch)
     }
 
-    /// The photo drawn at full size, still turned the way the camera stored it, in the
-    /// original's colour space and bit depth.
+    /// The photo drawn at full size and cropped, still turned the way the camera stored it, in
+    /// the original's colour space and bit depth.
     func fullSizePicture(of photo: PhotoFile, with recipe: EditRecipe) throws -> CGImage {
         // The orientation stays in the photo details, so the pixels keep the camera's order.
         let options: [CIImageOption: Any] = [.applyOrientationProperty: false]
         guard let original = CIImage(data: photo.originalData, options: options) else {
             throw UnreadablePhoto()
         }
-        let picture = edited(original, with: recipe)
+        var picture = edited(original, with: recipe)
+        var drawnPart = kept(of: original.extent, by: recipe, photo: photo)
+        if let size = storedExactSize(of: recipe, photo: photo) {
+            picture = resized(picture.cropped(to: drawnPart), to: size)
+            drawnPart = CGRect(x: 0, y: 0, width: size.width, height: size.height)
+        }
         let colours = original.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)
         let format: CIFormat = photo.bitDepth > 8 ? .RGBA16 : .RGBA8
         guard
             let colours,
             let drawn = context.createCGImage(
-                picture, from: original.extent, format: format, colorSpace: colours)
+                picture, from: drawnPart, format: format, colorSpace: colours)
         else { throw SavingFailed() }
         return drawn
+    }
+
+    /// The part of the stored pixels that the crop keeps, in Core Image's coordinates, which
+    /// start at the bottom left.
+    private func kept(of extent: CGRect, by recipe: EditRecipe, photo: PhotoFile) -> CGRect {
+        guard let area = recipe.crop.area else { return extent }
+        let stored = StoredArea.of(area, orientation: photo.header.orientation)
+        let size = PixelSize(width: Int(extent.width), height: Int(extent.height))
+        let rect = stored.pixels(on: size)
+        let bottom = size.height - rect.y - rect.height
+        return CGRect(x: rect.x, y: bottom, width: rect.width, height: rect.height)
+    }
+
+    /// The exact size an ID photo must have, measured on the camera's stored pixels, which are
+    /// turned sideways in some photos.
+    private func storedExactSize(of recipe: EditRecipe, photo: PhotoFile) -> PixelSize? {
+        guard let size = recipe.exactSize else { return nil }
+        let sideways: [CGImagePropertyOrientation] = [.left, .leftMirrored, .right, .rightMirrored]
+        guard sideways.contains(photo.header.orientation) else { return size }
+        return PixelSize(width: size.height, height: size.width)
+    }
+
+    /// The picture scaled to exactly the given size, starting at the bottom left corner. Only
+    /// ID photos are scaled, because authorities ask for an exact size.
+    private func resized(_ picture: CIImage, to size: PixelSize) -> CIImage {
+        let extent = picture.extent
+        let scaleY = Double(size.height) / extent.height
+        let scaleX = Double(size.width) / extent.width
+        // Repeating the edge pixels outward keeps the borders from fading while scaling.
+        return picture.clampedToExtent()
+            .transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
+            .applyingFilter(
+                "CILanczosScaleTransform",
+                parameters: [kCIInputScaleKey: scaleY, kCIInputAspectRatioKey: scaleX / scaleY]
+            )
+            .cropped(to: CGRect(x: 0, y: 0, width: size.width, height: size.height))
     }
 
     /// The recipe's edits, in the order from docs/ARCHITECTURE.md, section 3.

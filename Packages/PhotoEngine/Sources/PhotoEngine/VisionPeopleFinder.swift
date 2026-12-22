@@ -31,12 +31,21 @@ public struct VisionPeopleFinder: PeopleFinder {
         case .newer:
             faces = try await NewerFaceRequest.faces(in: photo, orientation: orientation)
         }
-        var bodyRequest = DetectHumanRectanglesRequest()
-        bodyRequest.upperBodyOnly = false
-        let bodies = try await bodyRequest.perform(on: photo, orientation: orientation)
-        return PhotoFindings(
-            faces: faces,
-            bodies: bodies.map { VisionPosition.photoArea(of: $0.boundingBox.cgRect) }
-        )
+        // Bodies and the main object only improve the crop, so a photo still opens when
+        // Vision can't find them, as on some simulators.
+        let bodies = (try? await findBodies(in: photo, orientation: orientation)) ?? []
+        let mainObject =
+            faces.isEmpty && bodies.isEmpty
+            ? (try? MainObjectFinder.area(in: photo, orientation: orientation)) : nil
+        return PhotoFindings(faces: faces, bodies: bodies, mainObject: mainObject)
+    }
+
+    private func findBodies(in photo: Data, orientation: CGImagePropertyOrientation) async throws
+        -> [Area]
+    {
+        var request = DetectHumanRectanglesRequest()
+        request.upperBodyOnly = false
+        let bodies = try await request.perform(on: photo, orientation: orientation)
+        return bodies.map { VisionPosition.photoArea(of: $0.boundingBox.cgRect) }
     }
 }

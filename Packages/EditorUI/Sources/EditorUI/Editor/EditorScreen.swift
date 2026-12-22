@@ -1,27 +1,42 @@
 import SwiftUI
 
-/// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, Compare below.
+/// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, and the tools
+/// below it, within reach of the thumb.
 ///
-/// The tools come with the later milestones, and each adds its button to the bottom.
+/// More tools come with the later milestones, and each adds its button to the bottom.
 struct EditorScreen: View {
     @Bindable var model: EditorModel
     let close: () -> Void
 
+    @Environment(\.displayScale) private var displayScale
+
+    /// The window's size in points, which on iPhone and iPad is the screen's.
+    @State private var window = CGSize.zero
+
     var body: some View {
         VStack(spacing: 0) {
             EditorTopBar(model: model, close: close)
-            ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
-            Toggle(isOn: $model.isComparing) {
-                Label {
-                    Text("Compare", bundle: .module)
-                } icon: {
-                    Image(systemName: "square.split.2x1")
-                }
-                .frame(minHeight: 44)
+            if model.isCropping {
+                CropCanvas(model: model)
+                CropHint(model: model)
+                    .padding(.top, 8)
+                CropShapePicker(
+                    model: model, screen: ScreenPixels.size(window: window, scale: displayScale)
+                )
+                .padding(.top, 8)
+            } else {
+                ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
             }
-            .toggleStyle(.button)
-            .buttonStyle(.bordered)
-            .padding()
+            EditorToolBar(model: model)
+        }
+        .background {
+            Color.clear
+                .ignoresSafeArea()
+                .onGeometryChange(for: CGSize.self) {
+                    $0.size
+                } action: {
+                    window = $0
+                }
         }
         .navigationBarBackButtonHidden(true)
         .task { await model.drawPreviews() }
