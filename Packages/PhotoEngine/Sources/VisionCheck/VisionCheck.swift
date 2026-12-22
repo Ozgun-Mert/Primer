@@ -14,28 +14,31 @@ struct VisionCheck {
             print("The test picture could not be made.")
             return
         }
-        var rows = ["| Request | Works on this Mac |", "|---|---|"]
-        rows.append(await row("VNDetectFaceLandmarksRequest (older)") {
+        let olderFaces = await row("VNDetectFaceLandmarksRequest (older)") {
             try VNImageRequestHandler(cgImage: picture).perform([VNDetectFaceLandmarksRequest()])
-        })
-        rows.append(await row("DetectFaceLandmarksRequest (newer)") {
+        }
+        let newerFaces = await row("DetectFaceLandmarksRequest (newer)") {
             _ = try await DetectFaceLandmarksRequest().perform(on: picture)
-        })
-        rows.append(await row("DetectHumanRectanglesRequest") {
+        }
+        let bodies = await row("DetectHumanRectanglesRequest") {
             _ = try await DetectHumanRectanglesRequest().perform(on: picture)
-        })
-        rows.append(await row("GeneratePersonInstanceMaskRequest") {
+        }
+        let personMasks = await row("GeneratePersonInstanceMaskRequest") {
             _ = try await GeneratePersonInstanceMaskRequest().perform(on: picture)
-        })
-        rows.append(await row("GeneratePersonSegmentationRequest") {
+        }
+        let personMask = await row("GeneratePersonSegmentationRequest") {
             _ = try await GeneratePersonSegmentationRequest().perform(on: picture)
-        })
-        rows.append(await row("GenerateForegroundInstanceMaskRequest") {
+        }
+        let objectMasks = await row("GenerateForegroundInstanceMaskRequest") {
             _ = try await GenerateForegroundInstanceMaskRequest().perform(on: picture)
-        })
-        rows.append(await row("DetectHorizonRequest") {
+        }
+        let horizon = await row("DetectHorizonRequest") {
             _ = try await DetectHorizonRequest().perform(on: picture)
-        })
+        }
+        let rows = [
+            "| Request | Works on this Mac |", "|---|---|",
+            olderFaces, newerFaces, bodies, personMasks, personMask, objectMasks, horizon,
+        ]
         print(rows.joined(separator: "\n"))
     }
 
