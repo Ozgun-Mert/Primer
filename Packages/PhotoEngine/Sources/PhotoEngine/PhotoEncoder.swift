@@ -12,7 +12,11 @@ enum PhotoEncoder {
         [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
     }
 
-    static func file(from picture: CGImage, like photo: PhotoFile) throws -> Data {
+    /// Writes the picture like the original. `stored` is the cropped part of the camera's
+    /// pixels, so the gain map can be cut the same way.
+    static func file(from picture: CGImage, like photo: PhotoFile, cutTo stored: Area?) throws
+        -> Data
+    {
         guard let source = CGImageSourceCreateWithData(photo.originalData as CFData, nil) else {
             throw UnreadablePhoto()
         }
@@ -24,16 +28,30 @@ enum PhotoEncoder {
         var details = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] ?? [:]
         // The highest setting, because the photo is compressed once more. PNG ignores it.
         details[kCGImageDestinationLossyCompressionQuality] = 1.0
+        details[kCGImagePropertyExifDictionary] = exif(of: details, sizedLike: picture)
         CGImageDestinationAddImage(destination, picture, details as CFDictionary)
-        // No tool moves pixels yet, so the original gain map still fits. Crop in milestone 3
-        // has to cut it the same way.
         for type in gainMapTypes {
-            if let gainMap = CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, type) {
-                CGImageDestinationAddAuxiliaryDataInfo(destination, type, gainMap)
+            guard let gainMap = CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, type)
+            else { continue }
+            let fitting = stored.map { GainMapCrop.cropped(gainMap, to: $0) } ?? gainMap
+            if let fitting {
+                CGImageDestinationAddAuxiliaryDataInfo(destination, type, fitting)
             }
         }
         guard CGImageDestinationFinalize(destination) else { throw SavingFailed() }
         return file as Data
+    }
+
+    /// The camera details with the picture's own size, which changes when it is cropped.
+    private static func exif(of details: [CFString: Any], sizedLike picture: CGImage) -> Any? {
+        guard var exif = details[kCGImagePropertyExifDictionary] as? [CFString: Any] else {
+            return details[kCGImagePropertyExifDictionary]
+        }
+        if exif[kCGImagePropertyExifPixelXDimension] != nil {
+            exif[kCGImagePropertyExifPixelXDimension] = picture.width
+            exif[kCGImagePropertyExifPixelYDimension] = picture.height
+        }
+        return exif
     }
 
     /// True when the file has either kind of HDR gain map.

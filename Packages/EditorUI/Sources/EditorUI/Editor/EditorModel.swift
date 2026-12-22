@@ -31,7 +31,13 @@ final class EditorModel {
     /// How far saving has got.
     private(set) var saving = SaveProgress.notStarted
 
-    @ObservationIgnored private let renderer = Renderer()
+    /// True while the crop tool is open.
+    var isCropping = false
+
+    /// What the crop tool needs: the whole photo and what Vision found in it.
+    var cropSession = CropSession()
+
+    @ObservationIgnored let renderer = Renderer()
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
     @ObservationIgnored private var recentEdit: RecentEdit?
@@ -55,6 +61,18 @@ final class EditorModel {
         let side = Self.previewSide
         preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
         originalPreview = await renderer.preview(of: photo, with: EditRecipe(), longestSide: side)
+    }
+
+    /// The upright photo's size in pixels, which the crop is measured on.
+    var photoSize: PixelSize {
+        PixelSize(width: photo.header.uprightWidth, height: photo.header.uprightHeight)
+    }
+
+    /// Makes a change that Undo can take back, and draws it.
+    func change(to recipe: EditRecipe) {
+        guard recipe != history.current else { return }
+        history.record(recipe)
+        redraw()
     }
 
     /// Takes back the last change.

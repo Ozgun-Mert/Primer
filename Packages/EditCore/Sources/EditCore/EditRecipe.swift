@@ -9,6 +9,17 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     /// The light sliders, which act on the whole picture.
     public var light = LightEdit()
 
+    /// The crop, which is drawn last.
+    public var crop = CropEdit()
+
     /// Creates a recipe that changes nothing.
     public init() {}
+
+    /// Reads a saved recipe. A part that an older app didn't save yet starts unchanged.
+    public init(from decoder: any Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        version = try saved.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        light = try saved.decodeIfPresent(LightEdit.self, forKey: .light) ?? LightEdit()
+        crop = try saved.decodeIfPresent(CropEdit.self, forKey: .crop) ?? CropEdit()
+    }
 }

@@ -51,7 +51,8 @@ public struct CropPlanner: Sendable {
         )
         crop.maxY = crop.minY + height
         crop = keepingFacesWhole(people.faces, in: crop, shape: shape, largestWidth: largest)
-        return CropPlan(rect: rounded(crop, shape: shape), fillBackgroundSide: fillSide)
+        let rect = shape.rect(width: crop.width, middleX: crop.middleX, top: crop.minY, on: photo)
+        return CropPlan(rect: rect, fillBackgroundSide: fillSide)
     }
 
     /// Step 3: the width of the biggest crop of this shape that fits into the photo.

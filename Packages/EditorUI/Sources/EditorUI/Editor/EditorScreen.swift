@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, Compare below.
+/// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, and the tools
+/// below it, within reach of the thumb.
 ///
-/// The tools come with the later milestones, and each adds its button to the bottom.
+/// More tools come with the later milestones, and each adds its button to the bottom.
 struct EditorScreen: View {
     @Bindable var model: EditorModel
     let close: () -> Void
@@ -10,18 +11,22 @@ struct EditorScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             EditorTopBar(model: model, close: close)
-            ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
-            Toggle(isOn: $model.isComparing) {
-                Label {
-                    Text("Compare", bundle: .module)
-                } icon: {
-                    Image(systemName: "square.split.2x1")
-                }
-                .frame(minHeight: 44)
+            if model.isCropping {
+                CropCanvas(model: model)
+                Text(
+                    "Choose a shape, then tap a person to put them in the middle.", bundle: .module
+                )
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
+                .padding(.top, 8)
+                CropShapePicker(model: model)
+                    .padding(.top, 8)
+            } else {
+                ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
             }
-            .toggleStyle(.button)
-            .buttonStyle(.bordered)
-            .padding()
+            EditorToolBar(model: model)
         }
         .navigationBarBackButtonHidden(true)
         .task { await model.drawPreviews() }

@@ -23,6 +23,17 @@
         }
       }
     },
+    "Choose a shape, then tap a person to put them in the middle." : {
+      "comment" : "The help line on the crop screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a shape, then tap a person to put them in the middle."
+          }
+        }
+      }
+    },
     "Close" : {
       "comment" : "The editor button that goes back to the first screen",
       "localizations" : {
@@ -52,6 +63,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue editing"
+          }
+        }
+      }
+    },
+    "Crop" : {
+      "comment" : "The tool button that opens smart crop",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop"
+          }
+        }
+      }
+    },
+    "Crop frame" : {
+      "comment" : "VoiceOver name of the frame that shows what the crop keeps",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crop frame"
           }
         }
       }
@@ -133,6 +166,17 @@
         }
       }
     },
+    "Grid" : {
+      "comment" : "A crop shape for a profile grid, 3 to 4",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grid"
+          }
+        }
+      }
+    },
     "Looking for faces" : {
       "comment" : "Shown while the face detection test runs",
       "localizations" : {
@@ -140,6 +184,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looking for faces"
+          }
+        }
+      }
+    },
+    "Move down" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
+          }
+        }
+      }
+    },
+    "Move left" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move left"
+          }
+        }
+      }
+    },
+    "Move right" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move right"
+          }
+        }
+      }
+    },
+    "Move up" : {
+      "comment" : "VoiceOver action that moves the crop frame",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
           }
         }
       }
@@ -184,6 +272,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opening the photo"
+          }
+        }
+      }
+    },
+    "Original shape" : {
+      "comment" : "The crop choice that keeps the photo's own shape",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original shape"
+          }
+        }
+      }
+    },
+    "Post" : {
+      "comment" : "A crop shape for social media posts, 4 to 5",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Post"
+          }
+        }
+      }
+    },
+    "Profile picture" : {
+      "comment" : "A square crop shape that apps show as a circle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile picture"
+          }
+        }
+      }
+    },
+    "Put person %lld in the middle" : {
+      "comment" : "VoiceOver action that centres the crop on one person",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put person %lld in the middle"
           }
         }
       }
@@ -287,6 +419,28 @@
         }
       }
     },
+    "Square" : {
+      "comment" : "A square crop shape",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Square"
+          }
+        }
+      }
+    },
+    "Story" : {
+      "comment" : "A crop shape for full-screen stories, 9 to 16",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Story"
+          }
+        }
+      }
+    },
     "Test face detection" : {
       "comment" : "The button on the first screen of test builds that opens the face detection test",
       "localizations" : {
@@ -316,6 +470,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The photo couldn't be saved. Try again, or free up some space."
+          }
+        }
+      }
+    },
+    "The whole photo" : {
+      "comment" : "VoiceOver value of the crop frame when nothing is cropped",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The whole photo"
           }
         }
       }
@@ -364,6 +529,17 @@
         }
       }
     },
+    "Video cover" : {
+      "comment" : "A crop shape for the cover of a video, 16 to 9",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video cover"
+          }
+        }
+      }
+    },
     "Your original photo stays as it was." : {
       "comment" : "Shown after saving",
       "localizations" : {
@@ -382,6 +558,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Your photo"
+          }
+        }
+      }
+    },
+    "Zoom in" : {
+      "comment" : "VoiceOver action that makes the crop frame cover less of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom in"
+          }
+        }
+      }
+    },
+    "Zoom out" : {
+      "comment" : "VoiceOver action that makes the crop frame cover more of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom out"
           }
         }
       }
