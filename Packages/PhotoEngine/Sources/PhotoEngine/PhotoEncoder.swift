@@ -7,9 +7,10 @@ import ImageIO
 /// and every photo detail, such as date, place, camera, orientation and HDR gain map.
 enum PhotoEncoder {
     /// Apple's two kinds of HDR gain map. Newer iPhones write the second, the ISO standard.
-    private static let gainMapTypes = [
-        kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap,
-    ]
+    // Computed each time, because Core Foundation's strings may not be shared between threads.
+    private static var gainMapTypes: [CFString] {
+        [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
+    }
 
     static func file(from picture: CGImage, like photo: PhotoFile) throws -> Data {
         guard let source = CGImageSourceCreateWithData(photo.originalData as CFData, nil) else {
