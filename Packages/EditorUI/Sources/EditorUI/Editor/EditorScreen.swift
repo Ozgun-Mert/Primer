@@ -18,16 +18,12 @@ struct EditorScreen: View {
             EditorTopBar(model: model, close: close)
             if model.isCropping {
                 CropCanvas(model: model)
-                Text(
-                    "Choose a shape, then tap a person to put them in the middle.", bundle: .module
-                )
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal)
-                .padding(.top, 8)
-                CropShapePicker(model: model)
+                CropHint(model: model)
                     .padding(.top, 8)
+                CropShapePicker(
+                    model: model, screen: ScreenPixels.size(window: window, scale: displayScale)
+                )
+                .padding(.top, 8)
             } else {
                 ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
             }
