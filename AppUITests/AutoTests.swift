@@ -12,6 +12,7 @@ final class AutoTests: XCTestCase {
         XCTAssertTrue(waitUntilOn(auto, true), "One tap switches Auto on.")
         XCTAssertTrue(app.buttons["Undo"].isEnabled)
         attachScreenshot(of: app, named: "Auto on")
+        waitUntilDrawn(app)
         try auditAccessibility(of: app)
 
         auto.tap()
@@ -33,6 +34,7 @@ final class AutoTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["Undo"].isEnabled)
         attachScreenshot(of: app, named: "Light")
+        waitUntilDrawn(app)
         try auditAccessibility(of: app)
         app.buttons["Undo"].tap()
         XCTAssertFalse(app.buttons["Undo"].isEnabled, "Moving a slider is one step for Undo.")
@@ -51,6 +53,7 @@ final class AutoTests: XCTestCase {
         XCTAssertTrue(app.sliders["Brightness"].waitForExistence(timeout: 10))
 
         attachScreenshot(of: app, named: "Light, largest text")
+        waitUntilDrawn(app)
         try auditAccessibility(of: app)
     }
 
@@ -69,6 +72,7 @@ final class AutoTests: XCTestCase {
         XCTAssertTrue(strength.waitForExistence(timeout: 5))
         strength.adjust(toNormalizedSliderPosition: 0.9)
         attachScreenshot(of: app, named: "Filters")
+        waitUntilDrawn(app)
         try auditAccessibility(of: app)
 
         app.buttons["None"].tap()
@@ -89,6 +93,16 @@ final class AutoTests: XCTestCase {
     func toggle(_ name: String, in app: XCUIApplication) -> XCUIElement {
         let button = app.buttons[name]
         return button.exists ? button : app.switches[name]
+    }
+
+    /// Waits until the photo shows the newest change, so the accessibility audit sees a screen
+    /// that holds still. Drawing is slow on the simulators.
+    @MainActor
+    func waitUntilDrawn(_ app: XCUIApplication) {
+        let spinner = app.activityIndicators["Drawing the photo"]
+        let gone = NSPredicate(format: "exists == false")
+        _ = XCTWaiter.wait(
+            for: [XCTNSPredicateExpectation(predicate: gone, object: spinner)], timeout: 60)
     }
 
     /// Waits until a toggle shows the wanted state, which it reports as its value.

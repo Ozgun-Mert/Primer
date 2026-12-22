@@ -254,6 +254,17 @@
         }
       }
     },
+    "Drawing the photo" : {
+      "comment" : "VoiceOver name of the spinner while a change to the photo is drawn",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drawing the photo"
+          }
+        }
+      }
+    },
     "Export positions" : {
       "comment" : "The button that shares the face positions without the photo",
       "localizations" : {

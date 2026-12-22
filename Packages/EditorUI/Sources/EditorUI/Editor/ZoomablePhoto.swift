@@ -1,10 +1,13 @@
 import SwiftUI
 
 /// The photo, which two fingers zoom. While zoomed in, dragging moves it.
-/// Pressing and holding shows the original, like the Compare button.
+/// Pressing and holding shows the original, like the Compare button in its corner.
 struct ZoomablePhoto: View {
     let picture: CGImage?
     @Binding var isComparing: Bool
+
+    /// True while a change is still being drawn, which a small spinner shows.
+    let isDrawing: Bool
 
     /// Closer than this, single pixels fill the screen, which helps nobody.
     private let largestZoom = 8.0
@@ -31,6 +34,32 @@ struct ZoomablePhoto: View {
                 fitButton
             }
         }
+        .overlay(alignment: .bottomLeading) {
+            compareButton
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if isDrawing {
+                ProgressView()
+                    .padding()
+                    .accessibilityLabel(Text("Drawing the photo", bundle: .module))
+            }
+        }
+    }
+
+    private var compareButton: some View {
+        Toggle(isOn: $isComparing) {
+            Label {
+                Text("Compare", bundle: .module)
+            } icon: {
+                Image(systemName: "square.split.2x1")
+            }
+            .frame(minHeight: 44)
+        }
+        .toggleStyle(.button)
+        .buttonStyle(.bordered)
+        // A solid backing keeps the word readable on light and dark photos alike.
+        .background(.thickMaterial, in: RoundedRectangle(cornerRadius: 8))
+        .padding()
     }
 
     @ViewBuilder private var photo: some View {

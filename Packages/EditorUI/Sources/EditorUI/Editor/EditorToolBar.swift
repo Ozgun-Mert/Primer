@@ -1,9 +1,10 @@
 import SwiftUI
 
-/// The tools below the photo. Each one is a button with a word, and the one that is on shows a
-/// tick, so colour is not the only sign. On a narrow screen, the row scrolls.
+/// The tools below the photo. Each one is a button with its word under its icon, so they fit
+/// side by side on a phone, and the one that is on shows a tick, so colour is not the only
+/// sign. With large text, the row scrolls.
 struct EditorToolBar: View {
-    @Bindable var model: EditorModel
+    let model: EditorModel
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -19,17 +20,6 @@ struct EditorToolBar: View {
                 }
                 toolToggle("Filters", icon: "camera.filters", isOn: model.openTool == .filters) {
                     model.toggle(.filters)
-                }
-                if !model.isCropping {
-                    Toggle(isOn: $model.isComparing) {
-                        Label {
-                            Text("Compare", bundle: .module)
-                        } icon: {
-                            Image(systemName: "square.split.2x1")
-                        }
-                        .frame(minHeight: 44)
-                    }
-                    .toggleStyle(.button)
                 }
             }
             .padding()
@@ -49,12 +39,12 @@ struct EditorToolBar: View {
                 action()
             }
         ) {
-            Label {
-                Text(name, bundle: .module)
-            } icon: {
+            VStack(spacing: 2) {
                 Image(systemName: isOn ? "checkmark" : icon)
+                Text(name, bundle: .module)
+                    .font(.caption)
             }
-            .frame(minHeight: 44)
+            .frame(minWidth: 56, minHeight: 44)
         }
         .toggleStyle(.button)
     }
