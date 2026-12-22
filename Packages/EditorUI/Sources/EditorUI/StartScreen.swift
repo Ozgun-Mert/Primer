@@ -13,6 +13,26 @@ public struct StartScreen: View {
     public init() {}
 
     public var body: some View {
+        NavigationStack {
+            VStack(spacing: 24) {
+                choosePhotoButton
+                #if DEBUG
+                    // Test builds also offer the check of Apple's face detection from milestone 1.
+                    NavigationLink {
+                        FindingsTestScreen()
+                    } label: {
+                        Text("Test face detection", bundle: .module)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.bordered)
+                #endif
+            }
+            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private var choosePhotoButton: some View {
         PhotosPicker(
             selection: $chosenPhoto,
             matching: .images,
@@ -23,10 +43,10 @@ public struct StartScreen: View {
                 .font(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: largestButtonWidth, minHeight: 44)
+                // White on the light accent colour, black on the dark one, for strong contrast.
+                .foregroundStyle(.background)
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.extraLarge)
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

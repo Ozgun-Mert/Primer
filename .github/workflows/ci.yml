@@ -113,6 +113,11 @@ jobs:
             fi
           done
 
+      # Some Vision requests need hardware that GitHub's Macs may lack, so CI lists which work.
+      # The table also shows on the run's summary page.
+      - name: List which Vision requests work on this Mac
+        run: swift run --package-path Packages/PhotoEngine VisionCheck | tee -a "$GITHUB_STEP_SUMMARY"
+
       # A simulator that is still starting up makes the first app launch time out,
       # so both are started first, and the tests use one device after the other.
       - name: Start the iPhone and iPad simulators

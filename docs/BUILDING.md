@@ -73,6 +73,9 @@ This works from milestone 0 on, when the workflow "Build for my devices" exists.
 
 1. On GitHub, open **Actions → Build for my devices → Run workflow**, wait until it finishes, open the run and download **Primer.ipa** under Artifacts. GitHub packs every download into a zip file, so unzip it to get `Primer.ipa`.
 2. Connect the iPhone by cable, drag `Primer.ipa` into Sideloadly and start.
+
+   When a milestone asks you to try a test screen, such as the face detection test in milestone 1, install **Primer-Test.ipa** from the same run instead. It is the same app with the screens that only exist for testing, and it replaces `Primer.ipa` on the phone.
+
 3. The first time, on the iPhone: switch on **Settings → Privacy & Security → Developer Mode**, and trust your Apple ID under **Settings → General → VPN & Device Management**.
 
 **The limits of a free Apple ID**

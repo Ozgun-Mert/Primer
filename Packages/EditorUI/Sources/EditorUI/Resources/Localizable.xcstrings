@@ -11,6 +11,138 @@
           }
         }
       }
+    },
+    "Choose a photo to test" : {
+      "comment" : "The button on the face detection test screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a photo to test"
+          }
+        }
+      }
+    },
+    "Export positions" : {
+      "comment" : "The button that shares the face positions without the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export positions"
+          }
+        }
+      }
+    },
+    "Face detection test" : {
+      "comment" : "The title of the face detection test screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face detection test"
+          }
+        }
+      }
+    },
+    "Faces: %lld, people: %lld" : {
+      "comment" : "How many faces and people one face request found",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faces: %lld, people: %lld"
+          }
+        }
+      }
+    },
+    "Looking for faces" : {
+      "comment" : "Shown while the face detection test runs",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for faces"
+          }
+        }
+      }
+    },
+    "Newer face request" : {
+      "comment" : "The title above the results of Vision's newer face request",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newer face request"
+          }
+        }
+      }
+    },
+    "Older face request" : {
+      "comment" : "The title above the results of Vision's older face request",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Older face request"
+          }
+        }
+      }
+    },
+    "Recorded positions" : {
+      "comment" : "The name of the shared file of face positions",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorded positions"
+          }
+        }
+      }
+    },
+    "Shares the positions only, without the photo" : {
+      "comment" : "What the Export positions button does, read by VoiceOver",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shares the positions only, without the photo"
+          }
+        }
+      }
+    },
+    "Show the person mask" : {
+      "comment" : "A switch on the face detection test screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the person mask"
+          }
+        }
+      }
+    },
+    "Test face detection" : {
+      "comment" : "The button on the first screen of test builds that opens the face detection test",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test face detection"
+          }
+        }
+      }
+    },
+    "This photo couldn't be tested. Try another one." : {
+      "comment" : "Shown when the face detection test fails",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo couldn't be tested. Try another one."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
