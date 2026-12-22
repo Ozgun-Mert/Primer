@@ -9,6 +9,7 @@ import Testing
 // "Resolution" from docs/ARCHITECTURE.md, section 4: a cropped photo keeps exactly the
 // cropped pixels, never scaled, whichever way the camera stored them.
 
+/// Neither centred nor the same on both sides, so a wrong turn or mirror shows.
 private let keptArea = Area(x: 0.25, y: 0.1, width: 0.5, height: 0.6)
 
 @Test(arguments: [
@@ -16,7 +17,9 @@ private let keptArea = Area(x: 0.25, y: 0.1, width: 0.5, height: 0.6)
     .leftMirrored, .right, .rightMirrored, .left,
 ])
 func croppedPhotoKeepsExactlyTheChosenPart(orientation: CGImagePropertyOrientation) async throws {
-    let original = try makeJPEG(width: 160, height: 120, orientation: orientation)
+    let original = try encode(
+        makeBlocks(width: 160, height: 120), as: "public.jpeg",
+        details: [kCGImagePropertyOrientation: orientation.rawValue])
     let photo = try PhotoFile(data: original)
     let upright = PixelSize(width: photo.header.uprightWidth, height: photo.header.uprightHeight)
     let rect = keptArea.pixels(on: upright)
@@ -32,7 +35,8 @@ func croppedPhotoKeepsExactlyTheChosenPart(orientation: CGImagePropertyOrientati
         wholeUpright.cropping(
             to: CGRect(x: rect.x, y: rect.y, width: rect.width, height: rect.height)))
     let savedUpright = try #require(uprightPicture(of: saved))
-    #expect(try similarity(expected, savedUpright) >= 35)
+    let score = try similarity(expected, savedUpright)
+    #expect(score >= 35, "The saved photo shows another part: PSNR \(score) dB")
 }
 
 @Test func previewShowsTheCroppedPart() async throws {
@@ -47,26 +51,16 @@ func croppedPhotoKeepsExactlyTheChosenPart(orientation: CGImagePropertyOrientati
 
 @Test func croppedPhotoKeepsAGainMapCutTheSameWay() async throws {
     let photo = try PhotoFile(data: makeHEICWithGainMap())
+    let before = try #require(gainMapLayout(of: photo.originalData))
+    // Shown in the test log, so a failure says what kind of gain map it was.
+    print("Gain map of the test photo: \(before)")
 
     let file = try await Renderer().finishedFile(of: photo, with: cropRecipe())
-    let saved = try PhotoFile(data: file)
 
-    #expect(saved.hasHDRGainMap)
-    let source = try #require(CGImageSourceCreateWithData(file as CFData, nil))
-    let gainMap = [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
-        .lazy.compactMap { CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, $0) }.first
-    let layout = try #require(
-        (gainMap as? [CFString: Any])?[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any])
-    let original = try #require(
-        CGImageSourceCreateWithData(photo.originalData as CFData, nil).flatMap {
-            CGImageSourceCopyAuxiliaryDataInfoAtIndex($0, 0, kCGImageAuxiliaryDataTypeHDRGainMap)
-                ?? CGImageSourceCopyAuxiliaryDataInfoAtIndex(
-                    $0, 0, kCGImageAuxiliaryDataTypeISOGainMap)
-        })
-    let originalLayout = try #require(
-        (original as? [CFString: Any])?[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any])
-    let originalWidth = try #require(originalLayout["Width"] as? Int)
-    #expect(layout["Width"] as? Int == Int((Double(originalWidth) * keptArea.width).rounded()))
+    #expect(try PhotoFile(data: file).hasHDRGainMap)
+    let after = try #require(gainMapLayout(of: file))
+    let widthBefore = try #require(before["Width"] as? Int)
+    #expect(after["Width"] as? Int == Int((Double(widthBefore) * keptArea.width).rounded()))
 }
 
 @Test(arguments: [
@@ -83,6 +77,16 @@ private func cropRecipe() -> EditRecipe {
     var recipe = EditRecipe()
     recipe.crop = CropEdit(choice: .original, area: keptArea)
     return recipe
+}
+
+/// The size and pixel layout of a file's gain map, or nil if it has none.
+private func gainMapLayout(of file: Data) -> [String: Any]? {
+    guard let source = CGImageSourceCreateWithData(file as CFData, nil) else { return nil }
+    let types = [kCGImageAuxiliaryDataTypeHDRGainMap, kCGImageAuxiliaryDataTypeISOGainMap]
+    let info = types.lazy.compactMap { CGImageSourceCopyAuxiliaryDataInfoAtIndex(source, 0, $0) }
+        .first
+    let details = info as? [CFString: Any]
+    return details?[kCGImageAuxiliaryDataInfoDataDescription] as? [String: Any]
 }
 
 private func uprightPicture(of file: Data) -> CGImage? {
@@ -115,4 +119,24 @@ func idPhotoHasTheDocumentsExactSize(orientation: CGImagePropertyOrientation) as
     let source = try #require(CGImageSourceCreateWithData(saved as CFData, nil))
     let details = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
     #expect((details?[kCGImagePropertyDPIWidth] as? Double) == IDDocument.pixelsPerInch)
+}
+
+/// Twelve blocks of clearly different colours, 40 pixels each, so that the right part of the
+/// photo survives compressing again, and a wrong part can't look similar.
+private func makeBlocks(width: Int, height: Int) throws -> CGImage {
+    guard let colours = CGColorSpace(name: CGColorSpace.displayP3),
+        let context = CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+            space: colours, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)
+    else { throw PictureNotMade() }
+    let side = 40
+    for column in 0..<(width / side) {
+        for row in 0..<(height / side) {
+            let shade = Double(column * 3 + row) / 12
+            context.setFillColor(red: shade, green: 1 - shade, blue: Double(row) / 3, alpha: 1)
+            context.fill(CGRect(x: column * side, y: row * side, width: side, height: side))
+        }
+    }
+    guard let picture = context.makeImage() else { throw PictureNotMade() }
+    return picture
 }

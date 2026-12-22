@@ -47,6 +47,7 @@ struct GainMapPixels {
     var height: Int
     var bytesPerRow: Int
 
+    /// The rows may be padded, but never by a whole pixel per pixel.
     var bytesPerPixel: Int { bytesPerRow / width }
 
     /// The pixels inside the rectangle, or nil if it reaches past the edges.
@@ -64,44 +65,20 @@ struct GainMapPixels {
             bytes: cut, width: rect.width, height: rect.height, bytesPerRow: rowLength)
     }
 
-    /// The same picture at another size, each new pixel blended from its four nearest pixels.
+    /// The same picture at another size. Each new pixel copies its nearest old pixel, which
+    /// works for every kind of gain map, and the gain map's soft brightness hides the steps.
     func resized(width newWidth: Int, height newHeight: Int) -> GainMapPixels {
         let channels = bytesPerPixel
-        let source = [UInt8](bytes)
-        var result = [UInt8](repeating: 0, count: newWidth * newHeight * channels)
+        var result = Data(capacity: newWidth * newHeight * channels)
         for row in 0..<newHeight {
-            let y = position(of: row, among: newHeight, over: height)
+            let oldRow = min(row * height / newHeight, height - 1)
             for column in 0..<newWidth {
-                let x = position(of: column, among: newWidth, over: width)
-                for channel in 0..<channels {
-                    let index = (row * newWidth + column) * channels + channel
-                    result[index] = blend(x: x, y: y, channel: channel, from: source)
-                }
+                let oldColumn = min(column * width / newWidth, width - 1)
+                let start = oldRow * bytesPerRow + oldColumn * channels
+                result.append(bytes.subdata(in: start..<(start + channels)))
             }
         }
         return GainMapPixels(
-            bytes: Data(result), width: newWidth, height: newHeight,
-            bytesPerRow: newWidth * channels)
-    }
-
-    /// Where the middle of a new pixel lands among the old ones.
-    private func position(of new: Int, among newCount: Int, over oldCount: Int) -> Double {
-        let middle = (Double(new) + 0.5) * Double(oldCount) / Double(newCount) - 0.5
-        return min(max(middle, 0), Double(oldCount - 1))
-    }
-
-    private func blend(x: Double, y: Double, channel: Int, from source: [UInt8]) -> UInt8 {
-        let left = Int(x)
-        let top = Int(y)
-        let right = min(left + 1, width - 1)
-        let bottom = min(top + 1, height - 1)
-        let across = x - Double(left)
-        let down = y - Double(top)
-        let value = { (column: Int, row: Int) in
-            Double(source[row * bytesPerRow + column * bytesPerPixel + channel])
-        }
-        let upper = value(left, top) * (1 - across) + value(right, top) * across
-        let lower = value(left, bottom) * (1 - across) + value(right, bottom) * across
-        return UInt8((upper * (1 - down) + lower * down).rounded())
+            bytes: result, width: newWidth, height: newHeight, bytesPerRow: newWidth * channels)
     }
 }
