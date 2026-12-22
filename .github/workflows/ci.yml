@@ -1,0 +1,141 @@
+name: CI
+
+# Three jobs, cheapest first:
+#   Project rules  Linux  on every pull request, even before there is any app code
+#   Core logic     Linux  as soon as Packages/EditCore exists
+#   App            Mac    on pull requests that change the app and are not drafts
+# While the repository is private, a Mac minute costs ten times as much as a Linux minute.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same branch stops the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Project rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      core: ${{ steps.needed.outputs.core }}
+      app: ${{ steps.needed.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # the older commit is needed to see what a pull request changes
+
+      - name: Test the rule checker
+        run: python3 -m unittest discover -s scripts/tests
+
+      - name: Check the fixed rules
+        run: python3 scripts/check_rules.py
+
+      - name: Decide which other jobs are needed
+        id: needed
+        env:
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
+        run: |
+          app_files='^(App|AppUITests|Packages|PhotosExtension)/|^project\.yml$|^\.github/workflows/'
+          core=false
+          app=false
+          if [ -f Packages/EditCore/Package.swift ]; then
+            core=true
+          fi
+          if [ -f project.yml ]; then
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              app=true
+            elif [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$IS_DRAFT" = false ] &&
+              git diff --name-only HEAD^1 HEAD | grep -qE "$app_files"; then
+              app=true
+            fi
+          fi
+          echo "core=$core" >> "$GITHUB_OUTPUT"
+          echo "app=$app" >> "$GITHUB_OUTPUT"
+
+      - name: Check the code structure
+        if: steps.needed.outputs.core == 'true'
+        run: docker run --rm -v "$PWD:/app" -w /app ghcr.io/realm/swiftlint:0.65.1 swiftlint lint --strict
+
+  core:
+    name: Core logic
+    needs: rules
+    if: needs.rules.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    container: swift:6.4-bookworm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the formatting
+        run: swift format lint --strict --recursive .
+
+      - name: Test EditCore
+        run: swift test --package-path Packages/EditCore
+
+  app:
+    name: App
+    needs: [rules, core]
+    if: needs.rules.outputs.app == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env:
+      # GitHub removes old versions over time. The current list is here:
+      # https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Test the photo engine and the editor logic
+        run: |
+          swift test --package-path Packages/PhotoEngine
+          swift test --package-path Packages/EditorUI
+
+      - name: Tap through the app on iPhone and iPad
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Primer.xcodeproj \
+            -scheme Primer \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
+            -destination 'platform=iOS Simulator,name=iPad (A16),OS=27.2' \
+            -resultBundlePath build/ios.xcresult \
+            | xcbeautify --renderer github-actions
+
+      - name: Build for Mac
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Primer.xcodeproj \
+            -scheme Primer \
+            -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY=- \
+            | xcbeautify --renderer github-actions
+
+      # Only Xcode can open the result file, so the pictures are taken out for Windows users.
+      - name: Collect the screenshots
+        if: ${{ !cancelled() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
+        run: xcrun xcresulttool export attachments --path build/ios.xcresult --output-path build/screenshots
+
+      - name: Upload the screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: build/screenshots
+          if-no-files-found: ignore
+          retention-days: 7

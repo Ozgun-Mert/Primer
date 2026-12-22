@@ -1,0 +1,19 @@
+# Created from project.yml by XcodeGen
+*.xcodeproj
+
+# Build results
+.build/
+build/
+DerivedData/
+*.ipa
+__pycache__/
+
+# Photos of real people never go to GitHub
+PrivatePhotos/
+
+# Personal settings and Claude's local work copies
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+
+.DS_Store
