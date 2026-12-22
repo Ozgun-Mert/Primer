@@ -15,7 +15,7 @@ final class EditorTests: XCTestCase {
         XCTAssertFalse(app.buttons["Undo"].isEnabled, "A new edit has nothing to undo.")
         XCTAssertFalse(app.buttons["Redo"].isEnabled, "A new edit has nothing to redo.")
         attachScreenshot(of: app, named: "Editor")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
 
         compareButton(in: app).tap()
         XCTAssertTrue(app.images["The original photo"].waitForExistence(timeout: 5))
@@ -30,7 +30,7 @@ final class EditorTests: XCTestCase {
 
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
         attachScreenshot(of: app, named: "Editor, largest text")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
     }
 
     @MainActor

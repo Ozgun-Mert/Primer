@@ -15,7 +15,7 @@ final class RecentEditsTests: XCTestCase {
         let continueButton = app.buttons.matching(startsWithContinue).firstMatch
         XCTAssertTrue(app.staticTexts["Recent edits"].waitForExistence(timeout: 5))
         attachScreenshot(of: app, named: "First screen with a recent edit")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
 
         continueButton.tap()
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))

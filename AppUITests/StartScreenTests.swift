@@ -12,7 +12,7 @@ final class StartScreenTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["Choose a photo"].waitForExistence(timeout: 10))
         attachScreenshot(of: app, named: "Start screen")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
     }
 
     @MainActor
@@ -23,7 +23,7 @@ final class StartScreenTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["Choose a photo"].waitForExistence(timeout: 10))
         attachScreenshot(of: app, named: "Start screen, largest text")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
     }
 
     // CI tests a test build, so the face detection test screen from milestone 1 is there.
@@ -36,6 +36,6 @@ final class StartScreenTests: XCTestCase {
 
         XCTAssertTrue(app.buttons["Choose a photo to test"].waitForExistence(timeout: 10))
         attachScreenshot(of: app, named: "Face detection test")
-        try app.performAccessibilityAudit()
+        try auditAccessibility(of: app)
     }
 }

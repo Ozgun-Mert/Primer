@@ -1,42 +1,34 @@
 import SwiftUI
 
-/// Close, Undo, Redo and Save. With large text, the buttons move onto two or four rows, so
+/// Close, Undo, Redo and Save. With large text, the buttons stand one below the other, so
 /// every name stays visible.
 struct EditorTopBar: View {
     let model: EditorModel
     let close: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                closeButton
-                Spacer(minLength: 8)
-                undoButton
-                redoButton
-                saveButton
-            }
-            VStack(spacing: 8) {
-                HStack {
-                    closeButton
-                    Spacer(minLength: 8)
-                    saveButton
-                }
-                HStack {
-                    undoButton
-                    redoButton
-                    Spacer(minLength: 0)
-                }
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                closeButton
-                undoButton
-                redoButton
-                saveButton
-            }
+        layout {
+            closeButton
+            undoButton
+            redoButton
+            saveButton
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .buttonStyle(BarButtonStyle())
         .padding(.horizontal)
         .padding(.vertical, 8)
+    }
+
+    /// One layout that changes direction keeps each button the same button, so its text grows
+    /// with the text size instead of being swapped for another view.
+    private var layout: AnyLayout {
+        // Above the standard text size, the four buttons no longer fit side by side on a phone.
+        if textSize >= .xLarge {
+            return AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+        }
+        return AnyLayout(HStackLayout(spacing: 8))
     }
 
     private var closeButton: some View {
