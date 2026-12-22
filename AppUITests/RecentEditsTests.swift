@@ -10,7 +10,9 @@ final class RecentEditsTests: XCTestCase {
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 10))
         app.buttons["Close"].tap()
 
-        let continueButton = app.buttons.matching(identifier: "Continue editing").firstMatch
+        // The button's name also holds the time of the edit, so only its start is fixed.
+        let startsWithContinue = NSPredicate(format: "label BEGINSWITH 'Continue editing'")
+        let continueButton = app.buttons.matching(startsWithContinue).firstMatch
         XCTAssertTrue(app.staticTexts["Recent edits"].waitForExistence(timeout: 5))
         attachScreenshot(of: app, named: "First screen with a recent edit")
         try app.performAccessibilityAudit()
