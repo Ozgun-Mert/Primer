@@ -32,7 +32,7 @@ Only the owner can change these. If a task seems to need an exception, stop and 
 
 ## How we work
 
-- One task from the plan is one branch and one pull request. Never commit or push to `main`, and never merge. The owner merges.
+- One milestone from the plan is one branch and one pull request, and each task in it is one or more commits. Never commit or push to `main`, and never merge. The owner merges.
 - Every feature comes with its tests in the same pull request. A bug fix starts with a test that fails.
 - Write code that a newcomer understands on first reading. When a file or function hits a limit in `.swiftlint.yml`, split it up. Never raise a limit or switch off a rule to get CI green.
 - When CI is red, fix the cause. Never delete, skip or loosen a test.

@@ -4,14 +4,14 @@
 
 ## How to work through it
 
-- Work from top to bottom. One task is one branch and one pull request, and the owner merges it.
-- A task is done when its tests are in the same pull request, CI is green and its "Done when" is true.
+- Work from top to bottom. One milestone is one branch and one pull request, and the owner merges it. Each task in it is one or more commits.
+- A task is done when its tests are in the same commits, CI is green and its "Done when" is true.
 - A milestone is done when the owner has tried it. Rows marked **You** are for the owner.
 
-To start a task, open a Claude cloud session on this repository and paste this, with the right task number:
+To start a milestone, open a Claude cloud session on this repository and paste this, with the right number:
 
 ```text
-Read AGENTS.md, then do task 0.1 from docs/PLAN.md. Open a pull request when it is done and explain it in plain words.
+Read AGENTS.md, then do milestone 0 from docs/PLAN.md. Open one pull request for it, commit each task, and explain it in plain words.
 ```
 
 ## Before milestone 0
