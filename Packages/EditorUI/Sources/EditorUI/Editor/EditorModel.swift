@@ -46,9 +46,12 @@ final class EditorModel {
     /// Auto's correction, worked out once, so a second tap switches it back on at once.
     var measuredAuto: AutoEdit?
 
-    /// The number of the newest preview asked for. An older preview that finishes later is
-    /// dropped, so the screen never jumps back while a slider moves.
-    @ObservationIgnored private var newestDrawing = 0
+    /// True while a preview is being drawn.
+    @ObservationIgnored private var isDrawing = false
+
+    /// The newest recipe that waits to be drawn. While a slider moves, only the newest position
+    /// is drawn next and every older one is skipped, so the screen keeps up with the finger.
+    @ObservationIgnored private var waitingRecipe: EditRecipe?
 
     /// What the crop tool needs: the whole photo and what Vision found in it.
     var cropSession = CropSession()
@@ -139,13 +142,16 @@ final class EditorModel {
 
     /// Draws a recipe for the screen, such as one with a slider that is still moving.
     func draw(_ recipe: EditRecipe) {
-        newestDrawing += 1
-        let number = newestDrawing
+        waitingRecipe = recipe
+        guard !isDrawing else { return }
+        isDrawing = true
         Task {
-            let side = Self.previewSide
-            let drawn = await renderer.preview(of: photo, with: recipe, longestSide: side)
-            guard number == newestDrawing else { return }
-            preview = drawn
+            while let next = waitingRecipe {
+                waitingRecipe = nil
+                let side = Self.previewSide
+                preview = await renderer.preview(of: photo, with: next, longestSide: side)
+            }
+            isDrawing = false
         }
     }
 }

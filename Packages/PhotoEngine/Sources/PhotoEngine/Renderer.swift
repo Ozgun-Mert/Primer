@@ -12,6 +12,10 @@ import ImageIO
 public actor Renderer {
     private let context: CIContext
 
+    /// The last small upright copy, so that moving a slider doesn't decode the file again
+    /// for every new position.
+    private var lastPreviewPicture: PreviewPictureCopy?
+
     /// Creates a renderer with its own drawing context.
     public init() {
         var options: [CIContextOption: Any] = [.workingFormat: CIFormat.RGBAh]
@@ -25,8 +29,7 @@ public actor Renderer {
     public func preview(
         of photo: PhotoFile, with recipe: EditRecipe, longestSide: Int
     ) -> CGImage? {
-        let whole = PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
-        guard let whole else { return nil }
+        guard let whole = previewPicture(of: photo, longestSide: longestSide) else { return nil }
         let size = PixelSize(width: whole.width, height: whole.height)
         let kept = recipe.crop.area?.pixels(on: size)
         let keptRect = kept.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) }
@@ -41,6 +44,19 @@ public actor Renderer {
         return context.createCGImage(
             picture, from: part ?? picture.extent, format: .RGBA8,
             colorSpace: colours ?? whole.colorSpace)
+    }
+
+    private func previewPicture(of photo: PhotoFile, longestSide: Int) -> CGImage? {
+        if let last = lastPreviewPicture, last.side == longestSide,
+            last.photo == photo.originalData
+        {
+            return last.picture
+        }
+        let picture = PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
+        lastPreviewPicture = picture.map {
+            PreviewPictureCopy(photo: photo.originalData, side: longestSide, picture: $0)
+        }
+        return picture
     }
 
     /// The finished file at full size, in the original's format and with its photo details.
@@ -126,4 +142,11 @@ public actor Renderer {
         }
         return TurnDrawing.turning(picture, by: turn)
     }
+}
+
+/// A small upright copy of a photo, with the file and size it was made from.
+private struct PreviewPictureCopy {
+    let photo: Data
+    let side: Int
+    let picture: CGImage
 }
