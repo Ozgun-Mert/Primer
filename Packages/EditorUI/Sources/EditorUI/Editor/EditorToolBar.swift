@@ -14,6 +14,9 @@ struct EditorToolBar: View {
                 toolToggle("Crop", icon: "crop", isOn: model.isCropping) {
                     Task { await model.toggleCropping() }
                 }
+                toolToggle("Light", icon: "sun.max", isOn: model.openTool == .light) {
+                    model.toggle(.light)
+                }
                 if !model.isCropping {
                     Toggle(isOn: $model.isComparing) {
                         Label {

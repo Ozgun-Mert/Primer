@@ -39,6 +39,10 @@ final class EditorModel {
         openTool == .crop
     }
 
+    /// The recipe with a slider that is still moving, or nil. It is drawn, but becomes an undo
+    /// step only when the finger lifts.
+    var draftRecipe: EditRecipe?
+
     /// Auto's correction, worked out once, so a second tap switches it back on at once.
     var measuredAuto: AutoEdit?
 

@@ -19,6 +19,42 @@ final class AutoTests: XCTestCase {
     }
 
     @MainActor
+    func testLightSliderChangesThePhotoAsOneUndoStep() throws {
+        let app = openEditor()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Light", in: app).tap()
+        let brightness = app.sliders["Brightness"]
+        XCTAssertTrue(brightness.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.sliders["Contrast"].exists)
+        XCTAssertTrue(app.sliders["Warmth"].exists)
+        XCTAssertTrue(app.sliders["Colour"].exists)
+        brightness.adjust(toNormalizedSliderPosition: 0.75)
+
+        XCTAssertTrue(app.buttons["Undo"].isEnabled)
+        attachScreenshot(of: app, named: "Light")
+        try auditAccessibility(of: app)
+        app.buttons["Undo"].tap()
+        XCTAssertFalse(app.buttons["Undo"].isEnabled, "Moving a slider is one step for Undo.")
+    }
+
+    @MainActor
+    func testLightWorksAtTheLargestTextSize() throws {
+        let largestText = [
+            "-UIPreferredContentSizeCategoryName",
+            "UIContentSizeCategoryAccessibilityExtraExtraExtraLarge",
+        ]
+        let app = openEditor(extraArguments: largestText)
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Light", in: app).tap()
+        XCTAssertTrue(app.sliders["Brightness"].waitForExistence(timeout: 10))
+
+        attachScreenshot(of: app, named: "Light, largest text")
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
     func openEditor(extraArguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"] + extraArguments

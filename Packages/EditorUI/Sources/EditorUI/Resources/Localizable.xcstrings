@@ -56,6 +56,17 @@
         }
       }
     },
+    "Brightness" : {
+      "comment" : "The light slider that makes the photo lighter or darker",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brightness"
+          }
+        }
+      }
+    },
     "Check your authority's own photo rules. Retouching is off for ID photos." : {
       "comment" : "Shown on the crop screen for every ID photo",
       "localizations" : {
@@ -111,6 +122,17 @@
         }
       }
     },
+    "Colour" : {
+      "comment" : "The light slider that makes colours stronger or paler",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colour"
+          }
+        }
+      }
+    },
     "Compare" : {
       "comment" : "The button in the editor that shows the original photo",
       "localizations" : {
@@ -129,6 +151,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continue editing"
+          }
+        }
+      }
+    },
+    "Contrast" : {
+      "comment" : "The light slider that makes the difference between light and dark larger or smaller",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrast"
           }
         }
       }
@@ -250,6 +283,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ID photo"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "comment" : "The tool button that opens the four light sliders",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
           }
         }
       }
@@ -723,6 +767,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wallpaper"
+          }
+        }
+      }
+    },
+    "Warmth" : {
+      "comment" : "The light slider that moves colours towards orange or blue",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warmth"
           }
         }
       }
