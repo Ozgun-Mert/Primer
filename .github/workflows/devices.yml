@@ -2,6 +2,7 @@ name: Build for my devices
 
 # Makes the files to install Primer on your own devices:
 #   Primer.ipa      for iPhone and iPad, signed by Sideloadly with your free Apple ID
+#   Primer-Test.ipa the same, with the screens that only exist for testing
 #   Primer-Mac.zip  for a Mac, signed ad hoc without an Apple account
 # Start it under Actions → Build for my devices → Run workflow. docs/BUILDING.md says how to install.
 
@@ -32,24 +33,32 @@ jobs:
           xcodegen generate
 
       # Without a paid Apple account the iPhone app is left unsigned. Sideloadly signs it.
+      # The test build (Debug) also has the screens that only exist for testing, such as the
+      # face detection test from milestone 1.
       - name: Build for iPhone and iPad
         run: |
           set -o pipefail
-          xcodebuild archive \
-            -project Primer.xcodeproj \
-            -scheme Primer \
-            -destination 'generic/platform=iOS' \
-            -archivePath build/Primer-iOS.xcarchive \
-            CODE_SIGNING_ALLOWED=NO \
-            | xcbeautify --renderer github-actions
+          for configuration in Release Debug; do
+            xcodebuild archive \
+              -project Primer.xcodeproj \
+              -scheme Primer \
+              -configuration "$configuration" \
+              -destination 'generic/platform=iOS' \
+              -archivePath "build/Primer-iOS-$configuration.xcarchive" \
+              CODE_SIGNING_ALLOWED=NO \
+              | xcbeautify --renderer github-actions
+          done
 
       # An .ipa file is a zip file with the app inside a folder called Payload.
-      - name: Pack Primer.ipa
+      - name: Pack Primer.ipa and Primer-Test.ipa
         run: |
-          mkdir -p build/ipa/Payload
-          cp -R build/Primer-iOS.xcarchive/Products/Applications/Primer.app build/ipa/Payload/
-          cd build/ipa
-          zip -qry ../Primer.ipa Payload
+          pack() {
+            rm -rf build/ipa && mkdir -p build/ipa/Payload
+            cp -R "build/Primer-iOS-$1.xcarchive/Products/Applications/Primer.app" build/ipa/Payload/
+            (cd build/ipa && zip -qry "../$2" Payload)
+          }
+          pack Release Primer.ipa
+          pack Debug Primer-Test.ipa
 
       - name: Build for Mac
         run: |
@@ -82,6 +91,14 @@ jobs:
         with:
           name: Primer.ipa
           path: build/Primer.ipa
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Primer-Test.ipa
+        uses: actions/upload-artifact@v7
+        with:
+          name: Primer-Test.ipa
+          path: build/Primer-Test.ipa
           if-no-files-found: error
           retention-days: 14
 

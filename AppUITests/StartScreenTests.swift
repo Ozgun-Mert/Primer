@@ -26,6 +26,19 @@ final class StartScreenTests: XCTestCase {
         try app.performAccessibilityAudit()
     }
 
+    // CI tests a test build, so the face detection test screen from milestone 1 is there.
+    @MainActor
+    func testFaceDetectionTestOpensFromTheStartScreen() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        app.buttons["Test face detection"].tap()
+
+        XCTAssertTrue(app.buttons["Choose a photo to test"].waitForExistence(timeout: 10))
+        attachScreenshot(of: app, named: "Face detection test")
+        try app.performAccessibilityAudit()
+    }
+
     /// Keeps a PNG of the screen in the test results, so it can be opened on Windows.
     @MainActor
     private func attachScreenshot(of app: XCUIApplication, named name: String) {
