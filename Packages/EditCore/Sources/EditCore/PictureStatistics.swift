@@ -12,7 +12,7 @@ public struct PictureStatistics: Equatable, Sendable {
 
     /// The average red, green and blue of the neutral pixels, from 0 to 1. Skin-coloured pixels
     /// are left out, so a portrait doesn't look like a colour cast.
-    public var neutralColour: (red: Double, green: Double, blue: Double)
+    public var neutralColour: RGBColour
 
     /// The average colourfulness, from 0 for grey to 1 for pure colours.
     public var colourfulness: Double
@@ -20,7 +20,8 @@ public struct PictureStatistics: Equatable, Sendable {
     /// Measures red, green and blue bytes, three for each pixel, as screens show them.
     public init(rgb bytes: [UInt8]) {
         var tones = [Int](repeating: 0, count: 256)
-        var neutral = (red: 0.0, green: 0.0, blue: 0.0, count: 0.0)
+        var neutral = RGBColour(red: 0, green: 0, blue: 0)
+        var neutralCount = 0.0
         var colourfulness = 0.0
         let pixelCount = bytes.count / 3
         for index in 0..<pixelCount {
@@ -28,27 +29,22 @@ public struct PictureStatistics: Equatable, Sendable {
             tones[pixel.tone] += 1
             colourfulness += pixel.colourfulness
             if !pixel.looksLikeSkin, pixel.isMidTone {
-                neutral = (
-                    neutral.red + pixel.red, neutral.green + pixel.green,
-                    neutral.blue + pixel.blue, neutral.count + 1
-                )
+                neutral.red += pixel.red
+                neutral.green += pixel.green
+                neutral.blue += pixel.blue
+                neutralCount += 1
             }
         }
         darkTone = Self.tone(below: 0.02, in: tones, of: pixelCount)
         middleTone = Self.tone(below: 0.5, in: tones, of: pixelCount)
         lightTone = Self.tone(below: 0.98, in: tones, of: pixelCount)
-        let count = max(neutral.count, 1)
         neutralColour =
-            neutral.count > 0
-            ? (neutral.red / count, neutral.green / count, neutral.blue / count) : (0.5, 0.5, 0.5)
+            neutralCount > 0
+            ? RGBColour(
+                red: neutral.red / neutralCount, green: neutral.green / neutralCount,
+                blue: neutral.blue / neutralCount)
+            : RGBColour(red: 0.5, green: 0.5, blue: 0.5)
         self.colourfulness = pixelCount > 0 ? colourfulness / Double(pixelCount) : 0
-    }
-
-    public static func == (first: PictureStatistics, second: PictureStatistics) -> Bool {
-        first.darkTone == second.darkTone && first.middleTone == second.middleTone
-            && first.lightTone == second.lightTone
-            && first.neutralColour == second.neutralColour
-            && first.colourfulness == second.colourfulness
     }
 
     /// The tone that the given share of pixels are darker than.

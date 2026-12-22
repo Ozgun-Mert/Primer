@@ -107,7 +107,7 @@ private func slider(brightness: Double = 0, contrast: Double = 0, warmth: Double
 }
 
 /// The average linear red, green and blue of a picture.
-private func average(of picture: CIImage) throws -> (red: Double, green: Double, blue: Double) {
+private func average(of picture: CIImage) throws -> RGBColour {
     guard let linear = CGColorSpace(name: CGColorSpace.linearSRGB) else { throw PictureNotMade() }
     let context = CIContext(options: [.workingColorSpace: linear])
     var pixel = [Float](repeating: 0, count: 4)
@@ -116,5 +116,5 @@ private func average(of picture: CIImage) throws -> (red: Double, green: Double,
     context.render(
         averaged, toBitmap: &pixel, rowBytes: 16, bounds: CGRect(x: 0, y: 0, width: 1, height: 1),
         format: .RGBAf, colorSpace: linear)
-    return (Double(pixel[0]), Double(pixel[1]), Double(pixel[2]))
+    return RGBColour(red: Double(pixel[0]), green: Double(pixel[1]), blue: Double(pixel[2]))
 }
