@@ -23,6 +23,39 @@
         }
       }
     },
+    "Close" : {
+      "comment" : "The editor button that goes back to the first screen",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Compare" : {
+      "comment" : "The button in the editor that shows the original photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Closes the message after saving",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
     "Export positions" : {
       "comment" : "The button that shares the face positions without the photo",
       "localizations" : {
@@ -78,6 +111,17 @@
         }
       }
     },
+    "OK" : {
+      "comment" : "Closes a message",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
     "Older face request" : {
       "comment" : "The title above the results of Vision's older face request",
       "localizations" : {
@@ -89,6 +133,17 @@
         }
       }
     },
+    "Opening the photo" : {
+      "comment" : "Shown while a chosen photo opens",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening the photo"
+          }
+        }
+      }
+    },
     "Recorded positions" : {
       "comment" : "The name of the shared file of face positions",
       "localizations" : {
@@ -96,6 +151,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recorded positions"
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "comment" : "The editor button that brings back a change that was taken back",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redo"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "comment" : "The editor button that saves the photo to Photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Saved to Photos" : {
+      "comment" : "The title after saving",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Photos"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "The button that shares the saved photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
           }
         }
       }
@@ -122,6 +221,17 @@
         }
       }
     },
+    "Show the whole photo" : {
+      "comment" : "The button that zooms back out",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the whole photo"
+          }
+        }
+      }
+    },
     "Test face detection" : {
       "comment" : "The button on the first screen of test builds that opens the face detection test",
       "localizations" : {
@@ -133,6 +243,39 @@
         }
       }
     },
+    "The original photo" : {
+      "comment" : "VoiceOver's name for the photo while comparing",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The original photo"
+          }
+        }
+      }
+    },
+    "The photo couldn't be saved. Try again, or free up some space." : {
+      "comment" : "Shown when saving fails",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo couldn't be saved. Try again, or free up some space."
+          }
+        }
+      }
+    },
+    "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos." : {
+      "comment" : "Shown when a chosen photo can't be opened",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos."
+          }
+        }
+      }
+    },
     "This photo couldn't be tested. Try another one." : {
       "comment" : "Shown when the face detection test fails",
       "localizations" : {
@@ -140,6 +283,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This photo couldn't be tested. Try another one."
+          }
+        }
+      }
+    },
+    "To save, allow Primer to add photos in Settings, under Privacy." : {
+      "comment" : "Shown when the user hasn't allowed Primer to add photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To save, allow Primer to add photos in Settings, under Privacy."
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "comment" : "The editor button that takes back the last change",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
+          }
+        }
+      }
+    },
+    "Your original photo stays as it was." : {
+      "comment" : "Shown after saving",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your original photo stays as it was."
+          }
+        }
+      }
+    },
+    "Your photo" : {
+      "comment" : "VoiceOver's name for the photo in the editor",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your photo"
           }
         }
       }

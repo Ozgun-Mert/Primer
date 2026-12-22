@@ -1,0 +1,68 @@
+import SwiftUI
+
+/// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, Compare below.
+///
+/// The tools come with the later milestones, and each adds its button to the bottom.
+struct EditorScreen: View {
+    @Bindable var model: EditorModel
+    let close: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            EditorTopBar(model: model, close: close)
+            ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
+            Toggle(isOn: $model.isComparing) {
+                Label {
+                    Text("Compare", bundle: .module)
+                } icon: {
+                    Image(systemName: "square.split.2x1")
+                }
+                .frame(minHeight: 44)
+            }
+            .toggleStyle(.button)
+            .buttonStyle(.bordered)
+            .padding()
+        }
+        .navigationBarBackButtonHidden(true)
+        .task { await model.drawPreviews() }
+        .sheet(isPresented: isShowingSaved) {
+            SavedConfirmation(shareable: savedCopy, done: model.finishSaving)
+        }
+        .alert(Text(problemText, bundle: .module), isPresented: isShowingProblem) {
+            Button {
+                model.finishSaving()
+            } label: {
+                Text("OK", bundle: .module)
+            }
+        }
+    }
+
+    private var savedCopy: URL? {
+        guard case .saved(let shareable) = model.saving else { return nil }
+        return shareable
+    }
+
+    private var isShowingSaved: Binding<Bool> {
+        Binding {
+            if case .saved = model.saving { true } else { false }
+        } set: { isShown in
+            if !isShown { model.finishSaving() }
+        }
+    }
+
+    private var isShowingProblem: Binding<Bool> {
+        Binding {
+            model.saving == .refusedByUser || model.saving == .failed
+        } set: { isShown in
+            if !isShown { model.finishSaving() }
+        }
+    }
+
+    private var problemText: LocalizedStringKey {
+        if model.saving == .refusedByUser {
+            "To save, allow Primer to add photos in Settings, under Privacy."
+        } else {
+            "The photo couldn't be saved. Try again, or free up some space."
+        }
+    }
+}
