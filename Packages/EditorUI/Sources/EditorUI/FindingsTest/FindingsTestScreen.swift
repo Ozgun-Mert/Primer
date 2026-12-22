@@ -30,6 +30,7 @@
                             Text("Show the person mask", bundle: .module)
                         }
                         FindingsComparison(result: result, showsPersonMask: showsPersonMask)
+                        ExportFindingsLink(recording: result.recording)
                     }
                 }
                 .padding()
