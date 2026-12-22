@@ -1,5 +1,6 @@
 import CoreGraphics
 import EditCore
+import ImageIO
 
 /// Turns an area of the upright photo into the same area of the pixels as the camera stored
 /// them, which are often turned or mirrored.

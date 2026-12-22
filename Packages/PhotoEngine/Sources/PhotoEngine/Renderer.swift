@@ -2,6 +2,7 @@ import CoreGraphics
 import CoreImage
 import EditCore
 import Foundation
+import ImageIO
 
 /// Draws a photo from its original and the recipe, away from the screen.
 ///

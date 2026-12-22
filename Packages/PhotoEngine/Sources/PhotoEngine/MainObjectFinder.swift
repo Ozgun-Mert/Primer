@@ -2,6 +2,7 @@ import CoreGraphics
 import CoreImage
 import EditCore
 import Foundation
+import ImageIO
 import Vision
 
 /// Finds the most important thing in a photo without people, such as a plate or a flower,
