@@ -16,11 +16,13 @@ struct CropHint: View {
                 Text(
                     "Choose a shape, then tap a person to put them in the middle.", bundle: .module
                 )
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
             }
         }
         .font(.callout)
         .multilineTextAlignment(.center)
+        // The photo above gives way, so the line is never cut off at large text sizes.
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal)
     }
 

@@ -12,8 +12,8 @@ final class CropTests: XCTestCase {
         XCTAssertTrue(story.waitForExistence(timeout: 10))
         story.tap()
 
-        let frame = app.otherElements["Crop frame"]
-        XCTAssertTrue(frame.waitForExistence(timeout: 10))
+        let frame = app.descendants(matching: .any)["Crop frame"]
+        XCTAssertTrue(frame.waitForExistence(timeout: 10), "The crop frame is on screen.")
         let chosen = NSPredicate(format: "value == 'Story'")
         expectation(for: chosen, evaluatedWith: frame)
         waitForExpectations(timeout: 10)

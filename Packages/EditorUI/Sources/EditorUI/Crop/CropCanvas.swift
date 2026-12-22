@@ -32,7 +32,8 @@ struct CropCanvas: View {
                 .gesture(tapping(on: photo))
                 .simultaneousGesture(moving(on: photo))
                 .simultaneousGesture(zooming)
-                .accessibilityElement(children: .combine)
+                // One element for VoiceOver, with the frame's name and its actions.
+                .accessibilityElement(children: .ignore)
                 .modifier(CropActions(model: model))
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
