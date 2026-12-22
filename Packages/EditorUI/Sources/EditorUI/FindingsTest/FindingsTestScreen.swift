@@ -1,4 +1,5 @@
 #if DEBUG
+    import PhotoEngine
     import PhotosUI
     import SwiftUI
 
