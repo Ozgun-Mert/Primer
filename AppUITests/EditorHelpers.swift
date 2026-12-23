@@ -29,4 +29,12 @@ extension XCTestCase {
             for: [XCTNSPredicateExpectation(predicate: state, object: toggle)], timeout: 10)
         return result == .completed
     }
+
+    /// Swipes a row that pages sideways until the button is on screen.
+    @MainActor
+    func reveal(_ button: XCUIElement, in row: XCUIElement) {
+        for _ in 0..<6 where !button.isHittable {
+            row.swipeLeft()
+        }
+    }
 }

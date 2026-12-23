@@ -30,26 +30,7 @@ struct MakeupPanel: View {
     }
 
     private var sectionRow: some View {
-        ChoiceGrid {
-            ForEach(MakeupSection.allCases, id: \.self) { section in
-                sectionButton(section)
-            }
-        }
-    }
-
-    private func sectionButton(_ section: MakeupSection) -> some View {
-        let isOpen = model.makeupSession.section == section
-        return Button {
-            model.makeupSession.section = section
-        } label: {
-            HStack(spacing: 6) {
-                if isOpen { Image(systemName: "checkmark") }
-                Text(section.name, bundle: .module)
-            }
-            .frame(maxWidth: .infinity, minHeight: 44)
-        }
-        .buttonStyle(.bordered)
-        .accessibilityAddTraits(isOpen ? .isSelected : [])
+        MakeupSectionRow(model: model)
     }
 
     @ViewBuilder private var shades: some View {

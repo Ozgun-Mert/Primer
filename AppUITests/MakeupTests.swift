@@ -103,6 +103,7 @@ final class MakeupTests: XCTestCase {
 
         toggle("Face", in: app).tap()
         toggle("Face", in: app).tap()
+        reveal(app.buttons["Eyes"], in: app.scrollViews["Face rows"])
         app.buttons["Eyes"].tap()
         XCTAssertTrue(app.buttons["Brighten eyes"].waitForExistence(timeout: 5))
         app.buttons["Fix red eyes"].tap()
@@ -118,6 +119,7 @@ final class MakeupTests: XCTestCase {
         for part in ["Lipstick", "Blush", "Eyeshadow", "Eyeliner", "Eyebrows"] {
             let button = app.buttons[part]
             XCTAssertTrue(button.waitForExistence(timeout: 10), "\(part) is in the row of parts.")
+            reveal(button, in: app.scrollViews["Face rows"])
             button.tap()
             XCTAssertTrue(app.buttons["None"].waitForExistence(timeout: 5))
         }
