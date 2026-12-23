@@ -50,3 +50,10 @@ enum StoredArea {
         }
     }
 }
+
+extension CGImagePropertyOrientation {
+    /// Whether the orientation turns the photo by a quarter, so width and height swap.
+    var isSideways: Bool {
+        [.left, .leftMirrored, .right, .rightMirrored].contains(self)
+    }
+}

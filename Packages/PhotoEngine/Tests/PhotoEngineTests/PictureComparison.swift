@@ -21,7 +21,7 @@ func similarity(_ first: CGImage, _ second: CGImage) throws -> Double {
 }
 
 /// The picture as 8-bit red, green, blue and unused bytes, in Display P3.
-private func rgbaBytes(of picture: CGImage) throws -> [UInt8] {
+func rgbaBytes(of picture: CGImage) throws -> [UInt8] {
     guard let colours = CGColorSpace(name: CGColorSpace.displayP3) else { throw PictureNotMade() }
     var bytes = [UInt8](repeating: 0, count: picture.width * picture.height * 4)
     let drawn = bytes.withUnsafeMutableBytes { buffer in
