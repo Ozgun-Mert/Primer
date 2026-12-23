@@ -4,7 +4,7 @@ import Testing
 
 // The skin colours are the ten shades of the Monk Skin Tone Scale by Ellis Monk,
 // skintone.google, used under CC BY 4.0.
-private let monkSkinTones: [[UInt8]] = [
+private let monkSkinToneBytes: [[UInt8]] = [
     [0xF6, 0xED, 0xE4], [0xF3, 0xE7, 0xDB], [0xF7, 0xEA, 0xD0], [0xEA, 0xDA, 0xBA],
     [0xD7, 0xBD, 0x96], [0xA0, 0x7E, 0x56], [0x82, 0x5C, 0x43], [0x60, 0x41, 0x34],
     [0x3A, 0x31, 0x2A], [0x29, 0x24, 0x20],
@@ -50,7 +50,7 @@ private let monkSkinTones: [[UInt8]] = [
 @Test(arguments: 0..<10)
 func portraitOfEverySkinToneKeepsItsColour(shade: Int) {
     // Two thirds skin, one third neutral grey background.
-    let skin = monkSkinTones[shade]
+    let skin = monkSkinToneBytes[shade]
     var bytes: [UInt8] = []
     for _ in 0..<2_000 {
         bytes += skin
