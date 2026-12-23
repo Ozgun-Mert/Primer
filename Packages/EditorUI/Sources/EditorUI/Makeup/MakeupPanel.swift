@@ -108,10 +108,15 @@ struct MakeupShadesRow: View {
                     Image(systemName: "checkmark")
                 } else if let shade {
                     // An image beside the words, not a shape, keeps the swatch out of the
-                    // words' own area, where the contrast of the words is measured.
-                    Image(systemName: "circle.fill")
-                        .foregroundStyle(shade.swatch)
-                        .accessibilityHidden(true)
+                    // words' own area, where the contrast of the words is measured. The ring
+                    // in the text colour keeps light shades visible on the light button.
+                    ZStack {
+                        Image(systemName: "circle.fill")
+                            .foregroundStyle(shade.swatch)
+                        Image(systemName: "circle")
+                            .foregroundStyle(.primary)
+                    }
+                    .accessibilityHidden(true)
                 }
                 Text(shade?.name ?? "None", bundle: .module)
             }
