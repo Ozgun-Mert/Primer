@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Face tool's choice of row, from Looks to Eyebrows, as one menu, with Spots beside it
+/// The Face tool's choice of row, from Looks to Eyebrows, as one menu, with Spots under it
 /// because removing a pimple should take only three taps.
 ///
 /// Ten buttons on the screen at once left too little room for the photo on iPhone, and a row
@@ -10,16 +10,10 @@ struct MakeupSectionRow: View {
     let model: EditorModel
 
     var body: some View {
-        // With very large text, the menu and Spots go on two lines instead of squeezing.
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                menu
-                spotsButton
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                menu
-                spotsButton
-            }
+        // Side by side, the menu squeezed the word Spots on iPhone, so each has its own line.
+        VStack(alignment: .leading, spacing: 8) {
+            menu
+            spotsButton
         }
         .padding(.horizontal)
     }
@@ -54,11 +48,9 @@ struct MakeupSectionRow: View {
                 if isOpen { Image(systemName: "checkmark") }
                 Text("Spots", bundle: .module)
             }
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
-        // The menu beside it gives way first, so the word keeps its room.
-        .layoutPriority(1)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
     }
 }
