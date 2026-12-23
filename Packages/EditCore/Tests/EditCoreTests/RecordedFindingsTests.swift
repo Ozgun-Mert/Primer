@@ -54,12 +54,12 @@ private func recordingsFolder() -> URL {
         .appendingPathComponent("RecordedFindings")
 }
 
-private func recordingNames() -> [String] {
+func recordingNames() -> [String] {
     let names = (try? FileManager.default.contentsOfDirectory(atPath: recordingsFolder().path))
     return (names ?? []).filter { $0.hasSuffix(".json") }.sorted()
 }
 
-private func openRecording(named name: String) throws -> RecordedFindings {
+func openRecording(named name: String) throws -> RecordedFindings {
     let file = recordingsFolder().appendingPathComponent(name)
     return try JSONDecoder().decode(RecordedFindings.self, from: Data(contentsOf: file))
 }
