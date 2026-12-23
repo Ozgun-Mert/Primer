@@ -98,32 +98,30 @@ struct MakeupShadesRow: View {
         }
     }
 
+    /// A shade's button with its name, and its colour in a bar underneath. The colour stays
+    /// outside the button, because inside it the audit measured the colour instead of the words
+    /// and found light shades too faint.
     private func shadeButton(_ shade: MakeupShade?) -> some View {
         let isChosen = model.chosenShade(for: part) == shade
-        return Button {
-            model.choose(shade, for: part)
-        } label: {
-            HStack(spacing: 6) {
-                if isChosen {
-                    Image(systemName: "checkmark")
-                } else if let shade {
-                    // An image beside the words, not a shape, keeps the swatch out of the
-                    // words' own area, where the contrast of the words is measured. The ring
-                    // in the text colour keeps light shades visible on the light button.
-                    ZStack {
-                        Image(systemName: "circle.fill")
-                            .foregroundStyle(shade.swatch)
-                        Image(systemName: "circle")
-                            .foregroundStyle(.primary)
+        return VStack(spacing: 4) {
+            Button {
+                model.choose(shade, for: part)
+            } label: {
+                HStack(spacing: 6) {
+                    if isChosen {
+                        Image(systemName: "checkmark")
                     }
-                    .accessibilityHidden(true)
+                    Text(shade?.name ?? "None", bundle: .module)
                 }
-                Text(shade?.name ?? "None", bundle: .module)
+                .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .buttonStyle(.bordered)
+            .accessibilityAddTraits(isChosen ? .isSelected : [])
+            Capsule()
+                .fill(shade?.swatch ?? .clear)
+                .frame(height: 8)
+                .accessibilityHidden(true)
         }
-        .buttonStyle(.bordered)
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 }
 
