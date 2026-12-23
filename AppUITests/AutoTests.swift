@@ -96,13 +96,15 @@ final class AutoTests: XCTestCase {
     }
 
     /// Waits until the photo shows the newest change, so the accessibility audit sees a screen
-    /// that holds still. Drawing is slow on the simulators.
+    /// that holds still. On a freshly started simulator, the first drawing can take minutes,
+    /// because Core Image first prepares its drawing programs.
     @MainActor
     func waitUntilDrawn(_ app: XCUIApplication) {
         let spinner = app.activityIndicators["Drawing the photo"]
         let gone = NSPredicate(format: "exists == false")
-        _ = XCTWaiter.wait(
-            for: [XCTNSPredicateExpectation(predicate: gone, object: spinner)], timeout: 60)
+        let result = XCTWaiter.wait(
+            for: [XCTNSPredicateExpectation(predicate: gone, object: spinner)], timeout: 300)
+        XCTAssertEqual(result, .completed, "The photo was still being drawn after 5 minutes.")
     }
 
     /// Waits until a toggle shows the wanted state, which it reports as its value.
