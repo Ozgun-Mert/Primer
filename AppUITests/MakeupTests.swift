@@ -24,6 +24,27 @@ final class MakeupTests: XCTestCase {
     }
 
     @MainActor
+    func testLookTakesTwoTaps() throws {
+        let app = openFace()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        let natural = app.buttons["Natural"]
+        XCTAssertTrue(natural.waitForExistence(timeout: 10), "The Face tool opens on the looks.")
+        natural.tap()
+
+        XCTAssertTrue(natural.isSelected, "The chosen look is marked.")
+        let strength = app.sliders["Strength"]
+        XCTAssertTrue(strength.waitForExistence(timeout: 5), "One slider sets the whole look.")
+        strength.adjust(toNormalizedSliderPosition: 0.8)
+        attachScreenshot(of: app, named: "Natural look")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(natural.isSelected, "Undo takes back the slider, then the look.")
+    }
+
+    @MainActor
     func testFaceButtonOpensEveryPart() throws {
         let app = openFace()
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))

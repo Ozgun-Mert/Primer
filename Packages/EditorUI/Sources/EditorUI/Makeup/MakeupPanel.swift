@@ -60,6 +60,8 @@ struct MakeupPanel: View {
 
     @ViewBuilder private var shades: some View {
         switch model.makeupSession.section {
+        case .looks:
+            MakeupLooksRow(model: model)
         case .part(let part):
             if let problem = model.makeupProblem(for: part) {
                 Text(problem.explanation, bundle: .module)
@@ -129,6 +131,7 @@ struct MakeupShadesRow: View {
 extension MakeupSection {
     var name: LocalizedStringKey {
         switch self {
+        case .looks: "Looks"
         case .part(let part): part.name
         }
     }

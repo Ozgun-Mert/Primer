@@ -30,6 +30,9 @@ public struct FaceMakeup: Codable, Equatable, Sendable {
     /// At most one shade for each part.
     public var choices: [MakeupChoice] = []
 
+    /// The finished look the shades come from, or nil when they were chosen one by one.
+    public var look: MakeupLookChoice?
+
     /// Creates a face without makeup.
     public init(face: FaceFindings) {
         self.face = face
@@ -41,6 +44,8 @@ public struct FaceMakeup: Codable, Equatable, Sendable {
         set {
             choices.removeAll { $0.shade?.part == part }
             if let newValue { choices.append(newValue) }
+            // A part changed by hand makes the shades the user's own, no longer a look.
+            look = nil
         }
     }
 }

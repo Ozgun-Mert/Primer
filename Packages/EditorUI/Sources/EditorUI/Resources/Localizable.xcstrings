@@ -100,6 +100,17 @@
         }
       }
     },
+    "Bold" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bold"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "comment" : "The light slider that makes the photo lighter or darker",
       "localizations" : {
@@ -342,6 +353,17 @@
         }
       }
     },
+    "Evening" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening"
+          }
+        }
+      }
+    },
     "Export positions" : {
       "comment" : "The button that shares the face positions without the photo",
       "localizations" : {
@@ -441,6 +463,28 @@
         }
       }
     },
+    "Fresh" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fresh"
+          }
+        }
+      }
+    },
+    "Glam" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glam"
+          }
+        }
+      }
+    },
     "Gold" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -518,6 +562,17 @@
         }
       }
     },
+    "Looks" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks"
+          }
+        }
+      }
+    },
     "Move down" : {
       "comment" : "VoiceOver action that moves the crop frame",
       "localizations" : {
@@ -558,6 +613,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Move up"
+          }
+        }
+      }
+    },
+    "Natural" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural"
           }
         }
       }
@@ -910,6 +976,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Social media"
+          }
+        }
+      }
+    },
+    "Soft" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft"
           }
         }
       }

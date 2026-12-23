@@ -26,7 +26,7 @@ public struct MakeupShade: Hashable, Sendable, Identifiable {
 }
 
 /// One shade on one part, with how strongly it shows.
-public struct MakeupChoice: Codable, Equatable, Sendable {
+public struct MakeupChoice: Codable, Hashable, Sendable {
     /// Every shade starts here, which is subtle on every skin tone.
     public static let startStrength = 0.5
 

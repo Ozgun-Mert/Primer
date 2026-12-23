@@ -8,18 +8,19 @@ struct MakeupSession {
     /// How many faces Vision found, so the panel can say that tapping chooses one.
     var faceCount = 0
 
-    /// The row of shades that is open.
-    var section = MakeupSection.part(.lips)
+    /// The row of shades that is open: finished looks, or one part.
+    var section = MakeupSection.looks
 
     /// True once Vision has looked and found no face.
     var foundNoFace = false
 }
 
-/// The rows of the makeup tool, one for each part.
+/// The rows of the makeup tool: finished looks first, then each part.
 enum MakeupSection: Hashable, CaseIterable {
+    case looks
     case part(MakeupPart)
 
     static var allCases: [MakeupSection] {
-        MakeupPart.allCases.map { .part($0) }
+        [.looks] + MakeupPart.allCases.map { .part($0) }
     }
 }

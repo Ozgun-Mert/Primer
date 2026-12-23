@@ -35,6 +35,22 @@ extension EditorModel {
         change(to: recipe)
     }
 
+    /// Puts a finished look on the chosen face, or takes all its makeup off with nil.
+    func choose(_ look: MakeupLook?) {
+        guard let face = makeupSession.face else { return }
+        var recipe = history.current
+        var makeup = recipe.makeup[face]
+        makeup.apply(look)
+        recipe.makeup[face] = makeup
+        change(to: recipe)
+    }
+
+    /// The finished look on the chosen face, or nil.
+    var chosenLook: MakeupLook? {
+        guard let face = makeupSession.face else { return nil }
+        return shownRecipe.makeup[face].look?.look
+    }
+
     /// The shade on a part of the chosen face, or nil.
     func chosenShade(for part: MakeupPart) -> MakeupShade? {
         guard let face = makeupSession.face else { return nil }
