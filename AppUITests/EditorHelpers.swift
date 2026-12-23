@@ -30,11 +30,14 @@ extension XCTestCase {
         return result == .completed
     }
 
-    /// Swipes a row that pages sideways until the button is on screen.
+    /// Opens a row of the Face tool from its menu.
     @MainActor
-    func reveal(_ button: XCUIElement, in row: XCUIElement) {
-        for _ in 0..<6 where !button.isHittable {
-            row.swipeLeft()
-        }
+    func openFaceRow(_ name: String, in app: XCUIApplication) {
+        let menu = app.buttons["Face part"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), "The Face tool has its menu of rows.")
+        menu.tap()
+        let row = app.buttons[name]
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "\(name) is in the menu.")
+        row.tap()
     }
 }

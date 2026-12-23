@@ -69,9 +69,7 @@ final class MakeupTests: XCTestCase {
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
 
         toggle("Face", in: app).tap()
-        let skin = app.buttons["Skin"]
-        XCTAssertTrue(skin.waitForExistence(timeout: 10))
-        skin.tap()
+        openFaceRow("Skin", in: app)
         let even = app.sliders["Even skin"]
         XCTAssertTrue(even.waitForExistence(timeout: 5))
         XCTAssertTrue(app.sliders["Dark circles"].exists)
@@ -103,8 +101,7 @@ final class MakeupTests: XCTestCase {
 
         toggle("Face", in: app).tap()
         toggle("Face", in: app).tap()
-        reveal(app.buttons["Eyes"], in: app.scrollViews["Face rows"])
-        app.buttons["Eyes"].tap()
+        openFaceRow("Eyes", in: app)
         XCTAssertTrue(app.buttons["Brighten eyes"].waitForExistence(timeout: 5))
         app.buttons["Fix red eyes"].tap()
         XCTAssertTrue(app.buttons["Fix red eyes"].isSelected)
@@ -117,10 +114,7 @@ final class MakeupTests: XCTestCase {
 
         toggle("Face", in: app).tap()
         for part in ["Lipstick", "Blush", "Eyeshadow", "Eyeliner", "Eyebrows"] {
-            let button = app.buttons[part]
-            XCTAssertTrue(button.waitForExistence(timeout: 10), "\(part) is in the row of parts.")
-            reveal(button, in: app.scrollViews["Face rows"])
-            button.tap()
+            openFaceRow(part, in: app)
             XCTAssertTrue(app.buttons["None"].waitForExistence(timeout: 5))
         }
         app.buttons["Black"].tap()

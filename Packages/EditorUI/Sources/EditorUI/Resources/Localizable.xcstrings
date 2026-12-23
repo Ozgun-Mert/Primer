@@ -760,6 +760,17 @@
         }
       }
     },
+    "Part of the face" : {
+      "comment" : "The menu that chooses a row of the Face tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of the face"
+          }
+        }
+      }
+    },
     "Peach" : {
       "comment" : "Makeup tool",
       "localizations" : {

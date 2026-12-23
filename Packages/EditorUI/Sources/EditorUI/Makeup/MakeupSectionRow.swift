@@ -1,59 +1,49 @@
 import SwiftUI
 
-/// The Face tool's rows, from Looks to Eyebrows, as one line of buttons that pages sideways.
+/// The Face tool's choice of row, from Looks to Eyebrows, as one menu, with Spots beside it
+/// because removing a pimple should take only three taps.
 ///
-/// Ten buttons wrapped onto lines left too little room for the photo on iPhone. On each page,
-/// every button is either wholly on screen or wholly off it, so none is cut at the edge, where
-/// people miss it and the accessibility audit can't measure it. The row moves to the open
-/// section, for example after a tap on the mouth opens Teeth.
+/// Ten buttons on the screen at once left too little room for the photo on iPhone, and a row
+/// that scrolls sideways cuts buttons at the edge, where people miss them and the accessibility
+/// audit can't measure them. A menu shows every row by name and takes one line.
 struct MakeupSectionRow: View {
     let model: EditorModel
 
-    /// A button is at least this wide, growing with the text size, so wider screens show more.
-    @ScaledMetric(relativeTo: .body) private var narrowest: CGFloat = 110
-
-    private let spacing: CGFloat = 8
-
     var body: some View {
-        ScrollViewReader { reader in
-            ScrollView(.horizontal) {
-                HStack(spacing: spacing) {
-                    ForEach(MakeupSection.allCases, id: \.self) { section in
-                        sectionButton(section)
-                            .containerRelativeFrame(.horizontal) { length, _ -> CGFloat in
-                                width(in: length)
-                            }
-                            .id(section)
-                    }
+        HStack(spacing: 8) {
+            Picker(selection: section) {
+                ForEach(MakeupSection.allCases, id: \.self) { section in
+                    Text(section.name, bundle: .module).tag(section)
                 }
-                .scrollTargetLayout()
+            } label: {
+                Text("Part of the face", bundle: .module)
             }
-            .scrollTargetBehavior(.viewAligned)
-            .contentMargins(.horizontal, 16, for: .scrollContent)
-            .scrollIndicators(.visible)
-            .accessibilityIdentifier("Face rows")
-            .onChange(of: model.makeupSession.section, initial: true) { _, section in
-                reader.scrollTo(section, anchor: .leading)
-            }
+            .pickerStyle(.menu)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .accessibilityIdentifier("Face part")
+            spotsButton
+        }
+        .padding(.horizontal)
+    }
+
+    private var section: Binding<MakeupSection> {
+        Binding {
+            model.makeupSession.section
+        } set: { section in
+            model.makeupSession.section = section
         }
     }
 
-    /// The width of one button, so that a whole number of buttons fills the visible row.
-    private func width(in length: CGFloat) -> CGFloat {
-        let count = max(Int((length + spacing) / (narrowest + spacing)), 1)
-        return (length - spacing * CGFloat(count - 1)) / CGFloat(count)
-    }
-
-    private func sectionButton(_ section: MakeupSection) -> some View {
-        let isOpen = model.makeupSession.section == section
+    private var spotsButton: some View {
+        let isOpen = model.makeupSession.section == .spots
         return Button {
-            model.makeupSession.section = section
+            model.makeupSession.section = .spots
         } label: {
             HStack(spacing: 6) {
                 if isOpen { Image(systemName: "checkmark") }
-                Text(section.name, bundle: .module)
+                Text("Spots", bundle: .module)
             }
-            .frame(maxWidth: .infinity, minHeight: 44)
+            .frame(minWidth: 44, minHeight: 44)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
