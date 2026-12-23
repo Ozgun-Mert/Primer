@@ -12,17 +12,7 @@ public enum MakeupPainter {
             let target = OKLab(linear: shade.colour.linear)
             let shift = MakeupColour.shift(
                 from: mask.average, to: target, strength: choice.strength)
-            var painted = patch
-            for index in mask.weights.indices where mask.weights[index] > 0 {
-                let weight = mask.weights[index]
-                let partShift = OKLab(
-                    lightness: shift.lightness * weight, greenRed: shift.greenRed * weight,
-                    blueYellow: shift.blueYellow * weight)
-                let colour = MakeupColour.applying(partShift, to: patch.colour(at: index))
-                painted.pixels[index * 4] = Float(colour.red)
-                painted.pixels[index * 4 + 1] = Float(colour.green)
-                painted.pixels[index * 4 + 2] = Float(colour.blue)
-            }
+            let painted = patch.shifted(by: shift, weights: mask.weights)
             return (painted, mask)
         }
     }

@@ -39,3 +39,29 @@ func removedSpotLeavesPixelsFurtherAwayUnchanged(
     #expect(abs(Int(plain[middle]) - Int(plain[nearbySkin])) > 30, "The spot shows before")
     #expect(abs(Int(fixed[middle]) - Int(plain[nearbySkin])) < 10, "The spot looks like the skin")
 }
+
+@Test func evenSkinAndDarkCirclesStayOnTheSkin() async throws {
+    let photo = try facePhoto(orientation: .right)
+    let upright = PixelSize(width: 300, height: 400)
+    var retouch = FaceRetouch(face: TestPicture.madeUpFace)
+    retouch.evenSkin = 1
+    retouch.darkCircles = 1
+    var recipe = EditRecipe()
+    recipe.retouch[TestPicture.madeUpFace] = retouch
+    let renderer = Renderer()
+
+    let plain = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let retouched = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: recipe))
+
+    let areas = SkinAreas(face: TestPicture.madeUpFace, photo: upright)
+    let outlines = ([areas.skin].compactMap { $0 } + areas.underEyes.map(\.under)).map {
+        MakeupDrawing.stored($0, upright: upright, orientation: .right)
+    }
+    for pixel in 0..<(plain.count / 4)
+    where plain[pixel * 4..<pixel * 4 + 3] != retouched[pixel * 4..<pixel * 4 + 3] {
+        let (column, row) = (pixel % 400, pixel / 400)
+        #expect(
+            outlines.contains { $0.coverage(x: column, y: row) > 0 },
+            "Pixel \(column), \(row) changed off the skin")
+    }
+}

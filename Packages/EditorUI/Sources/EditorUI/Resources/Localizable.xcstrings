@@ -298,6 +298,17 @@
         }
       }
     },
+    "Dark circles" : {
+      "comment" : "A slider that lightens dark circles under the eyes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark circles"
+          }
+        }
+      }
+    },
     "Delete" : {
       "comment" : "The button on a recent edit that deletes it",
       "localizations" : {
@@ -349,6 +360,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drawing the photo"
+          }
+        }
+      }
+    },
+    "Even skin" : {
+      "comment" : "A slider that evens out the skin",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even skin"
           }
         }
       }
@@ -954,6 +976,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Silver"
+          }
+        }
+      }
+    },
+    "Skin" : {
+      "comment" : "The Face tool row for skin",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skin"
           }
         }
       }

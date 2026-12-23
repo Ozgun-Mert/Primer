@@ -58,6 +58,8 @@ struct MakeupPanel: View {
             MakeupLooksRow(model: model)
         case .spots:
             SpotsHint(model: model)
+        case .skin:
+            SkinSliders(model: model)
         case .part(let part):
             if let problem = model.makeupProblem(for: part) {
                 Text(problem.explanation, bundle: .module)
@@ -130,6 +132,7 @@ extension MakeupSection {
         switch self {
         case .looks: "Looks"
         case .spots: "Spots"
+        case .skin: "Skin"
         case .part(let part): part.name
         }
     }

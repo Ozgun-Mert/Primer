@@ -64,6 +64,26 @@ final class MakeupTests: XCTestCase {
     }
 
     @MainActor
+    func testSkinHasTwoSliders() throws {
+        let app = openFace()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        let skin = app.buttons["Skin"]
+        XCTAssertTrue(skin.waitForExistence(timeout: 10))
+        skin.tap()
+        let even = app.sliders["Even skin"]
+        XCTAssertTrue(even.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.sliders["Dark circles"].exists)
+        even.adjust(toNormalizedSliderPosition: 0.8)
+
+        XCTAssertTrue(app.buttons["Undo"].isEnabled, "Even skin can be undone.")
+        attachScreenshot(of: app, named: "Skin")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
     func testFaceButtonOpensEveryPart() throws {
         let app = openFace()
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))

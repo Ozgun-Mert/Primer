@@ -8,7 +8,8 @@ import ImageIO
 struct RetouchDrawing {
     let context: CIContext
 
-    /// The picture with every spot removed, in the order they were tapped.
+    /// The picture with every spot removed, in the order they were tapped, then each face's
+    /// skin, teeth and eyes retouched.
     ///
     /// The recipe measures on the upright photo, `upright` is its size, and `orientation` says
     /// how this picture's pixels are turned from upright.
@@ -22,6 +23,12 @@ struct RetouchDrawing {
             let (centre, radius) = spot.pixels(on: upright)
             let storedCentre = StoredPoint.of(centre, upright: upright, orientation: orientation)
             picture = removing(spotAt: storedCentre, radius: radius, from: picture, size: stored)
+        }
+        for face in retouch.faces {
+            let areas = SkinAreas(face: face.face, photo: upright)
+            let place = Placement(upright: upright, orientation: orientation, stored: stored)
+            picture = FaceRetouchDrawing(context: context, areas: areas, place: place)
+                .applying(face, to: picture)
         }
         return picture
     }

@@ -4,12 +4,47 @@ public struct RetouchEdit: Codable, Equatable, Sendable {
     /// Spots to remove, in the order they were tapped.
     public var spots: [SpotFix] = []
 
+    /// One entry for each face with skin, teeth or eye retouching.
+    public var faces: [FaceRetouch] = []
+
     /// Creates retouching that changes nothing.
     public init() {}
 
     /// Whether any retouching changes the picture.
     public var isVisible: Bool {
-        !spots.isEmpty
+        !spots.isEmpty || faces.contains(where: \.isVisible)
+    }
+
+    /// The retouching of the face, or none yet.
+    public subscript(face: FaceFindings) -> FaceRetouch {
+        get { faces.first { $0.face == face } ?? FaceRetouch(face: face) }
+        set {
+            faces.removeAll { $0.face == face }
+            if newValue.isVisible { faces.append(newValue) }
+        }
+    }
+}
+
+/// Skin, teeth and eye retouching on one face, with the points of that face. Each amount runs
+/// from 0, which changes nothing, to 1, the most that still looks natural.
+public struct FaceRetouch: Codable, Equatable, Sendable {
+    /// The face's points.
+    public var face: FaceFindings
+
+    /// How much the broad colour of the skin is evened out.
+    public var evenSkin = 0.0
+
+    /// How much the area under the eyes moves towards the cheek's colour.
+    public var darkCircles = 0.0
+
+    /// Creates a face without retouching.
+    public init(face: FaceFindings) {
+        self.face = face
+    }
+
+    /// Whether anything on this face changes.
+    public var isVisible: Bool {
+        evenSkin > 0 || darkCircles > 0
     }
 }
 
