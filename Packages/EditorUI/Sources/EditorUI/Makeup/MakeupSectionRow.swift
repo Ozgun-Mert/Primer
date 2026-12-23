@@ -10,9 +10,9 @@ struct MakeupSectionRow: View {
     let model: EditorModel
 
     /// A button is at least this wide, growing with the text size, so wider screens show more.
-    @ScaledMetric(relativeTo: .body) private var narrowest = 110.0
+    @ScaledMetric(relativeTo: .body) private var narrowest: CGFloat = 110
 
-    private let spacing = 8.0
+    private let spacing: CGFloat = 8
 
     var body: some View {
         ScrollViewReader { reader in
@@ -20,7 +20,7 @@ struct MakeupSectionRow: View {
                 HStack(spacing: spacing) {
                     ForEach(MakeupSection.allCases, id: \.self) { section in
                         sectionButton(section)
-                            .containerRelativeFrame(.horizontal) { length, _ in
+                            .containerRelativeFrame(.horizontal) { length, _ -> CGFloat in
                                 width(in: length)
                             }
                             .id(section)
@@ -39,9 +39,9 @@ struct MakeupSectionRow: View {
     }
 
     /// The width of one button, so that a whole number of buttons fills the visible row.
-    private func width(in length: Double) -> Double {
+    private func width(in length: CGFloat) -> CGFloat {
         let count = max(Int((length + spacing) / (narrowest + spacing)), 1)
-        return (length - spacing * Double(count - 1)) / Double(count)
+        return (length - spacing * CGFloat(count - 1)) / CGFloat(count)
     }
 
     private func sectionButton(_ section: MakeupSection) -> some View {
