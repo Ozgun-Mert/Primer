@@ -44,8 +44,11 @@ struct MakeupSectionRow: View {
                 Text("Spots", bundle: .module)
             }
             .frame(minWidth: 44, minHeight: 44)
+            // The menu beside it takes the rest of the line, never the room for this word.
+            .fixedSize(horizontal: true, vertical: false)
         }
         .buttonStyle(.bordered)
+        .layoutPriority(1)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
     }
 }
