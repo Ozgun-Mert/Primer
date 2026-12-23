@@ -132,6 +132,31 @@ func lipstickAndBlushLeaveEveryOtherPixelUnchanged(
     #expect(plain[lipPixel..<lipPixel + 3] != madeUp[lipPixel..<lipPixel + 3])
 }
 
+@Test func eyeMakeupLeavesEveryOtherPixelUnchanged() async throws {
+    let photo = try facePhoto(orientation: .right)
+    let choices = [
+        MakeupChoice(shadeID: "eyelids.plum"), MakeupChoice(shadeID: "eyeliner.black"),
+        MakeupChoice(shadeID: "eyebrows.darkBrown"),
+    ]
+    let renderer = Renderer()
+
+    let plain = try rgbaBytes(of: await renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let madeUp = try rgbaBytes(
+        of: await renderer.fullSizePicture(of: photo, with: recipe(with: choices)))
+
+    var changed = 0
+    for pixel in 0..<(plain.count / 4)
+    where plain[pixel * 4..<pixel * 4 + 3] != madeUp[pixel * 4..<pixel * 4 + 3] {
+        changed += 1
+        let (column, row) = (pixel % 400, pixel / 400)
+        #expect(
+            canChange(
+                column: column, row: row, parts: [.eyelids, .eyeliner, .eyebrows], photo: photo),
+            "Pixel \(column), \(row) changed outside the makeup")
+    }
+    #expect(changed > 30, "The eye makeup shows")
+}
+
 // docs/ARCHITECTURE.md, section 7: PhotoEngine must give the same results as EditCore.
 @Test func drawingGivesTheSameColoursAsEditCore() throws {
     let photo = try facePhoto(orientation: .up)

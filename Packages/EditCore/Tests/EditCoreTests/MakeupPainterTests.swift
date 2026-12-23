@@ -23,8 +23,8 @@ private func texturedPatch(tone: RGBColour, seed: UInt64) -> MakeupPatch {
     return MakeupPatch(area: PixelRect(x: 100, y: 200, width: 32, height: 32), pixels: pixels)
 }
 
-@Test(arguments: MakeupShades.shades(for: .lips) + MakeupShades.shades(for: .cheeks))
-func lipstickAndBlushLeaveEveryPixelOutsideTheAreaUnchanged(shade: MakeupShade) throws {
+@Test(arguments: MakeupShades.all)
+func everyShadeLeavesEveryPixelOutsideTheAreaUnchanged(shade: MakeupShade) throws {
     for (index, tone) in monkSkinTones.enumerated() {
         let patch = texturedPatch(tone: tone, seed: UInt64(index))
 
