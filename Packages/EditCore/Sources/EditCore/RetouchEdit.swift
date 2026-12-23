@@ -37,14 +37,37 @@ public struct FaceRetouch: Codable, Equatable, Sendable {
     /// How much the area under the eyes moves towards the cheek's colour.
     public var darkCircles = 0.0
 
+    /// How much whiter the teeth get.
+    public var whitenTeeth = 0.0
+
+    /// How much brighter the eyes get.
+    public var brightenEyes = 0.0
+
+    /// Whether red eyes from a flash are fixed.
+    public var fixRedEyes = false
+
+    /// The start of the Whiten teeth and Brighten eyes buttons, which look natural on most faces.
+    public static let startAmount = 0.5
+
     /// Creates a face without retouching.
     public init(face: FaceFindings) {
         self.face = face
     }
 
+    /// Opens a saved recipe, also one from before a setting existed.
+    public init(from decoder: any Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        face = try saved.decode(FaceFindings.self, forKey: .face)
+        evenSkin = try saved.decodeIfPresent(Double.self, forKey: .evenSkin) ?? 0
+        darkCircles = try saved.decodeIfPresent(Double.self, forKey: .darkCircles) ?? 0
+        whitenTeeth = try saved.decodeIfPresent(Double.self, forKey: .whitenTeeth) ?? 0
+        brightenEyes = try saved.decodeIfPresent(Double.self, forKey: .brightenEyes) ?? 0
+        fixRedEyes = try saved.decodeIfPresent(Bool.self, forKey: .fixRedEyes) ?? false
+    }
+
     /// Whether anything on this face changes.
     public var isVisible: Bool {
-        evenSkin > 0 || darkCircles > 0
+        evenSkin > 0 || darkCircles > 0 || whitenTeeth > 0 || brightenEyes > 0 || fixRedEyes
     }
 }
 

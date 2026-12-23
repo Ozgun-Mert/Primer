@@ -9,7 +9,7 @@ import ImageIO
 // used under CC BY 4.0.
 let faceSkin: [UInt8] = [0x82, 0x5C, 0x43]
 let faceLips: [UInt8] = [0x8A, 0x4A, 0x48]
-let faceTeeth: [UInt8] = [0xEE, 0xEA, 0xE0]
+let faceTeeth: [UInt8] = [0xE4, 0xD6, 0xAE]
 let spotColour: [UInt8] = [0x4A, 0x2A, 0x20]
 
 /// The colour of the computer-made face at a point of the upright picture, as shares of its

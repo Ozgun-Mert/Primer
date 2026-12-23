@@ -111,6 +111,17 @@
         }
       }
     },
+    "Brighten eyes" : {
+      "comment" : "Makes the eyes a little brighter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brighten eyes"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "comment" : "The light slider that makes the photo lighter or darker",
       "localizations" : {
@@ -419,6 +430,17 @@
         }
       }
     },
+    "Eyes" : {
+      "comment" : "The Face tool row for eyes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyes"
+          }
+        }
+      }
+    },
     "Eyeshadow" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -481,6 +503,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Filters"
+          }
+        }
+      }
+    },
+    "Fix red eyes" : {
+      "comment" : "Fixes red eyes from a flash",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fix red eyes"
           }
         }
       }
@@ -1134,6 +1167,17 @@
         }
       }
     },
+    "Teeth" : {
+      "comment" : "The Face tool row for teeth",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teeth"
+          }
+        }
+      }
+    },
     "Test face detection" : {
       "comment" : "The button on the first screen of test builds that opens the face detection test",
       "localizations" : {
@@ -1339,6 +1383,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warmth"
+          }
+        }
+      }
+    },
+    "Whiten teeth" : {
+      "comment" : "Makes the teeth whiter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whiten teeth"
           }
         }
       }

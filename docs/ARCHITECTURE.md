@@ -155,7 +155,7 @@ The graphics code in PhotoEngine must give the same results as EditCore, and a t
 - **Spots:** copy clean skin from right next to the spot and blend the edge.
 - **Dark circles:** move the colour under the eyes towards the colour of the cheek.
 - **Teeth:** inside the mouth, pick only bright pixels with little colour, then reduce yellow and brighten slightly.
-- **Eyes:** brighten slightly. Red eyes are fixed with Core Image's built-in correction.
+- **Eyes:** brighten slightly. Red eyes: inside a small circle around each pupil that Vision found, red pixels turn dark grey, and a blue, green or brown iris stays. This replaced Core Image's built-in correction in milestone 6, because that one looks for faces with its own older detector, which can disagree with Vision, and it can't be tested on Linux with the ten skin tones.
 
 ## 9. Background
 

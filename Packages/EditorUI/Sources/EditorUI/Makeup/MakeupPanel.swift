@@ -60,6 +60,10 @@ struct MakeupPanel: View {
             SpotsHint(model: model)
         case .skin:
             SkinSliders(model: model)
+        case .teeth:
+            TeethAndEyesRow(model: model, parts: [.teeth])
+        case .eyes:
+            TeethAndEyesRow(model: model, parts: [.brightEyes, .redEyes])
         case .part(let part):
             if let problem = model.makeupProblem(for: part) {
                 Text(problem.explanation, bundle: .module)
@@ -133,6 +137,8 @@ extension MakeupSection {
         case .looks: "Looks"
         case .spots: "Spots"
         case .skin: "Skin"
+        case .teeth: "Teeth"
+        case .eyes: "Eyes"
         case .part(let part): part.name
         }
     }

@@ -40,6 +40,36 @@ struct FaceRetouchDrawing {
         var picture = picture
         if retouch.evenSkin > 0 { picture = evening(picture, amount: retouch.evenSkin) }
         if retouch.darkCircles > 0 { picture = lifting(picture, amount: retouch.darkCircles) }
+        if retouch.whitenTeeth > 0, let mouth = areas.mouthOpening {
+            picture = changing(picture, inside: [mouth]) { patch, outline in
+                TeethAndEyes.whitening(patch, inside: outline, amount: retouch.whitenTeeth)
+            }
+        }
+        if retouch.brightenEyes > 0 {
+            picture = changing(picture, inside: areas.eyes) { patch, outline in
+                TeethAndEyes.brightening(patch, inside: outline, amount: retouch.brightenEyes)
+            }
+        }
+        if retouch.fixRedEyes {
+            picture = changing(picture, inside: areas.pupils) { patch, outline in
+                TeethAndEyes.fixingRedEye(patch, inside: outline)
+            }
+        }
+        return picture
+    }
+
+    /// The picture with each outline changed on its own, by a change from EditCore.
+    private func changing(
+        _ picture: CIImage, inside outlines: [MakeupOutline],
+        _ change: (MakeupPatch, MakeupOutline) -> (patch: MakeupPatch, weights: [Double])?
+    ) -> CIImage {
+        var picture = picture
+        for outline in outlines.map(place.onPicture) {
+            guard let area = place.area(of: [outline]) else { continue }
+            picture = PatchDrawing(context: context).painting(picture, in: area) { patch in
+                change(patch, outline)
+            }
+        }
         return picture
     }
 

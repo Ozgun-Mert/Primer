@@ -84,6 +84,32 @@ final class MakeupTests: XCTestCase {
     }
 
     @MainActor
+    func testWhitenTeethTakesTwoTaps() throws {
+        let app = openFace()
+        let photo = app.images["Your photo"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 10))
+
+        // The made-up face's mouth is open a little at this point.
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)).tap()
+        let whiten = app.buttons["Whiten teeth"]
+        XCTAssertTrue(whiten.waitForExistence(timeout: 10), "Tapping the mouth opens the teeth.")
+        whiten.tap()
+
+        XCTAssertTrue(whiten.isSelected, "Whiter teeth are switched on.")
+        XCTAssertTrue(app.sliders["Strength"].waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: "Teeth")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+
+        toggle("Face", in: app).tap()
+        toggle("Face", in: app).tap()
+        app.buttons["Eyes"].tap()
+        XCTAssertTrue(app.buttons["Brighten eyes"].waitForExistence(timeout: 5))
+        app.buttons["Fix red eyes"].tap()
+        XCTAssertTrue(app.buttons["Fix red eyes"].isSelected)
+    }
+
+    @MainActor
     func testFaceButtonOpensEveryPart() throws {
         let app = openFace()
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))

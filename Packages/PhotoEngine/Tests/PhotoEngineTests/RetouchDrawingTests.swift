@@ -65,3 +65,30 @@ func removedSpotLeavesPixelsFurtherAwayUnchanged(
             "Pixel \(column), \(row) changed off the skin")
     }
 }
+
+@Test func whiterTeethLeaveTheLipsAndSkinUnchanged() async throws {
+    let photo = try facePhoto(orientation: .up)
+    let upright = PixelSize(width: 300, height: 400)
+    var retouch = FaceRetouch(face: TestPicture.madeUpFace)
+    retouch.whitenTeeth = 1
+    retouch.brightenEyes = 1
+    retouch.fixRedEyes = true
+    var recipe = EditRecipe()
+    recipe.retouch[TestPicture.madeUpFace] = retouch
+    let renderer = Renderer()
+
+    let plain = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let retouched = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: recipe))
+
+    let areas = SkinAreas(face: TestPicture.madeUpFace, photo: upright)
+    let outlines = [areas.mouthOpening].compactMap { $0 } + areas.eyes
+    for pixel in 0..<(plain.count / 4)
+    where plain[pixel * 4..<pixel * 4 + 3] != retouched[pixel * 4..<pixel * 4 + 3] {
+        let (column, row) = (pixel % 300, pixel / 300)
+        #expect(
+            outlines.contains { $0.coverage(x: column, y: row) > 0 },
+            "Pixel \(column), \(row) changed outside the teeth and eyes")
+    }
+    let teeth = (220 * 300 + 150) * 4
+    #expect(retouched[teeth + 2] > plain[teeth + 2], "The teeth get less yellow")
+}

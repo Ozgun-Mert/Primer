@@ -28,7 +28,11 @@ extension EditorModel {
         makeupSession.face = tap.face
         makeupSession.faceCount = faces.count
         makeupSession.foundNoFace = false
-        if let part = tap.part { makeupSession.section = .part(part) }
+        if tap.onTeeth {
+            makeupSession.section = .teeth
+        } else if let part = tap.part {
+            makeupSession.section = .part(part)
+        }
         openTool = .face
     }
 
