@@ -2,7 +2,7 @@
 ///
 /// The parts are the ones Apple's Vision framework names. Each list of points is empty when
 /// Vision didn't find that part.
-public struct FaceFindings: Codable, Equatable, Sendable {
+public struct FaceFindings: Codable, Hashable, Sendable {
     /// The rectangle around the face.
     public var box: Area
 

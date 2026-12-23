@@ -69,7 +69,7 @@ private func uprightPosition(
 private func recipe(with choices: [MakeupChoice]) -> EditRecipe {
     var recipe = EditRecipe()
     for choice in choices {
-        if let part = choice.shade?.part { recipe.makeup[madeUpFace()][part] = choice }
+        if let part = choice.shade?.part { recipe.makeup[TestPicture.madeUpFace][part] = choice }
     }
     return recipe
 }
@@ -79,7 +79,7 @@ private func canChange(
     column: Int, row: Int, parts: [MakeupPart], photo: PhotoFile
 ) -> Bool {
     let upright = PixelSize(width: photo.header.uprightWidth, height: photo.header.uprightHeight)
-    let areas = MakeupAreas(face: madeUpFace(), photo: upright)
+    let areas = MakeupAreas(face: TestPicture.madeUpFace, photo: upright)
     return parts.contains { part in
         let outlines = (try? areas.outlines(for: part).get()) ?? []
         return outlines.contains { outline in
@@ -162,7 +162,8 @@ func lipstickAndBlushLeaveEveryOtherPixelUnchanged(
     let photo = try facePhoto(orientation: .up)
     let upright = PixelSize(width: 300, height: 400)
     let outline = try #require(
-        try MakeupAreas(face: madeUpFace(), photo: upright).outlines(for: .lips).get().first)
+        try MakeupAreas(face: TestPicture.madeUpFace, photo: upright).outlines(for: .lips).get()
+            .first)
     let area = try #require(outline.pixelBounds(on: upright))
     let colours = try #require(CGColorSpace(name: CGColorSpace.extendedLinearSRGB))
     let context = CIContext(options: [.workingFormat: CIFormat.RGBAf, .workingColorSpace: colours])

@@ -1,3 +1,4 @@
+import EditCore
 import SwiftUI
 
 /// The photo, which two fingers zoom. While zoomed in, dragging moves it.
@@ -9,6 +10,9 @@ struct ZoomablePhoto: View {
     /// True while a change is still being drawn, which a small spinner shows.
     let isDrawing: Bool
 
+    /// Called with the tapped point of the photo, as shares of its width and height.
+    var tapped: (Position) -> Void = { _ in }
+
     /// Closer than this, single pixels fill the screen, which helps nobody.
     private let largestZoom = 8.0
 
@@ -16,6 +20,9 @@ struct ZoomablePhoto: View {
     @State private var zoomBeforeGesture = 1.0
     @State private var offset = CGSize.zero
     @State private var offsetBeforeGesture = CGSize.zero
+
+    /// The space the photo is shown in, in points.
+    @State private var space = CGSize.zero
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
@@ -25,6 +32,14 @@ struct ZoomablePhoto: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .clipped()
                 .contentShape(Rectangle())
+                .onGeometryChange(for: CGSize.self) {
+                    $0.size
+                } action: {
+                    space = $0
+                }
+                .onTapGesture { location in
+                    if let position = photoPosition(of: location) { tapped(position) }
+                }
                 .gesture(magnifying)
                 .simultaneousGesture(dragging)
                 .onLongPressGesture(minimumDuration: 0.3, perform: {}) { isPressing in
@@ -75,6 +90,21 @@ struct ZoomablePhoto: View {
 
     private var photoName: LocalizedStringKey {
         isComparing ? "The original photo" : "Your photo"
+    }
+
+    /// The point of the photo under a point of the shown space, undoing the zoom and the move.
+    private func photoPosition(of location: CGPoint) -> Position? {
+        guard let picture else { return nil }
+        let fitted = FittedPicture.rect(
+            of: CGSize(width: picture.width, height: picture.height), in: space)
+        let middle = CGPoint(x: space.width / 2, y: space.height / 2)
+        let unzoomed = CGPoint(
+            x: middle.x + (location.x - middle.x - offset.width) / zoom,
+            y: middle.y + (location.y - middle.y - offset.height) / zoom)
+        guard fitted.contains(unzoomed) else { return nil }
+        return Position(
+            x: (unzoomed.x - fitted.minX) / fitted.width,
+            y: (unzoomed.y - fitted.minY) / fitted.height)
     }
 
     /// The visible way back from zooming, so nobody has to know a gesture.

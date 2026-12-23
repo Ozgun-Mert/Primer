@@ -56,6 +56,9 @@ final class EditorModel {
     /// What the crop tool needs: the whole photo and what Vision found in it.
     var cropSession = CropSession()
 
+    /// What the makeup tool shows: the chosen face and part.
+    var makeupSession = MakeupSession()
+
     @ObservationIgnored let renderer = Renderer()
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
@@ -77,6 +80,8 @@ final class EditorModel {
 
     /// Draws the edit and the original for the screen.
     func drawPreviews() async {
+        // Looking for faces early lets a tap on the lips open lipstick at once.
+        startLookingForPeople()
         let side = Self.previewSide
         preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
         originalPreview = await renderer.preview(of: photo, with: EditRecipe(), longestSide: side)
@@ -161,6 +166,7 @@ enum EditorTool {
     case crop
     case light
     case filters
+    case face
 }
 
 /// How far saving has got.

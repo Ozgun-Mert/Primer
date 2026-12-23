@@ -21,6 +21,9 @@ struct EditorToolBar: View {
                 toolToggle("Filters", icon: "camera.filters", isOn: model.openTool == .filters) {
                     model.toggle(.filters)
                 }
+                toolToggle("Face", icon: "face.smiling", isOn: model.openTool == .face) {
+                    Task { await model.toggleMakeup() }
+                }
             }
             .padding()
         }

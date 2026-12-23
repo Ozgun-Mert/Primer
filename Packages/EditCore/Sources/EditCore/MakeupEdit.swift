@@ -44,3 +44,12 @@ public struct FaceMakeup: Codable, Equatable, Sendable {
         }
     }
 }
+
+extension MakeupEdit {
+    /// The strength of the shade on one part of one face, for a slider. Without a shade it reads
+    /// 0 and ignores changes.
+    public subscript(strength face: FaceFindings, part: MakeupPart) -> Double {
+        get { self[face][part]?.strength ?? 0 }
+        set { self[face][part]?.strength = newValue }
+    }
+}

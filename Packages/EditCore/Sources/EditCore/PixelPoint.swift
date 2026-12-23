@@ -1,5 +1,5 @@
 /// A point on a photo in pixels from its top left corner, between pixel centres where needed.
-public struct PixelPoint: Codable, Equatable, Sendable {
+public struct PixelPoint: Codable, Hashable, Sendable {
     public var x: Double
 
     public var y: Double

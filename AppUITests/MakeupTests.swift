@@ -1,0 +1,81 @@
+import XCTest
+
+/// Makeup, tapped through like a person, on a computer-made face with invented face findings,
+/// because Vision doesn't find faces in the simulator.
+final class MakeupTests: XCTestCase {
+    @MainActor
+    func testLipstickTakesTwoTaps() throws {
+        let app = openFace()
+        let photo = app.images["Your photo"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 10))
+
+        // The made-up face has its upper lip at these shares of the photo.
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.534)).tap()
+        let rose = app.buttons["Rose"]
+        XCTAssertTrue(rose.waitForExistence(timeout: 10), "Tapping the lips opens lipstick.")
+        rose.tap()
+
+        XCTAssertTrue(rose.isSelected, "The chosen shade is marked.")
+        XCTAssertTrue(app.buttons["Undo"].isEnabled, "Lipstick can be undone.")
+        XCTAssertTrue(app.sliders["Strength"].waitForExistence(timeout: 5))
+        attachScreenshot(of: app, named: "Lipstick")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
+    func testFaceButtonOpensEveryPart() throws {
+        let app = openFace()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        for part in ["Lipstick", "Blush", "Eyeshadow", "Eyeliner", "Eyebrows"] {
+            let button = app.buttons[part]
+            XCTAssertTrue(button.waitForExistence(timeout: 10), "\(part) is in the row of parts.")
+            button.tap()
+            XCTAssertTrue(app.buttons["None"].waitForExistence(timeout: 5))
+        }
+        app.buttons["Black"].tap()
+        XCTAssertTrue(app.buttons["Black"].isSelected)
+        attachScreenshot(of: app, named: "Eyebrows")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
+    func testMakeupWorksAtTheLargestTextSize() throws {
+        let largestText = [
+            "-UIPreferredContentSizeCategoryName",
+            "UIContentSizeCategoryAccessibilityExtraExtraExtraLarge",
+        ]
+        let app = openFace(extraArguments: largestText)
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        XCTAssertTrue(app.buttons["None"].waitForExistence(timeout: 10))
+        attachScreenshot(of: app, named: "Makeup, largest text")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
+    func testPhotoWithoutAFaceSaysSo() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-withoutRecentEdits", "-openTestPicture"]
+        app.launch()
+        XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        let noFace = app.staticTexts["Primer can't find a face. Use a photo that faces the camera."]
+        XCTAssertTrue(noFace.waitForExistence(timeout: 60))
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
+    private func openFace(extraArguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-withoutRecentEdits", "-openTestFace"] + extraArguments
+        app.launch()
+        return app
+    }
+}

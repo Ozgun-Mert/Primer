@@ -18,14 +18,7 @@ extension EditorModel {
         whole.crop = CropEdit()
         cropSession.wholePicture = await renderer.preview(
             of: photo, with: whole, longestSide: Self.previewSide)
-        if cropSession.search == nil {
-            let photo = photo
-            cropSession.search = Task {
-                let finder = VisionPeopleFinder(faceRequest: .older)
-                // Without findings, the crop keeps the middle of the photo.
-                return (try? await finder.findings(in: photo.originalData)) ?? PhotoFindings()
-            }
-        }
+        startLookingForPeople()
         cropSession.faceMiddles = await findings.faces.map {
             Position(x: $0.box.x + $0.box.width / 2, y: $0.box.y + $0.box.height / 2)
         }
@@ -33,7 +26,29 @@ extension EditorModel {
 
     /// What Vision found, once it has looked.
     var findings: PhotoFindings {
-        get async { await cropSession.search?.value ?? PhotoFindings() }
+        get async {
+            startLookingForPeople()
+            return await cropSession.search?.value ?? PhotoFindings()
+        }
+    }
+
+    /// Starts Vision looking for people and faces, once for the photo. Crop and makeup both
+    /// use what it finds.
+    func startLookingForPeople() {
+        guard cropSession.search == nil else { return }
+        #if DEBUG
+            if let recorded = TestLaunch.findings() {
+                cropSession.search = Task { recorded }
+                return
+            }
+        #endif
+        let photo = photo
+        cropSession.search = Task {
+            // This request is the older one of the two that milestone 1 compares on the
+            // owner's phone. Without findings, the crop keeps the middle of the photo.
+            let finder = VisionPeopleFinder(faceRequest: .older)
+            return (try? await finder.findings(in: photo.originalData)) ?? PhotoFindings()
+        }
     }
 
     /// The shape the photo is cropped to now, or nil while it is uncropped.

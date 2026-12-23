@@ -27,13 +27,20 @@ struct EditorScreen: View {
             } else {
                 ZoomablePhoto(
                     picture: model.shownPicture, isComparing: $model.isComparing,
-                    isDrawing: model.isDrawingPreview)
+                    isDrawing: model.isDrawingPreview
+                ) { position in
+                    Task { await model.tapped(at: position) }
+                }
                 if model.openTool == .light {
                     LightPanel(model: model)
                         .padding(.top, 8)
                 }
                 if model.openTool == .filters {
                     FiltersPanel(model: model)
+                        .padding(.top, 8)
+                }
+                if model.openTool == .face {
+                    MakeupPanel(model: model)
                         .padding(.top, 8)
                 }
             }

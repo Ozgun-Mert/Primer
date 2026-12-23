@@ -9,6 +9,10 @@
         /// Opens a computer-made photo in the editor.
         static let openTestPicture = "-openTestPicture"
 
+        /// Opens a computer-made face in the editor, with the invented face findings that match
+        /// it, because Vision doesn't find faces in the simulator.
+        static let openTestFace = "-openTestFace"
+
         /// Deletes every recent edit before the first screen appears.
         static let withoutRecentEdits = "-withoutRecentEdits"
 
@@ -22,8 +26,17 @@
 
         /// The computer-made photo, if the UI test asked to open it.
         static func pictureToOpen() -> Data? {
-            guard ProcessInfo.processInfo.arguments.contains(openTestPicture) else { return nil }
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains(openTestFace) { return TestPicture.faceJPEG() }
+            guard arguments.contains(openTestPicture) else { return nil }
             return TestPicture.jpeg()
+        }
+
+        /// What Vision would find in the computer-made face, if the UI test opened it.
+        static func findings() -> PhotoFindings? {
+            guard ProcessInfo.processInfo.arguments.contains(openTestFace) else { return nil }
+            return PhotoFindings(
+                faces: [TestPicture.madeUpFace], bodies: [TestPicture.madeUpFace.box])
         }
     }
 #endif
