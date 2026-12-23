@@ -12,7 +12,7 @@ extension EditorModel {
 
     /// Opens or closes the crop tool. Opening it looks for people once.
     func toggleCropping() async {
-        isCropping.toggle()
+        openTool = isCropping ? nil : .crop
         guard isCropping else { return }
         var whole = history.current
         whole.crop = CropEdit()

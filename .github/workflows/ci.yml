@@ -88,9 +88,10 @@ jobs:
     needs: [rules, core]
     if: needs.rules.outputs.app == 'true'
     runs-on: xcode-27
-    # The UI tests run on two simulators one after the other, and every milestone adds some.
-    # In milestone 2 they took about 32 minutes, so 40 left no room for the Mac build.
-    timeout-minutes: 75
+    # The app is built once, then tested on two simulators one after the other, and every
+    # milestone adds some tests. In milestone 4 the build and both test runs took about an hour,
+    # and a single slow simulator start could push it past 75 minutes.
+    timeout-minutes: 100
     env:
       # GitHub removes old versions over time. The current list is here:
       # https://github.com/actions/runner-images/blob/main/images/macos/xcode-27-arm64-Readme.md
@@ -120,24 +121,39 @@ jobs:
       - name: List which Vision requests work on this Mac
         run: swift run --package-path Packages/PhotoEngine VisionCheck | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # A simulator that is still starting up makes the first app launch time out,
-      # so both are started first, and the tests use one device after the other.
-      - name: Start the iPhone and iPad simulators
+      # Built once for every simulator, so the two test runs below don't each build again.
+      - name: Build the app and its UI tests
         run: |
-          xcrun simctl bootstatus 'iPhone 17' -b
-          xcrun simctl bootstatus 'iPad (A16)' -b
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project Primer.xcodeproj \
+            -scheme Primer \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/derived \
+            | xcbeautify --renderer github-actions
 
+      # Each simulator is started just before its tests and shut down after them, so the
+      # other one doesn't slow it down. A simulator that is still starting up makes the first
+      # app launch time out, so the tests wait until it has finished. Both devices always run,
+      # and their results go into one file.
       - name: Tap through the app on iPhone and iPad
         run: |
           set -o pipefail
-          xcodebuild test \
-            -disable-concurrent-destination-testing \
-            -project Primer.xcodeproj \
-            -scheme Primer \
-            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
-            -destination 'platform=iOS Simulator,name=iPad (A16),OS=27.2' \
-            -resultBundlePath build/ios.xcresult \
-            | xcbeautify --renderer github-actions
+          failed=0
+          for device in 'iPhone 17' 'iPad (A16)'; do
+            xcrun simctl bootstatus "$device" -b
+            xcodebuild test-without-building \
+              -project Primer.xcodeproj \
+              -scheme Primer \
+              -destination "platform=iOS Simulator,name=$device,OS=27.2" \
+              -derivedDataPath build/derived \
+              -resultBundlePath "build/$device.xcresult" \
+              | xcbeautify --renderer github-actions || failed=1
+            xcrun simctl shutdown "$device"
+          done
+          xcrun xcresulttool merge 'build/iPhone 17.xcresult' 'build/iPad (A16).xcresult' \
+            --output-path build/ios.xcresult
+          exit $failed
 
       - name: Build for Mac
         run: |

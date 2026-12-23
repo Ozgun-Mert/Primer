@@ -6,8 +6,14 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     /// The format of a saved recipe, so a later app can still read an edit saved today.
     public var version = 1
 
+    /// Auto's correction of light, colour and a tilted horizon, or nil while Auto is off.
+    public var auto: AutoEdit?
+
     /// The light sliders, which act on the whole picture.
     public var light = LightEdit()
+
+    /// The filter, or nil for none.
+    public var filter: FilterEdit?
 
     /// The crop, which is drawn last.
     public var crop = CropEdit()
@@ -25,6 +31,23 @@ public struct EditRecipe: Codable, Equatable, Sendable {
         return document.pixelSize
     }
 
+    /// True when drawing the recipe gives back the original exactly: nothing is on, every
+    /// slider is in the middle and a filter, if chosen, has no strength. The original file is
+    /// then saved byte for byte.
+    public var changesNothing: Bool {
+        auto == nil && light.isUnchanged && !(filter?.isVisible ?? false) && crop.area == nil
+    }
+
+    /// Auto's light and the user's sliders together, which is what gets drawn.
+    public var combinedLight: LightEdit {
+        (auto?.light ?? LightEdit()).adding(light)
+    }
+
+    /// The turn that levels the horizon, in radians, or 0.
+    public var turn: Double {
+        auto?.turn ?? 0
+    }
+
     /// Creates a recipe that changes nothing.
     public init() {}
 
@@ -32,7 +55,9 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     public init(from decoder: any Decoder) throws {
         let saved = try decoder.container(keyedBy: CodingKeys.self)
         version = try saved.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        auto = try saved.decodeIfPresent(AutoEdit.self, forKey: .auto)
         light = try saved.decodeIfPresent(LightEdit.self, forKey: .light) ?? LightEdit()
+        filter = try saved.decodeIfPresent(FilterEdit.self, forKey: .filter)
         crop = try saved.decodeIfPresent(CropEdit.self, forKey: .crop) ?? CropEdit()
     }
 }

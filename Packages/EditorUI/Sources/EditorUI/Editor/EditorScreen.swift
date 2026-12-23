@@ -25,7 +25,17 @@ struct EditorScreen: View {
                 )
                 .padding(.top, 8)
             } else {
-                ZoomablePhoto(picture: model.shownPicture, isComparing: $model.isComparing)
+                ZoomablePhoto(
+                    picture: model.shownPicture, isComparing: $model.isComparing,
+                    isDrawing: model.isDrawingPreview)
+                if model.openTool == .light {
+                    LightPanel(model: model)
+                        .padding(.top, 8)
+                }
+                if model.openTool == .filters {
+                    FiltersPanel(model: model)
+                        .padding(.top, 8)
+                }
             }
             EditorToolBar(model: model)
         }

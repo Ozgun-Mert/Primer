@@ -1,42 +1,51 @@
 import SwiftUI
 
-/// The tools below the photo. Each one is a button with a word, and the open one shows a tick,
-/// so colour is not the only sign.
+/// The tools below the photo. Each one is a button with its word under its icon, so they fit
+/// side by side on a phone, and the one that is on shows a tick, so colour is not the only
+/// sign. With large text, the row scrolls.
 struct EditorToolBar: View {
-    @Bindable var model: EditorModel
+    let model: EditorModel
 
     var body: some View {
-        HStack(spacing: 8) {
-            Toggle(isOn: cropping) {
-                Label {
-                    Text("Crop", bundle: .module)
-                } icon: {
-                    Image(systemName: model.isCropping ? "checkmark" : "crop")
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                toolToggle("Auto", icon: "wand.and.stars", isOn: model.isAutoOn) {
+                    Task { await model.toggleAuto() }
                 }
-                .frame(minHeight: 44)
-            }
-            .toggleStyle(.button)
-            if !model.isCropping {
-                Toggle(isOn: $model.isComparing) {
-                    Label {
-                        Text("Compare", bundle: .module)
-                    } icon: {
-                        Image(systemName: "square.split.2x1")
-                    }
-                    .frame(minHeight: 44)
+                toolToggle("Crop", icon: "crop", isOn: model.isCropping) {
+                    Task { await model.toggleCropping() }
                 }
-                .toggleStyle(.button)
+                toolToggle("Light", icon: "sun.max", isOn: model.openTool == .light) {
+                    model.toggle(.light)
+                }
+                toolToggle("Filters", icon: "camera.filters", isOn: model.openTool == .filters) {
+                    model.toggle(.filters)
+                }
             }
+            .padding()
         }
+        .scrollIndicators(.hidden)
         .buttonStyle(.bordered)
-        .padding()
     }
 
-    private var cropping: Binding<Bool> {
-        Binding {
-            model.isCropping
-        } set: { _ in
-            Task { await model.toggleCropping() }
+    /// A tool that is on or off. Tapping it runs the action, which switches it.
+    private func toolToggle(
+        _ name: LocalizedStringKey, icon: String, isOn: Bool, action: @escaping () -> Void
+    ) -> some View {
+        Toggle(
+            isOn: Binding {
+                isOn
+            } set: { _ in
+                action()
+            }
+        ) {
+            VStack(spacing: 2) {
+                Image(systemName: isOn ? "checkmark" : icon)
+                Text(name, bundle: .module)
+                    .font(.caption)
+            }
+            .frame(minWidth: 56, minHeight: 44)
         }
+        .toggleStyle(.button)
     }
 }

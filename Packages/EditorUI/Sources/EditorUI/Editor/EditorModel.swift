@@ -31,8 +31,27 @@ final class EditorModel {
     /// How far saving has got.
     private(set) var saving = SaveProgress.notStarted
 
+    /// The tool whose controls are open below the photo, or nil.
+    var openTool: EditorTool?
+
     /// True while the crop tool is open.
-    var isCropping = false
+    var isCropping: Bool {
+        openTool == .crop
+    }
+
+    /// The recipe with a slider that is still moving, or nil. It is drawn, but becomes an undo
+    /// step only when the finger lifts.
+    var draftRecipe: EditRecipe?
+
+    /// Auto's correction, worked out once, so a second tap switches it back on at once.
+    var measuredAuto: AutoEdit?
+
+    /// True while a preview is being drawn.
+    private(set) var isDrawingPreview = false
+
+    /// The newest recipe that waits to be drawn. While a slider moves, only the newest position
+    /// is drawn next and every older one is skipped, so the screen keeps up with the finger.
+    @ObservationIgnored private var waitingRecipe: EditRecipe?
 
     /// What the crop tool needs: the whole photo and what Vision found in it.
     var cropSession = CropSession()
@@ -118,11 +137,30 @@ final class EditorModel {
 
     private func redraw() {
         keepForLater()
+        draw(history.current)
+    }
+
+    /// Draws a recipe for the screen, such as one with a slider that is still moving.
+    func draw(_ recipe: EditRecipe) {
+        waitingRecipe = recipe
+        guard !isDrawingPreview else { return }
+        isDrawingPreview = true
         Task {
-            let side = Self.previewSide
-            preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
+            while let next = waitingRecipe {
+                waitingRecipe = nil
+                let side = Self.previewSide
+                preview = await renderer.preview(of: photo, with: next, longestSide: side)
+            }
+            isDrawingPreview = false
         }
     }
+}
+
+/// The tools that open their controls below the photo.
+enum EditorTool {
+    case crop
+    case light
+    case filters
 }
 
 /// How far saving has got.

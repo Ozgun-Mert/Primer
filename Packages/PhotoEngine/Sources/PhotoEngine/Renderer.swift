@@ -12,6 +12,10 @@ import ImageIO
 public actor Renderer {
     private let context: CIContext
 
+    /// The last small upright copy, so that moving a slider doesn't decode the file again
+    /// for every new position.
+    private var lastPreviewPicture: PreviewPictureCopy?
+
     /// Creates a renderer with its own drawing context.
     public init() {
         var options: [CIContextOption: Any] = [.workingFormat: CIFormat.RGBAh]
@@ -25,27 +29,47 @@ public actor Renderer {
     public func preview(
         of photo: PhotoFile, with recipe: EditRecipe, longestSide: Int
     ) -> CGImage? {
-        // The light tools add their steps to `edited` in milestone 4, and then the preview is
-        // drawn through it too.
-        let whole = PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
-        guard let whole, let area = recipe.crop.area else { return whole }
+        guard let whole = previewPicture(of: photo, longestSide: longestSide) else { return nil }
         let size = PixelSize(width: whole.width, height: whole.height)
-        let kept = area.pixels(on: size)
-        return whole.cropping(
-            to: CGRect(x: kept.x, y: kept.y, width: kept.width, height: kept.height))
+        let kept = recipe.crop.area?.pixels(on: size)
+        let keptRect = kept.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) }
+        guard !recipe.changesNothing || keptRect != nil else { return whole }
+        let picture = edited(CIImage(cgImage: whole), with: recipe, turn: recipe.turn)
+        // Core Image counts from the bottom left, the crop from the top left.
+        let part = keptRect.map {
+            CGRect(
+                x: $0.minX, y: CGFloat(size.height) - $0.maxY, width: $0.width, height: $0.height)
+        }
+        let colours = CGColorSpace(name: CGColorSpace.displayP3)
+        return context.createCGImage(
+            picture, from: part ?? picture.extent, format: .RGBA8,
+            colorSpace: colours ?? whole.colorSpace)
+    }
+
+    private func previewPicture(of photo: PhotoFile, longestSide: Int) -> CGImage? {
+        if let last = lastPreviewPicture, last.side == longestSide,
+            last.photo == photo.originalData
+        {
+            return last.picture
+        }
+        let picture = PreviewPicture.upright(of: photo.originalData, longestSide: longestSide)
+        lastPreviewPicture = picture.map {
+            PreviewPictureCopy(photo: photo.originalData, side: longestSide, picture: $0)
+        }
+        return picture
     }
 
     /// The finished file at full size, in the original's format and with its photo details.
     public func finishedFile(of photo: PhotoFile, with recipe: EditRecipe) throws -> Data {
         // With nothing changed, the original bytes are the best possible copy.
-        guard recipe != EditRecipe() else { return photo.originalData }
-        let stored = recipe.crop.area.map {
-            StoredArea.of($0, orientation: photo.header.orientation)
-        }
-        let pixelsPerInch = recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch
+        guard !recipe.changesNothing else { return photo.originalData }
+        let orientation = photo.header.orientation
+        let geometry = PhotoEncoder.Geometry(
+            storedTurn: TurnDrawing.storedTurn(recipe.turn, orientation: orientation),
+            storedArea: recipe.crop.area.map { StoredArea.of($0, orientation: orientation) },
+            pixelsPerInch: recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch)
         return try PhotoEncoder.file(
-            from: fullSizePicture(of: photo, with: recipe), like: photo, cutTo: stored,
-            pixelsPerInch: pixelsPerInch)
+            from: fullSizePicture(of: photo, with: recipe), like: photo, geometry: geometry)
     }
 
     /// The photo drawn at full size and cropped, still turned the way the camera stored it, in
@@ -56,7 +80,8 @@ public actor Renderer {
         guard let original = CIImage(data: photo.originalData, options: options) else {
             throw UnreadablePhoto()
         }
-        var picture = edited(original, with: recipe)
+        let turn = TurnDrawing.storedTurn(recipe.turn, orientation: photo.header.orientation)
+        var picture = edited(original, with: recipe, turn: turn)
         var drawnPart = kept(of: original.extent, by: recipe, photo: photo)
         if let size = storedExactSize(of: recipe, photo: photo) {
             picture = resized(picture.cropped(to: drawnPart), to: size)
@@ -108,9 +133,20 @@ public actor Renderer {
             .cropped(to: CGRect(x: 0, y: 0, width: size.width, height: size.height))
     }
 
-    /// The recipe's edits, in the order from docs/ARCHITECTURE.md, section 3.
-    private func edited(_ original: CIImage, with recipe: EditRecipe) -> CIImage {
-        // Light is drawn from task 4.2 on, and every later tool adds its step here.
-        original
+    /// The recipe's edits, in the order from docs/ARCHITECTURE.md, section 3. The crop comes
+    /// after, when the picture is drawn. `turn` is measured on this picture's own pixels.
+    private func edited(_ picture: CIImage, with recipe: EditRecipe, turn: Double) -> CIImage {
+        var picture = LightDrawing.applying(recipe.combinedLight, to: picture)
+        if let filter = recipe.filter {
+            picture = LightDrawing.applying(filter, to: picture)
+        }
+        return TurnDrawing.turning(picture, by: turn)
     }
+}
+
+/// A small upright copy of a photo, with the file and size it was made from.
+private struct PreviewPictureCopy {
+    let photo: Data
+    let side: Int
+    let picture: CGImage
 }
