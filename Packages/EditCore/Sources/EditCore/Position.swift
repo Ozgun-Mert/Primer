@@ -2,7 +2,7 @@
 ///
 /// Fractions fit every size of the same photo, so the small preview and the full-size picture
 /// share the same positions.
-public struct Position: Codable, Equatable, Sendable {
+public struct Position: Codable, Hashable, Sendable {
     /// 0 is the left edge of the photo and 1 the right edge.
     public var x: Double
 

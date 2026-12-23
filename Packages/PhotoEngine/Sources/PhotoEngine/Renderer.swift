@@ -34,7 +34,7 @@ public actor Renderer {
         let kept = recipe.crop.area?.pixels(on: size)
         let keptRect = kept.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) }
         guard !recipe.changesNothing || keptRect != nil else { return whole }
-        let picture = edited(CIImage(cgImage: whole), with: recipe, turn: recipe.turn)
+        let picture = edited(CIImage(cgImage: whole), with: recipe, orientation: .up)
         // Core Image counts from the bottom left, the crop from the top left.
         let part = keptRect.map {
             CGRect(
@@ -80,8 +80,7 @@ public actor Renderer {
         guard let original = CIImage(data: photo.originalData, options: options) else {
             throw UnreadablePhoto()
         }
-        let turn = TurnDrawing.storedTurn(recipe.turn, orientation: photo.header.orientation)
-        var picture = edited(original, with: recipe, turn: turn)
+        var picture = edited(original, with: recipe, orientation: photo.header.orientation)
         var drawnPart = kept(of: original.extent, by: recipe, photo: photo)
         if let size = storedExactSize(of: recipe, photo: photo) {
             picture = resized(picture.cropped(to: drawnPart), to: size)
@@ -112,8 +111,7 @@ public actor Renderer {
     /// turned sideways in some photos.
     private func storedExactSize(of recipe: EditRecipe, photo: PhotoFile) -> PixelSize? {
         guard let size = recipe.exactSize else { return nil }
-        let sideways: [CGImagePropertyOrientation] = [.left, .leftMirrored, .right, .rightMirrored]
-        guard sideways.contains(photo.header.orientation) else { return size }
+        guard photo.header.orientation.isSideways else { return size }
         return PixelSize(width: size.height, height: size.width)
     }
 
@@ -134,13 +132,32 @@ public actor Renderer {
     }
 
     /// The recipe's edits, in the order from docs/ARCHITECTURE.md, section 3. The crop comes
-    /// after, when the picture is drawn. `turn` is measured on this picture's own pixels.
-    private func edited(_ picture: CIImage, with recipe: EditRecipe, turn: Double) -> CIImage {
-        var picture = LightDrawing.applying(recipe.combinedLight, to: picture)
+    /// after, when the picture is drawn. `orientation` says how this picture's pixels are turned
+    /// from the upright photo that the recipe measures on.
+    private func edited(
+        _ picture: CIImage, with recipe: EditRecipe, orientation: CGImagePropertyOrientation
+    ) -> CIImage {
+        var picture = picture
+        if recipe.makeup.isVisible && recipe.allowsRetouching {
+            picture = MakeupDrawing(context: context).applying(
+                recipe.makeup, to: picture, upright: uprightSize(of: picture, orientation),
+                orientation: orientation)
+        }
+        picture = LightDrawing.applying(recipe.combinedLight, to: picture)
         if let filter = recipe.filter {
             picture = LightDrawing.applying(filter, to: picture)
         }
+        let turn = TurnDrawing.storedTurn(recipe.turn, orientation: orientation)
         return TurnDrawing.turning(picture, by: turn)
+    }
+
+    /// The size of the upright photo, for a picture whose pixels are turned by `orientation`.
+    private func uprightSize(
+        of picture: CIImage, _ orientation: CGImagePropertyOrientation
+    ) -> PixelSize {
+        let (width, height) = (Int(picture.extent.width), Int(picture.extent.height))
+        return orientation.isSideways
+            ? PixelSize(width: height, height: width) : PixelSize(width: width, height: height)
     }
 }
 

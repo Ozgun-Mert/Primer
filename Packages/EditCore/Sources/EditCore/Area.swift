@@ -1,5 +1,5 @@
 /// A rectangle on a photo, as fractions of its width and height, measured from the top left corner.
-public struct Area: Codable, Equatable, Sendable {
+public struct Area: Codable, Hashable, Sendable {
     /// The left edge, from 0 at the left of the photo to 1 at the right.
     public var x: Double
 

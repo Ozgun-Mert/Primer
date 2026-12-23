@@ -56,6 +56,28 @@
         }
       }
     },
+    "Berry" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berry"
+          }
+        }
+      }
+    },
+    "Black" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        }
+      }
+    },
     "Black and white" : {
       "comment" : "A black and white filter",
       "localizations" : {
@@ -67,6 +89,28 @@
         }
       }
     },
+    "Blush" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blush"
+          }
+        }
+      }
+    },
+    "Bold" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bold"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "comment" : "The light slider that makes the photo lighter or darker",
       "localizations" : {
@@ -74,6 +118,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brightness"
+          }
+        }
+      }
+    },
+    "Bronze" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bronze"
+          }
+        }
+      }
+    },
+    "Brown" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brown"
           }
         }
       }
@@ -188,6 +254,17 @@
         }
       }
     },
+    "Coral" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coral"
+          }
+        }
+      }
+    },
     "Crop" : {
       "comment" : "The tool button that opens smart crop",
       "localizations" : {
@@ -206,6 +283,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crop frame"
+          }
+        }
+      }
+    },
+    "Dark brown" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark brown"
           }
         }
       }
@@ -265,6 +353,17 @@
         }
       }
     },
+    "Evening" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening"
+          }
+        }
+      }
+    },
     "Export positions" : {
       "comment" : "The button that shares the face positions without the photo",
       "localizations" : {
@@ -272,6 +371,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Export positions"
+          }
+        }
+      }
+    },
+    "Eyebrows" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyebrows"
+          }
+        }
+      }
+    },
+    "Eyeliner" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyeliner"
+          }
+        }
+      }
+    },
+    "Eyeshadow" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyeshadow"
+          }
+        }
+      }
+    },
+    "Face" : {
+      "comment" : "The tool for makeup on a face",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face"
           }
         }
       }
@@ -320,6 +463,39 @@
         }
       }
     },
+    "Fresh" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fresh"
+          }
+        }
+      }
+    },
+    "Glam" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glam"
+          }
+        }
+      }
+    },
+    "Gold" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gold"
+          }
+        }
+      }
+    },
     "Grid" : {
       "comment" : "A crop shape for a profile grid, 3 to 4",
       "localizations" : {
@@ -342,6 +518,17 @@
         }
       }
     },
+    "ID photos must show the face as it is, so makeup is off." : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID photos must show the face as it is, so makeup is off."
+          }
+        }
+      }
+    },
     "Light" : {
       "comment" : "The tool button that opens the four light sliders",
       "localizations" : {
@@ -353,6 +540,17 @@
         }
       }
     },
+    "Lipstick" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lipstick"
+          }
+        }
+      }
+    },
     "Looking for faces" : {
       "comment" : "Shown while the face detection test runs",
       "localizations" : {
@@ -360,6 +558,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Looking for faces"
+          }
+        }
+      }
+    },
+    "Looks" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks"
           }
         }
       }
@@ -408,6 +617,17 @@
         }
       }
     },
+    "Natural" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natural"
+          }
+        }
+      }
+    },
     "Newer face request" : {
       "comment" : "The title above the results of Vision's newer face request",
       "localizations" : {
@@ -426,6 +646,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "None"
+          }
+        }
+      }
+    },
+    "Nude" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nude"
           }
         }
       }
@@ -474,6 +705,39 @@
         }
       }
     },
+    "Peach" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peach"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pink"
+          }
+        }
+      }
+    },
+    "Plum" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plum"
+          }
+        }
+      }
+    },
     "Post" : {
       "comment" : "A crop shape for social media posts, 4 to 5",
       "localizations" : {
@@ -492,6 +756,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primer can't find a face. Use a photo that faces the camera."
+          }
+        }
+      }
+    },
+    "Primer can't see this part clearly. It may be covered." : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer can't see this part clearly. It may be covered."
           }
         }
       }
@@ -551,6 +826,17 @@
         }
       }
     },
+    "Red" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red"
+          }
+        }
+      }
+    },
     "Redo" : {
       "comment" : "The editor button that brings back a change that was taken back",
       "localizations" : {
@@ -569,6 +855,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retro"
+          }
+        }
+      }
+    },
+    "Rose" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rose"
           }
         }
       }
@@ -661,6 +958,17 @@
         }
       }
     },
+    "Smoky grey" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smoky grey"
+          }
+        }
+      }
+    },
     "Social media" : {
       "comment" : "The group of crop shapes for social media",
       "localizations" : {
@@ -668,6 +976,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Social media"
+          }
+        }
+      }
+    },
+    "Soft" : {
+      "comment" : "A finished makeup look",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft"
+          }
+        }
+      }
+    },
+    "Soft brown" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft brown"
           }
         }
       }
@@ -712,6 +1042,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strong black and white"
+          }
+        }
+      }
+    },
+    "Tap a face on the photo to choose it." : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a face on the photo to choose it."
+          }
+        }
+      }
+    },
+    "Taupe" : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taupe"
           }
         }
       }
@@ -767,6 +1119,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The whole photo"
+          }
+        }
+      }
+    },
+    "This face is turned too far to the side for makeup." : {
+      "comment" : "Makeup tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This face is turned too far to the side for makeup."
           }
         }
       }

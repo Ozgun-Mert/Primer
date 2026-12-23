@@ -22,9 +22,7 @@ public struct PhotoHeader: Equatable, Sendable {
         else { return nil }
         let rawOrientation = properties[kCGImagePropertyOrientation] as? UInt32 ?? 1
         orientation = CGImagePropertyOrientation(rawValue: rawOrientation) ?? .up
-        // These four orientations turn the photo by a quarter, so width and height swap.
-        let sideways: [CGImagePropertyOrientation] = [.left, .leftMirrored, .right, .rightMirrored]
-        let isTurnedSideways = sideways.contains(orientation)
+        let isTurnedSideways = orientation.isSideways
         uprightWidth = isTurnedSideways ? height : width
         uprightHeight = isTurnedSideways ? width : height
     }

@@ -103,11 +103,4 @@ final class CropTests: XCTestCase {
         app.launch()
         return app
     }
-
-    /// A toggle shows up as a button or as a switch, depending on the system.
-    @MainActor
-    private func toggle(_ name: String, in app: XCUIApplication) -> XCUIElement {
-        let button = app.buttons[name]
-        return button.exists ? button : app.switches[name]
-    }
 }
