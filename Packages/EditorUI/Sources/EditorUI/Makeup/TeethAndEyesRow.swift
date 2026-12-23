@@ -43,7 +43,7 @@ struct TeethAndEyesRow: View {
                     if let amount = part.amount, isOn(part, face: face) {
                         RecipeSlider(
                             model: model, name: "Strength", range: 0...1,
-                            value: (\EditRecipe.retouch[face]).appending(path: amount)
+                            value: Self.path(to: amount, of: face)
                         )
                         .padding(.horizontal)
                     }
@@ -71,6 +71,14 @@ struct TeethAndEyesRow: View {
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    /// Where a face's amount sits in the whole recipe, for its slider.
+    private static func path(
+        to amount: WritableKeyPath<FaceRetouch, Double>, of face: FaceFindings
+    ) -> WritableKeyPath<EditRecipe, Double> {
+        let retouch: WritableKeyPath<EditRecipe, FaceRetouch> = \.retouch[face]
+        return retouch.appending(path: amount)
     }
 
     private func isOn(_ part: Part, face: FaceFindings) -> Bool {
