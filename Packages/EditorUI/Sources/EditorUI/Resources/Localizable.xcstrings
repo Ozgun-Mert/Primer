@@ -518,13 +518,13 @@
         }
       }
     },
-    "ID photos must show the face as it is, so makeup is off." : {
-      "comment" : "Makeup tool",
+    "ID photos must show the face as it is, so makeup and retouching are off." : {
+      "comment" : "Face tool",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID photos must show the face as it is, so makeup is off."
+            "value" : "ID photos must show the face as it is, so makeup and retouching are off."
           }
         }
       }
@@ -1002,6 +1002,28 @@
         }
       }
     },
+    "Spots" : {
+      "comment" : "The Face tool row for removing spots",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots"
+          }
+        }
+      }
+    },
+    "Spots removed: %lld" : {
+      "comment" : "How many spots were removed so far",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots removed: %lld"
+          }
+        }
+      }
+    },
     "Square" : {
       "comment" : "A square crop shape",
       "localizations" : {
@@ -1053,6 +1075,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap a face on the photo to choose it."
+          }
+        }
+      }
+    },
+    "Tap each spot on the photo to remove it." : {
+      "comment" : "Spots row",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap each spot on the photo to remove it."
           }
         }
       }

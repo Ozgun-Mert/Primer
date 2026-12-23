@@ -45,6 +45,25 @@ final class MakeupTests: XCTestCase {
     }
 
     @MainActor
+    func testRemovingASpotTakesThreeTaps() throws {
+        let app = openFace()
+        let photo = app.images["Your photo"]
+        XCTAssertTrue(photo.waitForExistence(timeout: 10))
+
+        toggle("Face", in: app).tap()
+        let spots = app.buttons["Spots"]
+        XCTAssertTrue(spots.waitForExistence(timeout: 10))
+        spots.tap()
+        photo.coordinate(withNormalizedOffset: CGVector(dx: 0.43, dy: 0.47)).tap()
+
+        XCTAssertTrue(app.staticTexts["Spots removed: 1"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Undo"].isEnabled, "Removing a spot can be undone.")
+        attachScreenshot(of: app, named: "Spots")
+        waitUntilDrawn(app)
+        try auditAccessibility(of: app)
+    }
+
+    @MainActor
     func testFaceButtonOpensEveryPart() throws {
         let app = openFace()
         XCTAssertTrue(app.images["Your photo"].waitForExistence(timeout: 10))

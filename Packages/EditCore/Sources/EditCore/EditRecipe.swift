@@ -18,6 +18,9 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     /// The crop, which is drawn last.
     public var crop = CropEdit()
 
+    /// Removed spots and skin, teeth and eye retouching, drawn first.
+    public var retouch = RetouchEdit()
+
     /// Makeup on the faces, drawn before light and filters, so the whole picture matches.
     public var makeup = MakeupEdit()
 
@@ -39,7 +42,7 @@ public struct EditRecipe: Codable, Equatable, Sendable {
     /// then saved byte for byte.
     public var changesNothing: Bool {
         auto == nil && light.isUnchanged && !(filter?.isVisible ?? false) && crop.area == nil
-            && !makeup.isVisible
+            && !makeup.isVisible && !retouch.isVisible
     }
 
     /// Auto's light and the user's sliders together, which is what gets drawn.
@@ -64,5 +67,6 @@ public struct EditRecipe: Codable, Equatable, Sendable {
         filter = try saved.decodeIfPresent(FilterEdit.self, forKey: .filter)
         crop = try saved.decodeIfPresent(CropEdit.self, forKey: .crop) ?? CropEdit()
         makeup = try saved.decodeIfPresent(MakeupEdit.self, forKey: .makeup) ?? MakeupEdit()
+        retouch = try saved.decodeIfPresent(RetouchEdit.self, forKey: .retouch) ?? RetouchEdit()
     }
 }

@@ -9,10 +9,13 @@ struct MakeupPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let message {
-                Text(message, bundle: .module)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal)
+            if !model.shownRecipe.allowsRetouching {
+                explanation(
+                    "ID photos must show the face as it is, so makeup and retouching are off.")
+            } else if model.makeupSession.foundNoFace {
+                // Spots can be removed anywhere, so they stay when there is no face.
+                explanation("Primer can't find a face. Use a photo that faces the camera.")
+                SpotsHint(model: model)
             } else {
                 sectionRow
                 shades
@@ -20,15 +23,10 @@ struct MakeupPanel: View {
         }
     }
 
-    /// What stops makeup, if anything: no face, an ID photo, or a turned or covered face.
-    private var message: LocalizedStringKey? {
-        if !model.shownRecipe.allowsRetouching {
-            return "ID photos must show the face as it is, so makeup is off."
-        }
-        if model.makeupSession.foundNoFace {
-            return "Primer can't find a face. Use a photo that faces the camera."
-        }
-        return nil
+    private func explanation(_ text: LocalizedStringKey) -> some View {
+        Text(text, bundle: .module)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal)
     }
 
     private var sectionRow: some View {
@@ -58,6 +56,8 @@ struct MakeupPanel: View {
         switch model.makeupSession.section {
         case .looks:
             MakeupLooksRow(model: model)
+        case .spots:
+            SpotsHint(model: model)
         case .part(let part):
             if let problem = model.makeupProblem(for: part) {
                 Text(problem.explanation, bundle: .module)
@@ -129,6 +129,7 @@ extension MakeupSection {
     var name: LocalizedStringKey {
         switch self {
         case .looks: "Looks"
+        case .spots: "Spots"
         case .part(let part): part.name
         }
     }

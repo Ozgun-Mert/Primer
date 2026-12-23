@@ -138,6 +138,11 @@ public actor Renderer {
         _ picture: CIImage, with recipe: EditRecipe, orientation: CGImagePropertyOrientation
     ) -> CIImage {
         var picture = picture
+        if recipe.retouch.isVisible && recipe.allowsRetouching {
+            picture = RetouchDrawing(context: context).applying(
+                recipe.retouch, to: picture, upright: uprightSize(of: picture, orientation),
+                orientation: orientation)
+        }
         if recipe.makeup.isVisible && recipe.allowsRetouching {
             picture = MakeupDrawing(context: context).applying(
                 recipe.makeup, to: picture, upright: uprightSize(of: picture, orientation),
