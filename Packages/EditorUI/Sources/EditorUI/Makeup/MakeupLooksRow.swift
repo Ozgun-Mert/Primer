@@ -7,16 +7,12 @@ struct MakeupLooksRow: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    lookButton(nil)
-                    ForEach(MakeupLooks.all) { look in
-                        lookButton(look)
-                    }
+            ChoiceGrid {
+                lookButton(nil)
+                ForEach(MakeupLooks.all) { look in
+                    lookButton(look)
                 }
-                .padding(.horizontal)
             }
-            .scrollIndicators(.hidden)
             if let face = model.makeupSession.face, model.chosenLook != nil {
                 RecipeSlider(
                     model: model, name: "Strength", range: 0...1,
@@ -38,7 +34,7 @@ struct MakeupLooksRow: View {
                 }
                 Text(look?.name ?? "None", bundle: .module)
             }
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isChosen ? .isSelected : [])

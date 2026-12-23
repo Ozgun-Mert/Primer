@@ -32,15 +32,11 @@ struct MakeupPanel: View {
     }
 
     private var sectionRow: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) {
-                ForEach(MakeupSection.allCases, id: \.self) { section in
-                    sectionButton(section)
-                }
+        ChoiceGrid {
+            ForEach(MakeupSection.allCases, id: \.self) { section in
+                sectionButton(section)
             }
-            .padding(.horizontal)
         }
-        .scrollIndicators(.hidden)
     }
 
     private func sectionButton(_ section: MakeupSection) -> some View {
@@ -52,7 +48,7 @@ struct MakeupPanel: View {
                 if isOpen { Image(systemName: "checkmark") }
                 Text(section.name, bundle: .module)
             }
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isOpen ? .isSelected : [])
@@ -86,16 +82,12 @@ struct MakeupShadesRow: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    shadeButton(nil)
-                    ForEach(MakeupShades.shades(for: part)) { shade in
-                        shadeButton(shade)
-                    }
+            ChoiceGrid {
+                shadeButton(nil)
+                ForEach(MakeupShades.shades(for: part)) { shade in
+                    shadeButton(shade)
                 }
-                .padding(.horizontal)
             }
-            .scrollIndicators(.hidden)
             if let face = model.makeupSession.face, model.chosenShade(for: part) != nil {
                 RecipeSlider(
                     model: model, name: "Strength", range: 0...1,
@@ -115,13 +107,15 @@ struct MakeupShadesRow: View {
                 if isChosen {
                     Image(systemName: "checkmark")
                 } else if let shade {
-                    Circle().fill(shade.swatch).frame(width: 18, height: 18)
-                        .overlay(Circle().stroke(.secondary, lineWidth: 1))
+                    // An image beside the words, not a shape, keeps the swatch out of the
+                    // words' own area, where the contrast of the words is measured.
+                    Image(systemName: "circle.fill")
+                        .foregroundStyle(shade.swatch)
                         .accessibilityHidden(true)
                 }
                 Text(shade?.name ?? "None", bundle: .module)
             }
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isChosen ? .isSelected : [])
