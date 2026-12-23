@@ -99,9 +99,9 @@ func lipstickAndBlushLeaveEveryOtherPixelUnchanged(
     let choices = [MakeupChoice(shadeID: "lips.red"), MakeupChoice(shadeID: "cheeks.peach")]
     let renderer = Renderer()
 
-    let plain = try rgbaBytes(of: await renderer.fullSizePicture(of: photo, with: EditRecipe()))
-    let madeUp = try rgbaBytes(
-        of: await renderer.fullSizePicture(of: photo, with: recipe(with: choices)))
+    let plain = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let madeUp = try await rgbaBytes(
+        of: renderer.fullSizePicture(of: photo, with: recipe(with: choices)))
 
     let width = orientation.isSideways ? 400 : 300
     var changed = 0
@@ -121,9 +121,9 @@ func lipstickAndBlushLeaveEveryOtherPixelUnchanged(
     let photo = try facePhoto(orientation: .up)
     let renderer = Renderer()
 
-    let plain = try rgbaBytes(of: await renderer.fullSizePicture(of: photo, with: EditRecipe()))
-    let madeUp = try rgbaBytes(
-        of: await renderer.fullSizePicture(
+    let plain = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let madeUp = try await rgbaBytes(
+        of: renderer.fullSizePicture(
             of: photo, with: recipe(with: [MakeupChoice(shadeID: "lips.red", strength: 1)])))
 
     let teethPixel = (220 * 300 + 150) * 4
@@ -140,9 +140,9 @@ func lipstickAndBlushLeaveEveryOtherPixelUnchanged(
     ]
     let renderer = Renderer()
 
-    let plain = try rgbaBytes(of: await renderer.fullSizePicture(of: photo, with: EditRecipe()))
-    let madeUp = try rgbaBytes(
-        of: await renderer.fullSizePicture(of: photo, with: recipe(with: choices)))
+    let plain = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: EditRecipe()))
+    let madeUp = try await rgbaBytes(
+        of: renderer.fullSizePicture(of: photo, with: recipe(with: choices)))
 
     var changed = 0
     for pixel in 0..<(plain.count / 4)
