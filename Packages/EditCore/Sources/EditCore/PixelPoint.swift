@@ -56,24 +56,21 @@ extension Array where Element == PixelPoint {
             let after = self[(index + 2) % count]
             for step in 0..<steps {
                 let share = Double(step) / Double(steps)
-                curve.append(catmullRom(before, start, end, after, share))
+                curve.append(catmullRom([before, start, end, after], at: share))
             }
         }
         return curve
     }
 }
 
-/// The point at `share` between `start` and `end` on a Catmull-Rom curve.
-private func catmullRom(
-    _ before: PixelPoint, _ start: PixelPoint, _ end: PixelPoint, _ after: PixelPoint,
-    _ share: Double
-) -> PixelPoint {
-    func blend(_ a: Double, _ b: Double, _ c: Double, _ d: Double) -> Double {
+/// The point at `share` between the middle two of four points on a Catmull-Rom curve.
+private func catmullRom(_ points: [PixelPoint], at share: Double) -> PixelPoint {
+    func blend(_ values: [Double]) -> Double {
+        let (a, b, c, d) = (values[0], values[1], values[2], values[3])
         let t = share
         return 0.5
             * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t
                 + (3 * b - a - 3 * c + d) * t * t * t)
     }
-    return PixelPoint(
-        x: blend(before.x, start.x, end.x, after.x), y: blend(before.y, start.y, end.y, after.y))
+    return PixelPoint(x: blend(points.map(\.x)), y: blend(points.map(\.y)))
 }
