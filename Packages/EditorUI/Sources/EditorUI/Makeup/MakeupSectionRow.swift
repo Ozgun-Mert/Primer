@@ -10,20 +10,31 @@ struct MakeupSectionRow: View {
     let model: EditorModel
 
     var body: some View {
-        HStack(spacing: 8) {
-            Picker(selection: section) {
-                ForEach(MakeupSection.allCases, id: \.self) { section in
-                    Text(section.name, bundle: .module).tag(section)
-                }
-            } label: {
-                Text("Part of the face", bundle: .module)
+        // With very large text, the menu and Spots go on two lines instead of squeezing.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                menu
+                spotsButton
             }
-            .pickerStyle(.menu)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .accessibilityIdentifier("Face part")
-            spotsButton
+            VStack(alignment: .leading, spacing: 8) {
+                menu
+                spotsButton
+            }
         }
         .padding(.horizontal)
+    }
+
+    private var menu: some View {
+        Picker(selection: section) {
+            ForEach(MakeupSection.allCases, id: \.self) { section in
+                Text(section.name, bundle: .module).tag(section)
+            }
+        } label: {
+            Text("Part of the face", bundle: .module)
+        }
+        .pickerStyle(.menu)
+        .frame(minHeight: 44, alignment: .leading)
+        .accessibilityIdentifier("Face part")
     }
 
     private var section: Binding<MakeupSection> {
