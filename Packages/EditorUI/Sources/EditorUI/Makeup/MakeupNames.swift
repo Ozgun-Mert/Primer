@@ -17,10 +17,11 @@ extension MakeupPart {
 extension MakeupShade {
     /// The shade's name, so nobody has to rely on seeing its colour.
     var name: LocalizedStringKey {
-        Self.names[id] ?? "None"
+        LocalizedStringKey(Self.names[id] ?? "None")
     }
 
-    private static let names: [String: LocalizedStringKey] = [
+    /// The English names, which are also the keys of the String Catalog.
+    private static let names: [String: String] = [
         "lips.rose": "Rose", "lips.nude": "Nude", "lips.coral": "Coral", "lips.red": "Red",
         "lips.berry": "Berry", "lips.plum": "Plum",
         "cheeks.peach": "Peach", "cheeks.pink": "Pink", "cheeks.rose": "Rose",
