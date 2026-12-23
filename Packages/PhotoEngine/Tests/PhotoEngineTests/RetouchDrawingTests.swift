@@ -54,7 +54,7 @@ func removedSpotLeavesPixelsFurtherAwayUnchanged(
     let retouched = try await rgbaBytes(of: renderer.fullSizePicture(of: photo, with: recipe))
 
     let areas = SkinAreas(face: TestPicture.madeUpFace, photo: upright)
-    let outlines = ([areas.skin].compactMap { $0 } + areas.underEyes.map(\.under)).map {
+    let outlines = ([areas.skin].compactMap { $0 } + areas.underEyes.map { $0.under }).map {
         MakeupDrawing.stored($0, upright: upright, orientation: .right)
     }
     for pixel in 0..<(plain.count / 4)
