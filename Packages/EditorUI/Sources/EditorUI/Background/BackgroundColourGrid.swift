@@ -19,7 +19,7 @@ struct BackgroundColourGrid: View {
         let isChosen = model.backgroundChoice == .colour(colour)
         return VStack(spacing: 4) {
             Button {
-                model.choose(.colour(colour))
+                model.chooseBackground(.colour(colour))
             } label: {
                 ChoiceLabel(name: colour.name, isChosen: isChosen)
             }
