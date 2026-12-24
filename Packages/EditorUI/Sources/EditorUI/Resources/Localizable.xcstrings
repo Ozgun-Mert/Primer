@@ -199,6 +199,17 @@
         }
       }
     },
+    "Cancel" : {
+      "comment" : "Takes back a removal that is still being worked out",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
     "Charcoal" : {
       "comment" : "A background colour",
       "localizations" : {
@@ -426,6 +437,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Done"
+          }
+        }
+      }
+    },
+    "Draw around what should disappear, or brush over it." : {
+      "comment" : "The remove tool hint and its VoiceOver hint",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw around what should disappear, or brush over it."
           }
         }
       }
@@ -826,6 +848,17 @@
         }
       }
     },
+    "Objects removed: %lld" : {
+      "comment" : "How many things were removed so far",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objects removed: %lld"
+          }
+        }
+      }
+    },
     "Older face request" : {
       "comment" : "The title above the results of Vision's older face request",
       "localizations" : {
@@ -1031,6 +1064,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redo"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "comment" : "The tool that removes circled things from the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
           }
         }
       }
@@ -1394,6 +1438,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This face is turned too far to the side for makeup."
+          }
+        }
+      }
+    },
+    "This is too large to remove cleanly. Try cropping it out instead." : {
+      "comment" : "Shown when the circled area is larger than 5 percent of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is too large to remove cleanly. Try cropping it out instead."
           }
         }
       }

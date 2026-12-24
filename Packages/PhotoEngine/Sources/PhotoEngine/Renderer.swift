@@ -21,6 +21,10 @@ public actor Renderer {
     /// The photos that edits use as their backgrounds, by the names the recipes give them.
     var backgroundPhotos: [UUID: Data] = [:]
 
+    /// The picture after its removals, for each size drawn, because a removal takes long and
+    /// the screen redraws often, such as while a slider moves.
+    var removedPictures: [RemovalKey: CIImage] = [:]
+
     /// The last small upright copy, so that moving a slider doesn't decode the file again
     /// for every new position.
     private var lastPreviewPicture: PreviewPictureCopy?
@@ -153,6 +157,9 @@ public actor Renderer {
         photo: Data
     ) -> CIImage {
         var picture = picture
+        if !recipe.removals.isEmpty {
+            picture = removing(recipe.removals, from: picture, orientation: orientation)
+        }
         if recipe.retouch.isVisible && recipe.allowsRetouching {
             picture = RetouchDrawing(context: context).applying(
                 recipe.retouch, to: picture, upright: uprightSize(of: picture, orientation),
@@ -183,7 +190,7 @@ public actor Renderer {
     }
 
     /// The size of the upright photo, for a picture whose pixels are turned by `orientation`.
-    private func uprightSize(
+    func uprightSize(
         of picture: CIImage, _ orientation: CGImagePropertyOrientation
     ) -> PixelSize {
         let (width, height) = (Int(picture.extent.width), Int(picture.extent.height))

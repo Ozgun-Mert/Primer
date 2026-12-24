@@ -42,6 +42,9 @@ struct EditorToolBar: View {
         ) {
             Task { await model.toggleBackground() }
         }
+        toolToggle("Remove", icon: "eraser", isOn: model.openTool == .remove) {
+            model.toggleRemoving()
+        }
         toolToggle("Light", icon: "sun.max", isOn: model.openTool == .light) {
             model.toggle(.light)
         }
