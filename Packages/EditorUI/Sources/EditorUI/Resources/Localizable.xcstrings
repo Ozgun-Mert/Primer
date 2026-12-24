@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld photos" : {
+      "comment" : "How many photos are edited at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld photos"
+          }
+        }
+      }
+    },
     "10 × 15 cm" : {
       "comment" : "A photo print size",
       "localizations" : {
@@ -41,6 +52,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A4"
+          }
+        }
+      }
+    },
+    "Adjusted" : {
+      "comment" : "Marks a photo of many that was adjusted on its own",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjusted"
           }
         }
       }
@@ -195,6 +217,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brown"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Takes back a removal that is still being worked out",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         }
       }
@@ -430,6 +463,17 @@
         }
       }
     },
+    "Draw around what should disappear, or brush over it." : {
+      "comment" : "The remove tool hint and its VoiceOver hint",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw around what should disappear, or brush over it."
+          }
+        }
+      }
+    },
     "Drawing the photo" : {
       "comment" : "VoiceOver name of the spinner while a change to the photo is drawn",
       "localizations" : {
@@ -437,6 +481,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drawing the photo"
+          }
+        }
+      }
+    },
+    "Edit many photos" : {
+      "comment" : "The first screen button for up to 50 photos at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit many photos"
+          }
+        }
+      }
+    },
+    "Edit the first photo" : {
+      "comment" : "Opens the editor for the changes that go to all photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the first photo"
+          }
+        }
+      }
+    },
+    "Edit the first photo, and Primer uses the same changes on all of them. Tap a photo to adjust it on its own." : {
+      "comment" : "Explains editing many photos at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the first photo, and Primer uses the same changes on all of them. Tap a photo to adjust it on its own."
           }
         }
       }
@@ -826,6 +903,17 @@
         }
       }
     },
+    "Objects removed: %lld" : {
+      "comment" : "How many things were removed so far",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objects removed: %lld"
+          }
+        }
+      }
+    },
     "Older face request" : {
       "comment" : "The title above the results of Vision's older face request",
       "localizations" : {
@@ -833,6 +921,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Older face request"
+          }
+        }
+      }
+    },
+    "Open a Photo…" : {
+      "comment" : "The menu item that opens a photo file",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a Photo…"
           }
         }
       }
@@ -888,6 +987,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photo"
+          }
+        }
+      }
+    },
+    "Photo %lld" : {
+      "comment" : "One of the photos edited at once, by its place",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %lld"
+          }
+        }
+      }
+    },
+    "Photo %lld couldn't be saved. Try it again on its own." : {
+      "comment" : "Names a photo that failed while saving many",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %lld couldn't be saved. Try it again on its own."
+          }
+        }
+      }
+    },
+    "Photos saved: %lld" : {
+      "comment" : "How many of the photos edited at once were saved",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos saved: %lld"
           }
         }
       }
@@ -1035,6 +1167,17 @@
         }
       }
     },
+    "Remove" : {
+      "comment" : "The tool that removes circled things from the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
     "Retro" : {
       "comment" : "A filter that looks like an old instant photo",
       "localizations" : {
@@ -1075,6 +1218,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save"
+          }
+        }
+      }
+    },
+    "Save all %lld" : {
+      "comment" : "Saves every one of the photos edited at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save all %lld"
+          }
+        }
+      }
+    },
+    "Saved %lld of %lld" : {
+      "comment" : "How far saving many photos has got",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved %lld of %lld"
           }
         }
       }
@@ -1398,6 +1563,17 @@
         }
       }
     },
+    "This is too large to remove cleanly. Try cropping it out instead." : {
+      "comment" : "Shown when the circled area is larger than 5 percent of the photo",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is too large to remove cleanly. Try cropping it out instead."
+          }
+        }
+      }
+    },
     "This person is close to the edge. Fill background puts them in the middle." : {
       "comment" : "Shown above the crop shapes when the person stands at the edge",
       "localizations" : {
@@ -1471,6 +1647,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To save, allow Primer to add photos in Settings, under Privacy."
+          }
+        }
+      }
+    },
+    "Tools" : {
+      "comment" : "The menu with one item for each tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tools"
           }
         }
       }

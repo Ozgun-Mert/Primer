@@ -169,24 +169,29 @@ The graphics code in PhotoEngine must give the same results as EditCore, and a t
 
 ## 10. Removing objects without AI
 
-`PatchFill` in EditCore copies small pieces from elsewhere in the same photo into the gap. It starts where lines run into the gap, so edges continue naturally (Criminisi, Pérez and Toyama, 2004). It searches on a small copy of the photo to be fast, then copies the pieces at full size and blends the seams.
+`PatchFill` in EditCore copies small pieces from elsewhere in the same photo into the gap. It starts where lines run into the gap, so edges continue naturally (Criminisi, Pérez and Toyama, 2004). It searches on a small copy of the photo to be fast, then copies the pieces at full size and blends the seams. The search runs on a copy whose longer side is at most 160 pixels, around the gap with as much room again on every side. At full size, each pixel of the gap takes the average of what the pieces of its small neighbours would put there, so neighbouring pieces fade into each other. Pixels outside the gap keep their exact values. A finger's line counts as a circle when it ends near where it started; otherwise everything near the line goes, so a thin thing can be brushed over. While the finger draws, a magnifier in the top corner away from it shows what lies under it. Anything larger than 5% of the photo is refused with a sentence that suggests cropping. Cancel takes back a removal that is still being worked out; the work already started finishes in the background and is thrown away.
 
 **Patents, checked on 22 December 2026:** the patent for this method, [US 6,987,520](https://patents.google.com/patent/US6987520B2/en), is listed as expired. The faster PatchMatch method must **not** be used: [US 8,285,055](https://patents.google.com/patent/US8285055B1/en) is listed as active until 2031. This is not legal advice, so check again before the app earns money.
 
-## 11. Screens
+## 11. Many photos and Apple Photos
+
+- **Many photos:** `BatchRecipe` in EditCore takes from one edit what suits other photos: Auto, the light, the filter, the crop shape, the background and a finished makeup look. Faces and crops are found again in every photo, and Auto measures every photo on its own. `BatchEditor` opens, draws and saves the photos one after the other, each with a renderer of its own, so memory stays level. Another photo as a background is left out for many photos, because it is kept next to a recent edit.
+- **Apple Photos:** `PhotosExtension` is a photo editing extension for iPhone and iPad. Photos keeps the original, and Primer stores its recipe as the adjustment data, named by `PhotosAdjustment`, so Revert works and the edit can be continued. Photos shows its own Cancel and Done, so the editor shows only Undo and Redo at the top. Another photo as a background is left out here too.
+
+## 12. Screens
 
 - `EditorModel` holds the current recipe and the undo list. Views show its state and call its functions. They never touch pixels.
 - The layout depends on the available width, never on the name of the device. Narrow means tools below the photo, wide means tools beside it. That covers iPhone, the foldable iPhone Duo, iPad split screen and Mac windows.
 - `Renderer` is an actor. It draws in the background, so the screen never freezes, and drops outdated previews while a slider moves.
 
-## 12. Privacy
+## 13. Privacy
 
 - The only permission is "add photos", asked at the first save.
 - On the Mac, the app runs in Apple's sandbox without network permission, so macOS itself blocks internet access. iOS has no such switch, so CI rejects network code instead.
 - Originals and recipes of recent edits stay in the app's private folder.
 - The privacy manifest states that no data is collected.
 
-## 13. Tools that are not part of the app
+## 14. Tools that are not part of the app
 
 | Tool | Job | Licence |
 |---|---|---|
@@ -194,7 +199,7 @@ The graphics code in PhotoEngine must give the same results as EditCore, and a t
 | [SwiftLint](https://github.com/realm/SwiftLint) | Limits length and complexity, forbids crash-prone shortcuts | MIT |
 | swift-format | Uniform formatting. Comes with Swift | Apache 2.0 |
 
-## 14. What could go wrong
+## 15. What could go wrong
 
 | Risk | When we find out | Way out |
 |---|---|---|

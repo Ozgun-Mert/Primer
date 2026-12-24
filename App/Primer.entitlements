@@ -8,5 +8,8 @@
 	<!-- Lets the Mac app add saved photos to Photos, like on the iPhone. -->
 	<key>com.apple.security.personal-information.photos-library</key>
 	<true/>
+	<!-- Lets the Mac app read a photo file that the user picks in File, Open a Photo. -->
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
 </dict>
 </plist>

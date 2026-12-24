@@ -83,6 +83,8 @@ This works from milestone 0 on, when the workflow "Build for my devices" exists.
 - The app stops opening after 7 days. Install it again over the old one, or let Sideloadly refresh it. Don't delete the app first, or your recent edits are gone.
 - Three such apps per device at most.
 - Only for devices you connect yourself. You can't send the app to friends this way.
+- Since milestone 9, Primer brings its extension for Apple's Photos app. Sideloadly signs it too, and a free Apple ID counts it as one more app ID, of the 10 it may use each week. If Sideloadly says there are too many, it can leave the extension out, and only Edit in Photos is missing.
+- To find Primer in Photos: open a photo, tap **Edit**, then the round button with three dots, and choose **Primer**.
 
 ## Trying it on a Mac
 
