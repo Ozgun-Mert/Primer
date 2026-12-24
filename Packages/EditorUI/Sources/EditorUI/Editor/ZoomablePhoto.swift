@@ -29,7 +29,9 @@ struct ZoomablePhoto: View {
             photo
                 .scaleEffect(zoom)
                 .offset(offset)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // The space takes what the screen offers and never grows with the photo, so the
+                // photo's size, which comes from the space, can't push the space larger.
+                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
                 .clipped()
                 .contentShape(Rectangle())
                 .onGeometryChange(for: CGSize.self) {
@@ -87,6 +89,7 @@ struct ZoomablePhoto: View {
                 of: CGSize(width: picture.width, height: picture.height), in: space)
             Image(picture, scale: 1, label: Text(photoName, bundle: .module))
                 .resizable()
+                .scaledToFit()
                 .frame(width: fitted.width, height: fitted.height)
         } else {
             ProgressView()
