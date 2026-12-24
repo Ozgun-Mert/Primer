@@ -61,14 +61,8 @@ struct ForegroundMask {
     private func channels(of picture: CIImage, size: CGRect, colours: CGColorSpace?)
         -> [GreyPicture]
     {
-        let (width, height) = (Int(size.width), Int(size.height))
-        var pixels = [Float](repeating: 0, count: width * height * 4)
-        pixels.withUnsafeMutableBytes { memory in
-            guard let start = memory.baseAddress else { return }
-            context.render(
-                picture, toBitmap: start, rowBytes: width * 16, bounds: size, format: .RGBAf,
-                colorSpace: colours)
-        }
+        let (width, height) = (Int(size.width.rounded()), Int(size.height.rounded()))
+        let pixels = context.pixels(of: picture, in: size, colours)
         return (0..<3).map { channel in
             GreyPicture(
                 width: width, height: height,
@@ -76,6 +70,28 @@ struct ForegroundMask {
                     min(max(pixels[$0], 0), 1)
                 })
         }
+    }
+}
+
+extension CIContext {
+    /// The pixels of `picture` inside `bounds` as red, green, blue and alpha, from the top row
+    /// down, with the bounds' width and height rounded to whole pixels. Core Image is asked for
+    /// whole pixels only, because bounds that start or end inside a pixel can make it write one
+    /// row or column more than the memory holds.
+    func pixels(of picture: CIImage, in bounds: CGRect, _ colours: CGColorSpace?) -> [Float] {
+        let width = Int(bounds.width.rounded())
+        let height = Int(bounds.height.rounded())
+        let moved = picture.transformed(
+            by: CGAffineTransform(translationX: -bounds.minX, y: -bounds.minY))
+        var pixels = [Float](repeating: 0, count: width * height * 4)
+        pixels.withUnsafeMutableBytes { memory in
+            guard let start = memory.baseAddress else { return }
+            render(
+                moved, toBitmap: start, rowBytes: width * 16,
+                bounds: CGRect(x: 0, y: 0, width: width, height: height), format: .RGBAf,
+                colorSpace: colours)
+        }
+        return pixels
     }
 }
 
