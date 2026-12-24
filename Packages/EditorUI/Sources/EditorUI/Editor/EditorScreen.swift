@@ -1,9 +1,7 @@
 import SwiftUI
 
 /// The editor: Close, Undo, Redo and Save at the top, the photo in the middle, and the tools
-/// below it, within reach of the thumb.
-///
-/// More tools come with the later milestones, and each adds its button to the bottom.
+/// below it, within reach of the thumb. On wide screens, the tools stand beside the photo.
 struct EditorScreen: View {
     @Bindable var model: EditorModel
 
@@ -17,46 +15,37 @@ struct EditorScreen: View {
     /// The window's size in points, which on iPhone and iPad is the screen's.
     @State private var window = CGSize.zero
 
+    /// From this width on, the tools stand beside the photo, so the photo stays large. That
+    /// covers iPad, the unfolded iPhone Duo and Mac windows, whatever the device is called.
+    static let wideWidth = 700.0
+
+    /// The width of the tools beside the photo.
+    static let toolsWidth = 380.0
+
+    private var isWide: Bool {
+        window.width >= Self.wideWidth
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             EditorTopBar(model: model, place: place, close: close)
-            if model.isCropping {
-                CropCanvas(model: model)
-                CropHint(model: model)
-                    .padding(.top, 8)
-                CropShapePicker(
-                    model: model, screen: ScreenPixels.size(window: window, scale: displayScale)
-                )
-                .padding(.top, 8)
-            } else if model.openTool == .remove {
-                RemoveCanvas(model: model)
-                RemovePanel(model: model)
-                    .padding(.top, 8)
+            if isWide {
+                HStack(spacing: 0) {
+                    photo
+                    Divider()
+                    VStack(spacing: 0) {
+                        ScrollView {
+                            panel.padding(.vertical, 8)
+                        }
+                        EditorToolBar(model: model, isWide: true)
+                    }
+                    .frame(width: Self.toolsWidth)
+                }
             } else {
-                ZoomablePhoto(
-                    picture: model.shownPicture, isComparing: $model.isComparing,
-                    isDrawing: model.isDrawingPreview
-                ) { position in
-                    Task { await model.tapped(at: model.photoPosition(ofShown: position)) }
-                }
-                if model.openTool == .light {
-                    LightPanel(model: model)
-                        .padding(.top, 8)
-                }
-                if model.openTool == .filters {
-                    FiltersPanel(model: model)
-                        .padding(.top, 8)
-                }
-                if model.openTool == .face {
-                    MakeupPanel(model: model)
-                        .padding(.top, 8)
-                }
-                if model.openTool == .background {
-                    BackgroundPanel(model: model)
-                        .padding(.top, 8)
-                }
+                photo
+                panel.padding(.top, 8)
+                EditorToolBar(model: model, isWide: false)
             }
-            EditorToolBar(model: model)
         }
         .background {
             Color.clear
@@ -78,6 +67,40 @@ struct EditorScreen: View {
             } label: {
                 Text("OK", bundle: .module)
             }
+        }
+    }
+
+    /// The photo, or the canvas of the open tool that draws on it.
+    @ViewBuilder private var photo: some View {
+        if model.isCropping {
+            CropCanvas(model: model)
+        } else if model.openTool == .remove {
+            RemoveCanvas(model: model)
+        } else {
+            ZoomablePhoto(
+                picture: model.shownPicture, isComparing: $model.isComparing,
+                isDrawing: model.isDrawingPreview
+            ) { position in
+                Task { await model.tapped(at: model.photoPosition(ofShown: position)) }
+            }
+        }
+    }
+
+    /// The controls of the open tool.
+    @ViewBuilder private var panel: some View {
+        switch model.openTool {
+        case .crop:
+            VStack(spacing: 8) {
+                CropHint(model: model)
+                CropShapePicker(
+                    model: model, screen: ScreenPixels.size(window: window, scale: displayScale))
+            }
+        case .remove: RemovePanel(model: model)
+        case .light: LightPanel(model: model)
+        case .filters: FiltersPanel(model: model)
+        case .face: MakeupPanel(model: model)
+        case .background: BackgroundPanel(model: model)
+        case nil: EmptyView()
         }
     }
 
