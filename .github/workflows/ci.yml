@@ -106,14 +106,16 @@ jobs:
 
       # A package gets its first tests with its first logic. Until then it is only built,
       # because "swift test" fails when a package has no tests at all.
+      # The tests run one at a time: GitHub's Macs are virtual machines, and their graphics
+      # driver crashed now and then when several Core Image blurs were drawn at once. Every
+      # test still runs. SWIFT_BACKTRACE prints where a test process crashed, if one does.
       - name: Test the photo engine and the editor logic
-        # Prints where a test process crashed, which otherwise shows only as a signal number.
         env:
           SWIFT_BACKTRACE: enable=yes,sanitize=no
         run: |
           for package in PhotoEngine EditorUI; do
             if [ -d "Packages/$package/Tests" ]; then
-              swift test --package-path "Packages/$package"
+              swift test --no-parallel --package-path "Packages/$package"
             else
               swift build --package-path "Packages/$package"
             fi
@@ -169,16 +171,6 @@ jobs:
             | xcbeautify --renderer github-actions
 
       # Only Xcode can open the result file, so a failure's reason is printed here.
-      - name: Show where a test process crashed
-        # A test process that crashes prints only "signal code 11". macOS keeps a crash report
-        # that names the function, so print it.
-        if: ${{ failure() }}
-        run: |
-          for report in ~/Library/Logs/DiagnosticReports/*Tests*.ips; do
-            [ -f "$report" ] || continue
-            echo "== $report"
-            head -c 20000 "$report"
-          done
       - name: Show why tests failed
         if: ${{ failure() && hashFiles('build/ios.xcresult/Info.plist') != '' }}
         run: xcrun xcresulttool get test-results summary --path build/ios.xcresult
