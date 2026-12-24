@@ -142,7 +142,7 @@ final class TapCountTests: XCTestCase {
         taps.tap(app.buttons["Save"])
         // The first save asks to add photos. That question is iOS's own, not a tap in Primer.
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let allow = springboard.buttons["Allow"]
+        let allow = springboard.buttons["Allow"].firstMatch
         if allow.waitForExistence(timeout: 10) { allow.tap() }
         XCTAssertTrue(app.staticTexts["Saved to Photos"].waitForExistence(timeout: 60))
         XCTAssertLessThanOrEqual(taps.count, 1)
