@@ -1,8 +1,8 @@
 import EditCore
 import SwiftUI
 
-/// The background tool: None or Blur, with a strength slider for the blur. The chosen one has
-/// a tick, so colour is not the only sign.
+/// The background tool: None, Blur, Colour or Photo, with a strength slider for the blur and
+/// the colours to choose from. The chosen ones have a tick, so colour is not the only sign.
 struct BackgroundPanel: View {
     let model: EditorModel
 
@@ -16,18 +16,42 @@ struct BackgroundPanel: View {
                 )
             } else {
                 ChoiceGrid {
-                    choiceButton(nil, name: "None")
-                    choiceButton(.blur, name: "Blur")
+                    choiceButton("None", isChosen: model.backgroundChoice == nil) {
+                        model.choose(nil)
+                    }
+                    choiceButton("Blur", isChosen: model.backgroundChoice == .blur) {
+                        model.choose(.blur)
+                    }
+                    choiceButton("Colour", isChosen: isColour) {
+                        if !isColour { model.choose(.colour(.white)) }
+                    }
+                    BackgroundPhotoButton(model: model, isChosen: isPhoto)
                 }
-                if model.backgroundChoice == .blur {
-                    RecipeSlider(
-                        model: model, name: "Blur strength", range: 0...1,
-                        value: \.background.blurStrength
-                    )
-                    .padding(.horizontal)
-                }
+                details
             }
         }
+    }
+
+    @ViewBuilder private var details: some View {
+        if model.backgroundChoice == .blur {
+            RecipeSlider(
+                model: model, name: "Blur strength", range: 0...1, value: \.background.blurStrength
+            )
+            .padding(.horizontal)
+        } else if isColour {
+            BackgroundColourGrid(model: model)
+        }
+        if model.backgroundSession.couldNotOpenPhoto {
+            explanation("This photo couldn't be opened. Choose a HEIC, JPEG or PNG photo.")
+        }
+    }
+
+    private var isColour: Bool {
+        if case .colour = model.backgroundChoice { true } else { false }
+    }
+
+    private var isPhoto: Bool {
+        if case .photo = model.backgroundChoice { true } else { false }
     }
 
     private func explanation(_ text: LocalizedStringKey) -> some View {
@@ -36,20 +60,29 @@ struct BackgroundPanel: View {
             .padding(.horizontal)
     }
 
-    private func choiceButton(_ choice: BackgroundChoice?, name: LocalizedStringKey) -> some View {
-        let isChosen = model.backgroundChoice == choice
-        return Button {
-            model.choose(choice)
-        } label: {
-            HStack(spacing: 6) {
-                if isChosen {
-                    Image(systemName: "checkmark")
-                }
-                Text(name, bundle: .module)
-            }
-            .frame(maxWidth: .infinity, minHeight: 44)
+    private func choiceButton(
+        _ name: LocalizedStringKey, isChosen: Bool, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            ChoiceLabel(name: name, isChosen: isChosen)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isChosen ? .isSelected : [])
+    }
+}
+
+/// A choice's name, with a tick when it is chosen.
+struct ChoiceLabel: View {
+    let name: LocalizedStringKey
+    let isChosen: Bool
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if isChosen {
+                Image(systemName: "checkmark")
+            }
+            Text(name, bundle: .module)
+        }
+        .frame(maxWidth: .infinity, minHeight: 44)
     }
 }

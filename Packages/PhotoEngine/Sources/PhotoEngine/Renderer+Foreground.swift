@@ -36,6 +36,22 @@ extension Renderer {
         coarseForeground(of: photo.originalData) != nil
     }
 
+    /// Keeps a photo that an edit uses as its background, under the name the recipe gives it.
+    public func useBackgroundPhoto(_ photo: Data, named name: UUID) {
+        backgroundPhotos[name] = photo
+    }
+
+    /// The chosen background photo, placed over the picture, or nil without one.
+    func otherPhoto(
+        for background: BackgroundEdit, covering picture: CIImage,
+        _ orientation: CGImagePropertyOrientation
+    ) -> CIImage? {
+        guard case .photo(let name) = background.choice, let data = backgroundPhotos[name],
+            let photo = CIImage(data: data, options: [.applyOrientationProperty: true])
+        else { return nil }
+        return BackgroundDrawing.placed(photo, covering: picture.extent, orientation: orientation)
+    }
+
     /// How the background change reaches the HDR gain map, or nil when the background stays.
     func gainMapBackground(for recipe: EditRecipe, of photo: PhotoFile) -> GainMapBackground? {
         guard recipe.background.isVisible, recipe.allowsRetouching,

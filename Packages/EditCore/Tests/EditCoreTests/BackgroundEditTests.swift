@@ -38,3 +38,24 @@ import Testing
     let loaded = try JSONDecoder().decode(EditRecipe.self, from: Data(saved.utf8))
     #expect(loaded.background == BackgroundEdit())
 }
+
+@Test func colourAndPhotoChangeTheRecipe() throws {
+    for choice in [BackgroundChoice.colour(.skyBlue), .photo(UUID())] {
+        var recipe = EditRecipe()
+        recipe.background = BackgroundEdit(choice: choice)
+        #expect(!recipe.changesNothing)
+        #expect(recipe.background.blurShare == nil, "Only Blur blurs")
+        let loaded = try JSONDecoder().decode(
+            EditRecipe.self, from: JSONEncoder().encode(recipe))
+        #expect(loaded == recipe)
+    }
+}
+
+@Test func everyColourHasItsOwnValue() {
+    let colours = BackgroundColour.allCases.map(\.colour)
+    for (index, colour) in colours.enumerated() {
+        for other in colours[(index + 1)...] {
+            #expect(colour != other)
+        }
+    }
+}

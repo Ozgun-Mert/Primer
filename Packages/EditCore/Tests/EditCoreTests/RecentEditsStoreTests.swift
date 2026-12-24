@@ -47,6 +47,22 @@ import Testing
     #expect(try store.original(of: kept) == Data([1]))
 }
 
+@Test func backgroundPhotoIsKeptWithTheEdit() throws {
+    let store = RecentEditsStore(folder: emptyFolder())
+    var edit = try store.add(original: Data([1]), format: .jpeg, at: moment(1))
+    let photo = Data((0..<500).map { UInt8($0 % 7) })
+
+    let name = try store.addBackground(photo, to: edit)
+    edit.recipe.background = BackgroundEdit(choice: .photo(name))
+    try store.save(edit)
+
+    let continued = try #require(store.all().first)
+    #expect(continued.recipe.background.choice == .photo(name))
+    #expect(try store.background(name, of: continued) == photo)
+    try store.delete(continued)
+    #expect(throws: (any Error).self) { try store.background(name, of: continued) }
+}
+
 @Test func brokenEditIsLeftOutAndHidesNoOther() throws {
     let folder = emptyFolder()
     let store = RecentEditsStore(folder: folder)

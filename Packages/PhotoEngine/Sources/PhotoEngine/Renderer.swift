@@ -18,6 +18,9 @@ public actor Renderer {
     /// The foreground masks of the open photo, worked out once.
     var foregroundMasks = ForegroundMasks()
 
+    /// The photos that edits use as their backgrounds, by the names the recipes give them.
+    var backgroundPhotos: [UUID: Data] = [:]
+
     /// The last small upright copy, so that moving a slider doesn't decode the file again
     /// for every new position.
     private var lastPreviewPicture: PreviewPictureCopy?
@@ -163,7 +166,9 @@ public actor Renderer {
         if recipe.background.isVisible && recipe.allowsRetouching,
             let mask = foregroundMask(of: photo, for: picture, orientation: orientation)
         {
-            picture = BackgroundDrawing.applying(recipe.background, to: picture, mask: mask)
+            picture = BackgroundDrawing.applying(
+                recipe.background, to: picture, mask: mask,
+                otherPhoto: otherPhoto(for: recipe.background, covering: picture, orientation))
         }
         picture = LightDrawing.applying(recipe.combinedLight, to: picture)
         if let filter = recipe.filter {

@@ -39,6 +39,13 @@
             return ForegroundFinder { _ in TestPicture.madeUpForeground() }
         }
 
+        /// The photo that stands in for Apple's picker when choosing a background, if the UI
+        /// test opened the computer-made face.
+        static func backgroundPhoto() -> Data? {
+            guard ProcessInfo.processInfo.arguments.contains(openTestFace) else { return nil }
+            return TestPicture.jpeg()
+        }
+
         /// What Vision would find in the computer-made face, if the UI test opened it.
         static func findings() -> PhotoFindings? {
             guard ProcessInfo.processInfo.arguments.contains(openTestFace) else { return nil }

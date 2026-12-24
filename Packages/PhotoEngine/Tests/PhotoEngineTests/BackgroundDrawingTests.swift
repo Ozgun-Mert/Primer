@@ -48,13 +48,20 @@ struct BackgroundDrawingTests {
 
     /// The grey of each pixel in the middle row, from 0 to 255.
     static func middleRow(of picture: CIImage) throws -> [Int] {
+        try middleRowColours(of: picture).map { $0[1] }
+    }
+
+    /// Red, green and blue of each pixel in the middle row, each from 0 to 255.
+    static func middleRowColours(of picture: CIImage) throws -> [[Int]] {
         let colours = try #require(CGColorSpace(name: CGColorSpace.sRGB))
         let drawn = try #require(
             CIContext().createCGImage(
                 picture, from: picture.extent, format: .RGBA8, colorSpace: colours))
         let bytes = try rgbaBytes(of: drawn)
         let row = height / 2
-        return (0..<width).map { Int(bytes[(row * width + $0) * 4 + 1]) }
+        return (0..<width).map { column in
+            (0..<3).map { Int(bytes[(row * width + column) * 4 + $0]) }
+        }
     }
 
     static func blur() -> BackgroundEdit {
@@ -68,7 +75,8 @@ struct BackgroundDrawingTests {
         let picture = try Self.picture(person: person, background: background)
         let before = try Self.middleRow(of: picture)
         let blurred = try Self.middleRow(
-            of: BackgroundDrawing.applying(Self.blur(), to: picture, mask: Self.mask()))
+            of: BackgroundDrawing.applying(
+                Self.blur(), to: picture, mask: Self.mask(), otherPhoto: nil))
         let edge = Self.width / 2 + Int(Self.radius)
         for column in (edge + 2)..<(edge + 30) {
             #expect(
@@ -95,6 +103,47 @@ struct BackgroundDrawingTests {
         let before = try Self.middleRow(of: picture)
         let emptied = try Self.middleRow(of: BackgroundDrawing.emptied(picture, mask: Self.mask()))
         #expect(abs(emptied[Self.width / 2] - before[5]) <= 6)
+    }
+}
+
+/// Task 7.3: a plain colour or another photo goes behind the person, with clean edges.
+struct BackgroundReplacingTests {
+    @Test func plainColourFillsTheBackground() throws {
+        let picture = try BackgroundDrawingTests.picture(person: 0.95, background: 0.08)
+        let edit = BackgroundEdit(choice: .colour(.skyBlue))
+        let changed = BackgroundDrawing.applying(
+            edit, to: picture, mask: BackgroundDrawingTests.mask(), otherPhoto: nil)
+        let before = try BackgroundDrawingTests.middleRowColours(of: picture)
+        let after = try BackgroundDrawingTests.middleRowColours(of: changed)
+        let blue = [0xA9, 0xCB, 0xE4]
+        for (index, value) in after[3].enumerated() {
+            #expect(abs(value - blue[index]) <= 2, "The background is sky blue")
+        }
+        let middle = BackgroundDrawingTests.width / 2
+        #expect(after[middle] == before[middle], "The person stays as it was")
+    }
+
+    @Test func edgeKeepsNoSeamOfTheOldBackground() throws {
+        // A white person on black, moved onto white: no dark ring may stay around the person.
+        // Without the person's own colours along the edge, its pixels would come out near 200.
+        let picture = try BackgroundDrawingTests.picture(person: 1, background: 0)
+        let edit = BackgroundEdit(choice: .colour(.white))
+        let changed = BackgroundDrawing.applying(
+            edit, to: picture, mask: BackgroundDrawingTests.mask(), otherPhoto: nil)
+        let row = try BackgroundDrawingTests.middleRow(of: changed)
+        let edge = BackgroundDrawingTests.width / 2 + Int(BackgroundDrawingTests.radius)
+        for column in (edge - 4)...(edge + 4) {
+            #expect(row[column] >= 230, "Column \(column) is \(row[column])")
+        }
+    }
+
+    @Test(arguments: [CGImagePropertyOrientation.up, .right, .left])
+    func otherPhotoFillsThePicture(orientation: CGImagePropertyOrientation) throws {
+        let other = CIImage(color: CIColor(red: 0, green: 1, blue: 0))
+            .cropped(to: CGRect(x: 0, y: 0, width: 50, height: 200))
+        let extent = CGRect(x: 0, y: 0, width: 400, height: 300)
+        let placed = BackgroundDrawing.placed(other, covering: extent, orientation: orientation)
+        #expect(placed.extent == extent)
     }
 }
 

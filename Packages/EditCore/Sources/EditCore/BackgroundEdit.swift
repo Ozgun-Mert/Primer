@@ -1,3 +1,5 @@
+import Foundation
+
 /// What happens behind the people, or behind the main object in a photo without people.
 public struct BackgroundEdit: Codable, Equatable, Sendable {
     /// Blur starts here, about as soft as a phone's portrait mode.
@@ -25,6 +27,7 @@ public struct BackgroundEdit: Codable, Equatable, Sendable {
         switch choice {
         case nil: false
         case .blur: blurStrength > 0
+        case .colour, .photo: true
         }
     }
 
@@ -39,4 +42,36 @@ public struct BackgroundEdit: Codable, Equatable, Sendable {
 public enum BackgroundChoice: Codable, Hashable, Sendable {
     /// Soft, as if a large camera had focused on the person.
     case blur
+
+    /// One plain colour.
+    case colour(BackgroundColour)
+
+    /// Another photo, kept next to the edit under this name.
+    case photo(UUID)
+}
+
+/// The plain colours a background can have: calm ones that suit people and products.
+public enum BackgroundColour: String, Codable, CaseIterable, Sendable {
+    case white
+    case lightGrey
+    case cream
+    case skyBlue
+    case sageGreen
+    case blushPink
+    case charcoal
+    case black
+
+    /// The colour in sRGB, as the screen shows it.
+    public var colour: RGBColour {
+        switch self {
+        case .white: RGBColour(hex: 0xFFFFFF)
+        case .lightGrey: RGBColour(hex: 0xD9D9D9)
+        case .cream: RGBColour(hex: 0xF3EBDD)
+        case .skyBlue: RGBColour(hex: 0xA9CBE4)
+        case .sageGreen: RGBColour(hex: 0xB7C8B0)
+        case .blushPink: RGBColour(hex: 0xEBC8C4)
+        case .charcoal: RGBColour(hex: 0x3A3A3C)
+        case .black: RGBColour(hex: 0x000000)
+        }
+    }
 }

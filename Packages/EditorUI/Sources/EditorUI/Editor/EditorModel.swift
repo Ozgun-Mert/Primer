@@ -65,8 +65,8 @@ final class EditorModel {
     @ObservationIgnored let renderer: Renderer
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
-    @ObservationIgnored private var recentEdit: RecentEdit?
-    @ObservationIgnored private let recentEdits: RecentEditsStore
+    @ObservationIgnored private(set) var recentEdit: RecentEdit?
+    @ObservationIgnored let recentEdits: RecentEditsStore
 
     /// Opens a photo as a new edit, or continues a recent one with its recipe.
     init(photo: PhotoFile, recentEdit: RecentEdit?, recentEdits: RecentEditsStore) {
@@ -90,6 +90,7 @@ final class EditorModel {
     func drawPreviews() async {
         // Looking for faces early lets a tap on the lips open lipstick at once.
         startLookingForPeople()
+        await loadBackgroundPhoto()
         let side = Self.previewSide
         preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
         originalPreview = await renderer.preview(of: photo, with: EditRecipe(), longestSide: side)

@@ -133,6 +133,17 @@
         }
       }
     },
+    "Blush pink" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blush pink"
+          }
+        }
+      }
+    },
     "Bold" : {
       "comment" : "A finished makeup look",
       "localizations" : {
@@ -184,6 +195,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brown"
+          }
+        }
+      }
+    },
+    "Charcoal" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charcoal"
           }
         }
       }
@@ -305,6 +327,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coral"
+          }
+        }
+      }
+    },
+    "Cream" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cream"
           }
         }
       }
@@ -639,6 +672,17 @@
         }
       }
     },
+    "Light grey" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light grey"
+          }
+        }
+      }
+    },
     "Lipstick" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -826,6 +870,17 @@
         }
       }
     },
+    "Photo" : {
+      "comment" : "Puts another photo behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
     "Pink" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -991,6 +1046,17 @@
         }
       }
     },
+    "Sage green" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sage green"
+          }
+        }
+      }
+    },
     "Save" : {
       "comment" : "The editor button that saves the photo to Photos",
       "localizations" : {
@@ -1086,6 +1152,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skin"
+          }
+        }
+      }
+    },
+    "Sky blue" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sky blue"
           }
         }
       }
@@ -1321,6 +1398,17 @@
         }
       }
     },
+    "This photo couldn't be opened. Choose a HEIC, JPEG or PNG photo." : {
+      "comment" : "Shown when the photo chosen as background could not be opened",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo couldn't be opened. Choose a HEIC, JPEG or PNG photo."
+          }
+        }
+      }
+    },
     "This photo couldn't be tested. Try another one." : {
       "comment" : "Shown when the face detection test fails",
       "localizations" : {
@@ -1449,6 +1537,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warmth"
+          }
+        }
+      }
+    },
+    "White" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
           }
         }
       }

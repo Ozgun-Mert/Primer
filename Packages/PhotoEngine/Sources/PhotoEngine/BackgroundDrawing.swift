@@ -26,12 +26,61 @@ enum BackgroundDrawing {
     static let ownColourFrom = 0.3
     static let ownColourTo = 0.9
 
-    /// The picture with the background changed as the edit says. `mask` covers the picture.
-    static func applying(_ edit: BackgroundEdit, to picture: CIImage, mask: CIImage) -> CIImage {
-        guard let share = edit.blurShare else { return picture }
-        let side = max(picture.extent.width, picture.extent.height)
-        let behind = blurred(emptied(picture, mask: mask), sigma: share * side)
+    /// The picture with the background changed as the edit says. `mask` covers the picture,
+    /// and so does `otherPhoto`, the photo chosen as the new background, if any.
+    static func applying(
+        _ edit: BackgroundEdit, to picture: CIImage, mask: CIImage, otherPhoto: CIImage?
+    ) -> CIImage {
+        let behind: CIImage
+        switch edit.choice {
+        case nil:
+            return picture
+        case .blur:
+            guard let share = edit.blurShare else { return picture }
+            let side = max(picture.extent.width, picture.extent.height)
+            behind = blurred(emptied(picture, mask: mask), sigma: share * side)
+        case .colour(let colour):
+            behind = plain(colour.colour, covering: picture.extent)
+        case .photo:
+            guard let otherPhoto else { return picture }
+            behind = otherPhoto
+        }
         return person(of: picture, mask: mask, over: behind)
+    }
+
+    /// A plain colour, given in sRGB, over the whole picture.
+    static func plain(_ colour: RGBColour, covering extent: CGRect) -> CIImage {
+        let screen = CGColorSpace(name: CGColorSpace.sRGB)
+        let filled = screen.flatMap {
+            CIColor(red: colour.red, green: colour.green, blue: colour.blue, colorSpace: $0)
+        }
+        return CIImage(
+            color: filled ?? CIColor(red: colour.red, green: colour.green, blue: colour.blue)
+        )
+        .cropped(to: extent)
+    }
+
+    /// Another photo, upright, filling the upright picture and cut to it, then turned like the
+    /// picture's pixels.
+    static func placed(
+        _ photo: CIImage, covering extent: CGRect, orientation: CGImagePropertyOrientation
+    ) -> CIImage {
+        let upright =
+            orientation.isSideways
+            ? CGRect(x: 0, y: 0, width: extent.height, height: extent.width)
+            : CGRect(x: 0, y: 0, width: extent.width, height: extent.height)
+        let source = photo.extent
+        let scale = max(upright.width / source.width, upright.height / source.height)
+        let filling = photo.transformed(
+            by: CGAffineTransform(translationX: -source.midX, y: -source.midY)
+                .concatenating(CGAffineTransform(scaleX: scale, y: scale))
+                .concatenating(CGAffineTransform(translationX: upright.midX, y: upright.midY))
+        ).cropped(to: upright)
+        let turned = filling.oriented(orientation.inverse)
+        return turned.transformed(
+            by: CGAffineTransform(
+                translationX: extent.minX - turned.extent.minX,
+                y: extent.minY - turned.extent.minY))
     }
 
     /// The background alone: where the person stood, the background nearby fills in.
