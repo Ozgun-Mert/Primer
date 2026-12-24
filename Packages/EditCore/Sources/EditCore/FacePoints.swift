@@ -5,6 +5,7 @@ struct FacePoints: Sendable {
     let outerLips: [PixelPoint]
     let innerLips: [PixelPoint]
     let nose: [PixelPoint]
+    let contour: [PixelPoint]
     let sides: [FaceSide]
 
     init(_ face: FaceFindings, on photo: PixelSize) {
@@ -15,11 +16,19 @@ struct FacePoints: Sendable {
         innerLips = pixels(face.innerLips)
         nose = pixels(face.nose)
         let contour = pixels(face.faceContour)
+        self.contour = contour
         let middleX = middleX
-        sides = [(face.leftEye, face.leftEyebrow), (face.rightEye, face.rightEyebrow)]
-            .map { FaceSide(eye: pixels($0), eyebrow: pixels($1), middleX: middleX) }
-            .filter { $0.eye.count >= 3 && $0.eyebrow.count >= 2 }
-            .map { $0.with(contour: contour) }
+        let pupils = [face.leftPupil.first, face.rightPupil.first].map { $0?.pixels(on: photo) }
+        sides = zip(
+            [(face.leftEye, face.leftEyebrow), (face.rightEye, face.rightEyebrow)], pupils
+        )
+        .map { parts, pupil in
+            var side = FaceSide(eye: pixels(parts.0), eyebrow: pixels(parts.1), middleX: middleX)
+            side.pupil = pupil
+            return side
+        }
+        .filter { $0.eye.count >= 3 && $0.eyebrow.count >= 2 }
+        .map { $0.with(contour: contour) }
     }
 }
 
@@ -29,6 +38,7 @@ struct FaceSide: Sendable {
     let eyebrow: [PixelPoint]
     let middleX: Double
     var outerEdge: PixelPoint?
+    var pupil: PixelPoint?
 
     init(eye: [PixelPoint], eyebrow: [PixelPoint], middleX: Double) {
         self.eye = eye
@@ -55,6 +65,17 @@ struct FaceSide: Sendable {
             point != left && point != right && point.y < left.y + slope * (point.x - left.x)
         }
         return [left] + upper.sorted { $0.x < $1.x } + [right]
+    }
+
+    /// The lower edge of the eye, from one corner to the other, left to right.
+    var lowerEyeEdge: [PixelPoint] {
+        guard let left = eye.min(by: { $0.x < $1.x }), let right = eye.max(by: { $0.x < $1.x })
+        else { return [] }
+        let slope = (right.y - left.y) / max(right.x - left.x, 1)
+        let lower = eye.filter { point in
+            point != left && point != right && point.y > left.y + slope * (point.x - left.x)
+        }
+        return [left] + lower.sorted { $0.x < $1.x } + [right]
     }
 
     /// Whether the first of the left-to-right points is the one nearer the nose.

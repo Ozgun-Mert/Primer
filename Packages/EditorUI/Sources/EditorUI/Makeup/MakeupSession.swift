@@ -15,12 +15,16 @@ struct MakeupSession {
     var foundNoFace = false
 }
 
-/// The rows of the makeup tool: finished looks first, then each part.
+/// The rows of the Face tool: finished looks, then retouching, then each part of the makeup.
 enum MakeupSection: Hashable, CaseIterable {
     case looks
+    case spots
+    case skin
+    case teeth
+    case eyes
     case part(MakeupPart)
 
     static var allCases: [MakeupSection] {
-        [.looks] + MakeupPart.allCases.map { .part($0) }
+        [.looks, .spots, .skin, .teeth, .eyes] + MakeupPart.allCases.map { .part($0) }
     }
 }

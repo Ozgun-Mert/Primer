@@ -111,6 +111,17 @@
         }
       }
     },
+    "Brighten eyes" : {
+      "comment" : "Makes the eyes a little brighter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brighten eyes"
+          }
+        }
+      }
+    },
     "Brightness" : {
       "comment" : "The light slider that makes the photo lighter or darker",
       "localizations" : {
@@ -298,6 +309,17 @@
         }
       }
     },
+    "Dark circles" : {
+      "comment" : "A slider that lightens dark circles under the eyes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark circles"
+          }
+        }
+      }
+    },
     "Delete" : {
       "comment" : "The button on a recent edit that deletes it",
       "localizations" : {
@@ -353,6 +375,17 @@
         }
       }
     },
+    "Even skin" : {
+      "comment" : "A slider that evens out the skin",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Even skin"
+          }
+        }
+      }
+    },
     "Evening" : {
       "comment" : "A finished makeup look",
       "localizations" : {
@@ -393,6 +426,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eyeliner"
+          }
+        }
+      }
+    },
+    "Eyes" : {
+      "comment" : "The Face tool row for eyes",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eyes"
           }
         }
       }
@@ -463,6 +507,17 @@
         }
       }
     },
+    "Fix red eyes" : {
+      "comment" : "Fixes red eyes from a flash",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fix red eyes"
+          }
+        }
+      }
+    },
     "Fresh" : {
       "comment" : "A finished makeup look",
       "localizations" : {
@@ -518,13 +573,13 @@
         }
       }
     },
-    "ID photos must show the face as it is, so makeup is off." : {
-      "comment" : "Makeup tool",
+    "ID photos must show the face as it is, so makeup and retouching are off." : {
+      "comment" : "Face tool",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ID photos must show the face as it is, so makeup is off."
+            "value" : "ID photos must show the face as it is, so makeup and retouching are off."
           }
         }
       }
@@ -701,6 +756,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Original shape"
+          }
+        }
+      }
+    },
+    "Part of the face" : {
+      "comment" : "The menu that chooses a row of the Face tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Part of the face"
           }
         }
       }
@@ -958,6 +1024,17 @@
         }
       }
     },
+    "Skin" : {
+      "comment" : "The Face tool row for skin",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skin"
+          }
+        }
+      }
+    },
     "Smoky grey" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -998,6 +1075,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Soft brown"
+          }
+        }
+      }
+    },
+    "Spots" : {
+      "comment" : "The Face tool row for removing spots",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots"
+          }
+        }
+      }
+    },
+    "Spots removed: %lld" : {
+      "comment" : "How many spots were removed so far",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spots removed: %lld"
           }
         }
       }
@@ -1057,6 +1156,17 @@
         }
       }
     },
+    "Tap each spot on the photo to remove it." : {
+      "comment" : "Spots row",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap each spot on the photo to remove it."
+          }
+        }
+      }
+    },
     "Taupe" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -1064,6 +1174,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Taupe"
+          }
+        }
+      }
+    },
+    "Teeth" : {
+      "comment" : "The Face tool row for teeth",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teeth"
           }
         }
       }
@@ -1273,6 +1394,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warmth"
+          }
+        }
+      }
+    },
+    "Whiten teeth" : {
+      "comment" : "Makes the teeth whiter",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whiten teeth"
           }
         }
       }

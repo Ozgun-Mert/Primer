@@ -12,6 +12,7 @@ extension EditorModel {
         let faces = await findings.faces
         makeupSession.faceCount = faces.count
         makeupSession.foundNoFace = faces.isEmpty
+        if faces.isEmpty { makeupSession.section = .spots }
         if let chosen = makeupSession.face, faces.contains(chosen) { return }
         makeupSession.face = faces.max { $0.box.width < $1.box.width }
     }
@@ -19,12 +20,27 @@ extension EditorModel {
     /// Opens the tools for the part of the face under a tap on the photo, if it hit a face.
     func tapped(at position: Position) async {
         let faces = await findings.faces
+        if openTool == .face && makeupSession.section == .spots {
+            removeSpot(at: position, faces: faces)
+            return
+        }
         guard let tap = MakeupTap.at(position, faces: faces, photo: photoSize) else { return }
         makeupSession.face = tap.face
         makeupSession.faceCount = faces.count
         makeupSession.foundNoFace = false
-        if let part = tap.part { makeupSession.section = .part(part) }
+        if tap.onTeeth {
+            makeupSession.section = .teeth
+        } else if let part = tap.part {
+            makeupSession.section = .part(part)
+        }
         openTool = .face
+    }
+
+    /// Covers the tapped spot with clean skin from next to it, as one step for Undo.
+    private func removeSpot(at position: Position, faces: [FaceFindings]) {
+        var recipe = history.current
+        recipe.retouch.spots.append(SpotFix.tapped(at: position, faces: faces, photo: photoSize))
+        change(to: recipe)
     }
 
     /// Puts a shade on the chosen face, or takes the part's shade off with nil.

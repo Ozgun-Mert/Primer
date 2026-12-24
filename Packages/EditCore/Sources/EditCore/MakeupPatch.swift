@@ -15,7 +15,7 @@ public struct MakeupPatch: Equatable, Sendable {
     }
 
     /// The colour of a pixel, counted row by row from the top left of the piece.
-    func colour(at index: Int) -> RGBColour {
+    public func colour(at index: Int) -> RGBColour {
         let start = index * 4
         return RGBColour(
             red: Double(pixels[start]), green: Double(pixels[start + 1]),

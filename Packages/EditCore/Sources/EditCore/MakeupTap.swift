@@ -10,6 +10,9 @@ public struct MakeupTap: Equatable, Sendable {
     /// The tapped part, or nil for somewhere else on the face.
     public var part: MakeupPart?
 
+    /// True when the tap is on the opening of the mouth, where the teeth show.
+    public var onTeeth = false
+
     /// The face and part at a point of the upright photo, or nil if the tap missed every face.
     ///
     /// With faces next to each other, the one whose box has its middle nearest to the tap wins.
@@ -30,7 +33,15 @@ public struct MakeupTap: Equatable, Sendable {
                 < middle(of: second, on: photo).distance(to: point)
         }
         guard let face = nearest else { return nil }
-        return MakeupTap(face: face, part: part(at: point, of: face, photo: photo))
+        let mouth = SkinAreas(face: face, photo: photo).mouthOpening
+        let teethReach = face.box.width * Double(photo.width) * 0.01
+        let onTeeth =
+            mouth.map {
+                MakeupOutline.contains(point, in: $0.edge)
+                    || MakeupOutline.distance(from: point, to: $0.edge) <= teethReach
+            } ?? false
+        return MakeupTap(
+            face: face, part: part(at: point, of: face, photo: photo), onTeeth: onTeeth)
     }
 
     /// The part under the point, checked from the smallest part to the largest.
