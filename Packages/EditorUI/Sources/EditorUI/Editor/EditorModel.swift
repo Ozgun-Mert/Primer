@@ -62,6 +62,9 @@ final class EditorModel {
     /// What the background tool knows.
     var backgroundSession = BackgroundSession()
 
+    /// What the remove tool knows.
+    var removeSession = RemoveSession()
+
     @ObservationIgnored let renderer: Renderer
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
@@ -184,6 +187,7 @@ enum EditorTool {
     case filters
     case face
     case background
+    case remove
 }
 
 /// How far saving has got.

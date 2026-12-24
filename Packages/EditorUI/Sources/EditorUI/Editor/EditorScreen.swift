@@ -24,6 +24,10 @@ struct EditorScreen: View {
                     model: model, screen: ScreenPixels.size(window: window, scale: displayScale)
                 )
                 .padding(.top, 8)
+            } else if model.openTool == .remove {
+                RemoveCanvas(model: model)
+                RemovePanel(model: model)
+                    .padding(.top, 8)
             } else {
                 ZoomablePhoto(
                     picture: model.shownPicture, isComparing: $model.isComparing,
