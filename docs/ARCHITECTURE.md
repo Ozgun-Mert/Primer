@@ -159,7 +159,8 @@ The graphics code in PhotoEngine must give the same results as EditCore, and a t
 
 ## 9. Background
 
-- Vision's mask is coarser than the photo. A guided filter fits its edge to the full-size photo, so single hairs look right.
+- Vision's mask is coarser than the photo. `MaskEdges` in EditCore fits its edge to the photo, so single hairs look right. Near the coarse edge, each pixel is compared with the colours of the person and of the background close to it, and a pixel halfway between them counts as half person. A guided filter (He, Sun and Tang, 2010) then smooths the result along the photo's edges. A guided filter alone keeps the soft tail of Vision's edge where the background is plain, so it moved the edge by up to four pixels in the tests. Where person and background have almost the same colour, the coarse mask stays. Edges are fitted at most 3,072 pixels large, which keeps memory within an iPhone's means, and enlarged smoothly from there.
+- **Patents, checked on 24 December 2026:** a search found no patent on the guided filter. The related Microsoft patent on interactive matting, [US 8,386,964](https://patents.google.com/patent/US8386964), is listed as expired. This is not legal advice, so check again before the app earns money.
 - **Blur:** remove the person from the background and fill the gap before blurring. Otherwise a glowing outline appears.
 - **Fill missing background:** mirror the edge of the photo outwards and blur it more the further out it goes. The original part of the photo is never changed.
 
