@@ -40,4 +40,13 @@ extension XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5), "\(name) is in the menu.")
         row.tap()
     }
+
+    /// Opens the computer-made face in the editor, with no recent edits.
+    @MainActor
+    func openFace(extraArguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments += ["-withoutRecentEdits", "-openTestFace"] + extraArguments
+        app.launch()
+        return app
+    }
 }

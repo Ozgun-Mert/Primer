@@ -56,6 +56,17 @@
         }
       }
     },
+    "Background" : {
+      "comment" : "The tool that blurs or changes what lies behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background"
+          }
+        }
+      }
+    },
     "Berry" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -85,6 +96,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Black and white"
+          }
+        }
+      }
+    },
+    "Blur" : {
+      "comment" : "Blurs the background behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur"
+          }
+        }
+      }
+    },
+    "Blur strength" : {
+      "comment" : "The slider for how strongly the background is blurred",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur strength"
           }
         }
       }
@@ -573,6 +606,17 @@
         }
       }
     },
+    "ID photos must keep their background as it is, so it can't change." : {
+      "comment" : "Shown in the background tool for ID photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID photos must keep their background as it is, so it can't change."
+          }
+        }
+      }
+    },
     "ID photos must show the face as it is, so makeup and retouching are off." : {
       "comment" : "Face tool",
       "localizations" : {
@@ -822,6 +866,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primer can't find a face. Use a photo that faces the camera."
+          }
+        }
+      }
+    },
+    "Primer can't find a person or a main object, so the background can't change." : {
+      "comment" : "Shown in the background tool when Vision found nothing in front",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer can't find a person or a main object, so the background can't change."
           }
         }
       }

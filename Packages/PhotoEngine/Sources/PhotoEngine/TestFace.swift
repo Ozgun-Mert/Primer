@@ -30,6 +30,27 @@
             return file as Data
         }
 
+        /// What Vision would find in front of `faceJPEG()`: the head and shoulders, white on
+        /// black, at a quarter of the photo's size, as Vision's masks are smaller than photos.
+        public static func madeUpForeground() -> CGImage? {
+            let (width, height) = (225, 300)
+            guard
+                let context = CGContext(
+                    data: nil, width: width, height: height, bitsPerComponent: 8,
+                    bytesPerRow: 0, space: CGColorSpaceCreateDeviceGray(),
+                    bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            else { return nil }
+            context.translateBy(x: 0, y: CGFloat(height))
+            context.scaleBy(x: CGFloat(width), y: -CGFloat(height))
+            context.setFillColor(gray: 1, alpha: 1)
+            let face = madeUpFace.box
+            context.fillEllipse(
+                in: CGRect(
+                    x: face.x, y: face.y - 0.04, width: face.width, height: face.height + 0.04))
+            context.fillEllipse(in: CGRect(x: 0.2, y: 0.6, width: 0.6, height: 0.8))
+            return context.makeImage()
+        }
+
         /// Draws the face on a context that measures in shares of the picture, from the top left.
         private static func drawFace(in context: CGContext) {
             let face = madeUpFace

@@ -59,7 +59,10 @@ final class EditorModel {
     /// What the makeup tool shows: the chosen face and part.
     var makeupSession = MakeupSession()
 
-    @ObservationIgnored let renderer = Renderer()
+    /// What the background tool knows.
+    var backgroundSession = BackgroundSession()
+
+    @ObservationIgnored let renderer: Renderer
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
     @ObservationIgnored private var recentEdit: RecentEdit?
@@ -71,6 +74,11 @@ final class EditorModel {
         self.recentEdit = recentEdit
         self.recentEdits = recentEdits
         history = EditHistory(startingWith: recentEdit?.recipe ?? EditRecipe())
+        #if DEBUG
+            renderer = Renderer(foregroundFinder: TestLaunch.foregroundFinder() ?? .vision)
+        #else
+            renderer = Renderer()
+        #endif
     }
 
     /// What the screen shows right now: the edit, or the original while comparing.
@@ -167,6 +175,7 @@ enum EditorTool {
     case light
     case filters
     case face
+    case background
 }
 
 /// How far saving has got.

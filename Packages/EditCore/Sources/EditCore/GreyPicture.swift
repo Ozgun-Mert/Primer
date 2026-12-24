@@ -53,6 +53,19 @@ public struct GreyPicture: Equatable, Sendable {
         GreyPicture(width: width, height: height, values: values.map(change))
     }
 
+    /// The same picture at another size, where each new pixel copies its nearest old pixel.
+    public func resized(width newWidth: Int, height newHeight: Int) -> GreyPicture {
+        var result = [Float]()
+        result.reserveCapacity(newWidth * newHeight)
+        for row in 0..<newHeight {
+            let oldRow = min(row * height / newHeight, height - 1)
+            for column in 0..<newWidth {
+                result.append(values[oldRow * width + min(column * width / newWidth, width - 1)])
+            }
+        }
+        return GreyPicture(width: newWidth, height: newHeight, values: result)
+    }
+
     /// Running averages along lines, which costs the same whatever the radius. A line is a row
     /// or a column, `step` moves along it and `lineStep` moves to the next line.
     private static func boxMeans(

@@ -49,6 +49,13 @@ struct ForegroundMask {
         return picture.clampedToExtent().transformed(by: move).cropped(to: frame)
     }
 
+    /// The mask's numbers from the top row down, at its own size.
+    func values(of mask: CIImage) -> GreyPicture {
+        let moved = mask.transformed(
+            by: CGAffineTransform(translationX: -mask.extent.minX, y: -mask.extent.minY))
+        return channels(of: moved, size: moved.extent, colours: nil)[0]
+    }
+
     /// Red, green and blue of the picture as numbers from the top row down. With no colour
     /// space, the numbers are read as they are, which suits masks.
     private func channels(of picture: CIImage, size: CGRect, colours: CGColorSpace?)

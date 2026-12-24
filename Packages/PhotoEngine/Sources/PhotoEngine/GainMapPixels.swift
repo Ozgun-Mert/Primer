@@ -39,10 +39,7 @@ struct GainMapPixels {
     /// The bytes for one pixel of a Core Video pixel format, or nil for one Primer can't cut.
     static func bytesPerPixel(of format: UInt32) -> Int? {
         // The formats are four letters, such as L008 for one 8-bit channel.
-        let letters = (0..<4).map { index in
-            Character(UnicodeScalar(UInt8((format >> (24 - index * 8)) & 0xFF)))
-        }
-        switch String(letters) {
+        switch String(fourLetters: format) {
         case "L008": return 1
         case "L016", "L00h", "2C08": return 2
         case "24RG": return 3

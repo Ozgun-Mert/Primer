@@ -32,6 +32,13 @@
             return TestPicture.jpeg()
         }
 
+        /// The made-up foreground of the computer-made face, if the UI test opened it, because
+        /// Vision finds no person in a drawing.
+        static func foregroundFinder() -> ForegroundFinder? {
+            guard ProcessInfo.processInfo.arguments.contains(openTestFace) else { return nil }
+            return ForegroundFinder { _ in TestPicture.madeUpForeground() }
+        }
+
         /// What Vision would find in the computer-made face, if the UI test opened it.
         static func findings() -> PhotoFindings? {
             guard ProcessInfo.processInfo.arguments.contains(openTestFace) else { return nil }

@@ -152,12 +152,4 @@ final class MakeupTests: XCTestCase {
         XCTAssertTrue(noFace.waitForExistence(timeout: 60))
         try auditAccessibility(of: app)
     }
-
-    @MainActor
-    private func openFace(extraArguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication()
-        app.launchArguments += ["-withoutRecentEdits", "-openTestFace"] + extraArguments
-        app.launch()
-        return app
-    }
 }

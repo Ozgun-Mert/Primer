@@ -43,6 +43,10 @@ struct EditorScreen: View {
                     MakeupPanel(model: model)
                         .padding(.top, 8)
                 }
+                if model.openTool == .background {
+                    BackgroundPanel(model: model)
+                        .padding(.top, 8)
+                }
             }
             EditorToolBar(model: model)
         }
