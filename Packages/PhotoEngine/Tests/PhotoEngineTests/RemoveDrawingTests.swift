@@ -12,9 +12,10 @@ import Testing
 func removalLeavesPixelsOutsideTheGapUnchanged(orientation: CGImagePropertyOrientation)
     async throws
 {
-    let photo = try PhotoFile(data: makeJPEG(width: 320, height: 240, orientation: orientation))
+    let object = Position(x: 0.45, y: 0.32)
+    let photo = try PhotoFile(data: photoWithObject(at: object, orientation: orientation))
     let upright = PixelSize(width: photo.header.uprightWidth, height: photo.header.uprightHeight)
-    let removal = RemovedArea(path: [Position(x: 0.4, y: 0.3), Position(x: 0.5, y: 0.35)])
+    let removal = RemovedArea(path: [Position(x: 0.43, y: 0.32), Position(x: 0.47, y: 0.32)])
     var recipe = EditRecipe()
     recipe.removals = [removal]
     let renderer = Renderer()
@@ -37,6 +38,31 @@ func removalLeavesPixelsOutsideTheGapUnchanged(orientation: CGImagePropertyOrien
         #expect(gap.contains(point), "Pixel \(pixel) outside the gap changed")
     }
     #expect(changed > 0, "The gap is filled")
+}
+
+/// The test picture with a small magenta square at an upright position, so a removal there has
+/// something to take away.
+private func photoWithObject(at object: Position, orientation: CGImagePropertyOrientation)
+    throws -> Data
+{
+    let plain = try makePicture(width: 320, height: 240)
+    let colours = try #require(CGColorSpace(name: CGColorSpace.displayP3))
+    let context = try #require(
+        CGContext(
+            data: nil, width: 320, height: 240, bitsPerComponent: 8, bytesPerRow: 0,
+            space: colours, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+    context.draw(plain, in: CGRect(x: 0, y: 0, width: 320, height: 240))
+    let uprightSize =
+        orientation.isSideways
+        ? PixelSize(width: 240, height: 320) : PixelSize(width: 320, height: 240)
+    let stored = StoredPoint.of(
+        object.pixels(on: uprightSize), upright: uprightSize, orientation: orientation)
+    context.setFillColor(red: 1, green: 0, blue: 1, alpha: 1)
+    // Core Graphics counts rows from the bottom.
+    context.fill(CGRect(x: stored.x - 5, y: 240 - stored.y - 5, width: 10, height: 10))
+    let picture = try #require(context.makeImage())
+    return try encode(
+        picture, as: "public.jpeg", details: [kCGImagePropertyOrientation: orientation.rawValue])
 }
 
 @Test func searchRegionStaysInsideThePicture() throws {
