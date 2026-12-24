@@ -6,6 +6,10 @@ import SwiftUI
 /// More tools come with the later milestones, and each adds its button to the bottom.
 struct EditorScreen: View {
     @Bindable var model: EditorModel
+
+    /// Where the editor runs, which decides the buttons at the top.
+    var place = EditorPlace.app
+
     let close: () -> Void
 
     @Environment(\.displayScale) private var displayScale
@@ -15,7 +19,7 @@ struct EditorScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            EditorTopBar(model: model, close: close)
+            EditorTopBar(model: model, place: place, close: close)
             if model.isCropping {
                 CropCanvas(model: model)
                 CropHint(model: model)
@@ -105,4 +109,14 @@ struct EditorScreen: View {
             "The photo couldn't be saved. Try again, or free up some space."
         }
     }
+}
+
+/// Where the editor runs.
+enum EditorPlace {
+    /// In Primer itself: Close and Save at the top.
+    case app
+    /// On one of many photos: Done at the top, and everything is saved together later.
+    case batch
+    /// Inside Apple's Photos app, which has its own Cancel and Done.
+    case photos
 }

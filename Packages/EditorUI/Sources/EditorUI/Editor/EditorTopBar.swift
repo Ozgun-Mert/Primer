@@ -1,19 +1,25 @@
 import SwiftUI
 
 /// Close, Undo, Redo and Save. With large text, the buttons stand one below the other, so
-/// every name stays visible.
+/// every name stays visible. For one of many photos, Done takes the place of Close and Save,
+/// and inside Apple's Photos app, Photos shows its own.
 struct EditorTopBar: View {
     let model: EditorModel
+    let place: EditorPlace
     let close: () -> Void
 
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         layout {
-            closeButton
+            if place == .app { closeButton }
             undoButton
             redoButton
-            saveButton
+            switch place {
+            case .app: saveButton
+            case .batch: doneButton
+            case .photos: EmptyView()
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .buttonStyle(BarButtonStyle())
@@ -57,6 +63,15 @@ struct EditorTopBar: View {
             }
         }
         .disabled(!model.history.canRedo)
+    }
+
+    private var doneButton: some View {
+        Button(action: close) {
+            Text("Done", bundle: .module)
+                .frame(minHeight: 44)
+                .foregroundStyle(.background)
+        }
+        .buttonStyle(.borderedProminent)
     }
 
     private var saveButton: some View {

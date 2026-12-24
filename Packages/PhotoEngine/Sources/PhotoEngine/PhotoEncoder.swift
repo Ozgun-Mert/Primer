@@ -32,15 +32,16 @@ enum PhotoEncoder {
         }
     }
 
-    /// Writes the picture like the original, with its gain map changed the same way.
-    static func file(from picture: CGImage, like photo: PhotoFile, geometry: Geometry) throws
-        -> Data
-    {
+    /// Writes the picture like the original, in the given format, with its gain map changed
+    /// the same way.
+    static func file(
+        from picture: CGImage, like photo: PhotoFile, geometry: Geometry, format: PhotoFormat
+    ) throws -> Data {
         guard let source = CGImageSourceCreateWithData(photo.originalData as CFData, nil) else {
             throw UnreadablePhoto()
         }
         let file = NSMutableData()
-        let typeName = photo.format.typeIdentifier as CFString
+        let typeName = format.typeIdentifier as CFString
         let destination = CGImageDestinationCreateWithData(file as CFMutableData, typeName, 1, nil)
         guard let destination else { throw SavingFailed() }
 

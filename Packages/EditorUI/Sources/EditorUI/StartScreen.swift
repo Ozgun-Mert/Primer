@@ -12,6 +12,7 @@ public struct StartScreen: View {
     @State private var editToDelete: RecentEdit?
     @State private var isOpening = false
     @State private var couldNotOpen = false
+    @State private var batch: BatchModel?
 
     private let store = RecentEditsStore.onThisDevice()
 
@@ -26,6 +27,9 @@ public struct StartScreen: View {
             ScrollView {
                 VStack(spacing: 24) {
                     choosePhotoButton
+                    ManyPhotosButton { loads in
+                        batch = BatchModel(loads: loads, store: store)
+                    }
                     status
                     if !recentEdits.isEmpty {
                         recentEditsList
@@ -39,6 +43,11 @@ public struct StartScreen: View {
             .navigationDestination(isPresented: isEditing) {
                 if let editor {
                     EditorScreen(model: editor) { self.editor = nil }
+                }
+            }
+            .navigationDestination(isPresented: isEditingMany) {
+                if let batch {
+                    BatchScreen(model: batch) { self.batch = nil }
                 }
             }
         }
@@ -127,6 +136,14 @@ public struct StartScreen: View {
         }
     }
 
+    private var isEditingMany: Binding<Bool> {
+        Binding {
+            batch != nil
+        } set: { isShown in
+            if !isShown { batch = nil }
+        }
+    }
+
     private var isAskingToDelete: Binding<Bool> {
         Binding {
             editToDelete != nil
@@ -143,6 +160,9 @@ public struct StartScreen: View {
         #if DEBUG
             if let data = TestLaunch.pictureToOpen() {
                 openNewEdit(of: data)
+            }
+            if let loads = TestLaunch.batchToOpen() {
+                batch = BatchModel(loads: loads, store: store, save: { _ in })
             }
         #endif
     }

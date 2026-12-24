@@ -1,6 +1,17 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld photos" : {
+      "comment" : "How many photos are edited at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld photos"
+          }
+        }
+      }
+    },
     "10 × 15 cm" : {
       "comment" : "A photo print size",
       "localizations" : {
@@ -41,6 +52,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A4"
+          }
+        }
+      }
+    },
+    "Adjusted" : {
+      "comment" : "Marks a photo of many that was adjusted on its own",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjusted"
           }
         }
       }
@@ -459,6 +481,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drawing the photo"
+          }
+        }
+      }
+    },
+    "Edit many photos" : {
+      "comment" : "The first screen button for up to 50 photos at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit many photos"
+          }
+        }
+      }
+    },
+    "Edit the first photo" : {
+      "comment" : "Opens the editor for the changes that go to all photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the first photo"
+          }
+        }
+      }
+    },
+    "Edit the first photo, and Primer uses the same changes on all of them. Tap a photo to adjust it on its own." : {
+      "comment" : "Explains editing many photos at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the first photo, and Primer uses the same changes on all of them. Tap a photo to adjust it on its own."
           }
         }
       }
@@ -925,6 +980,39 @@
         }
       }
     },
+    "Photo %lld" : {
+      "comment" : "One of the photos edited at once, by its place",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %lld"
+          }
+        }
+      }
+    },
+    "Photo %lld couldn't be saved. Try it again on its own." : {
+      "comment" : "Names a photo that failed while saving many",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %lld couldn't be saved. Try it again on its own."
+          }
+        }
+      }
+    },
+    "Photos saved: %lld" : {
+      "comment" : "How many of the photos edited at once were saved",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos saved: %lld"
+          }
+        }
+      }
+    },
     "Pink" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -1119,6 +1207,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save"
+          }
+        }
+      }
+    },
+    "Save all %lld" : {
+      "comment" : "Saves every one of the photos edited at once",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save all %lld"
+          }
+        }
+      }
+    },
+    "Saved %lld of %lld" : {
+      "comment" : "How far saving many photos has got",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved %lld of %lld"
           }
         }
       }

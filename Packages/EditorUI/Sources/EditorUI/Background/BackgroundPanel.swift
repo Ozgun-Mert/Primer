@@ -25,7 +25,11 @@ struct BackgroundPanel: View {
                     choiceButton("Colour", isChosen: isColour) {
                         if !isColour { model.chooseBackground(.colour(.white)) }
                     }
-                    BackgroundPhotoButton(model: model, isChosen: isPhoto)
+                    // Another photo is kept next to a recent edit, which a batch or Apple's
+                    // Photos app doesn't have.
+                    if model.recentEdit != nil {
+                        BackgroundPhotoButton(model: model, isChosen: isPhoto)
+                    }
                 }
                 details
             }
