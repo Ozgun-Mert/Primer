@@ -48,6 +48,8 @@ struct RemoveCanvas: View {
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Your photo", bundle: .module))
+                // VoiceOver passes the finger straight through, so its users can draw too.
+                .accessibilityAddTraits(.allowsDirectInteraction)
                 .accessibilityHint(
                     Text("Draw around what should disappear, or brush over it.", bundle: .module))
             } else {
