@@ -13,6 +13,9 @@
         /// it, because Vision doesn't find faces in the simulator.
         static let openTestFace = "-openTestFace"
 
+        /// Opens three photos at once, the last of which can't be opened, and saves nowhere.
+        static let openTestBatch = "-openTestBatch"
+
         /// Deletes every recent edit before the first screen appears.
         static let withoutRecentEdits = "-withoutRecentEdits"
 
@@ -22,6 +25,16 @@
             for edit in store.all() {
                 try? store.delete(edit)
             }
+        }
+
+        /// The photos for many at once, if the UI test asked for them.
+        static func batchToOpen() -> [@Sendable () async throws -> Data]? {
+            guard ProcessInfo.processInfo.arguments.contains(openTestBatch) else { return nil }
+            return [
+                { TestPicture.jpeg() ?? Data() },
+                { TestPicture.faceJPEG() ?? Data() },
+                { Data("not a photo".utf8) },
+            ]
         }
 
         /// The computer-made photo, if the UI test asked to open it.
