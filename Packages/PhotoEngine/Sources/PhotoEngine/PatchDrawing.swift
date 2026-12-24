@@ -54,9 +54,7 @@ struct PatchDrawing {
     private func pixels(
         of picture: CIImage, in bounds: CGRect, _ colours: CGColorSpace
     ) -> [Float] {
-        context.pixels(
-            of: picture, in: bounds, width: Int(bounds.width.rounded()),
-            height: Int(bounds.height.rounded()), colours)
+        context.pixels(of: picture, in: bounds, colours)
     }
 
     /// A picture made from pixels, from the top row down, placed at `bounds`.
