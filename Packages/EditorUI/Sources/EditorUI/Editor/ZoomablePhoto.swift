@@ -25,20 +25,12 @@ struct ZoomablePhoto: View {
     @State private var space = CGSize.zero
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            photo
-                .scaleEffect(zoom)
-                .offset(offset)
-                // The space takes what the screen offers and never grows with the photo, so the
-                // photo's size, which comes from the space, can't push the space larger.
-                .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                .clipped()
+        ZStack {
+            // The gestures sit on a layer of their own under the photo. On the photo itself,
+            // they would make the photo's outline the whole space, for VoiceOver and the UI
+            // tests, also where the space is much wider or taller than the photo.
+            Color.clear
                 .contentShape(Rectangle())
-                .onGeometryChange(for: CGSize.self) {
-                    $0.size
-                } action: {
-                    space = $0
-                }
                 .onTapGesture { location in
                     if let position = photoPosition(of: location) { tapped(position) }
                 }
@@ -47,6 +39,20 @@ struct ZoomablePhoto: View {
                 .onLongPressGesture(minimumDuration: 0.3, perform: {}) { isPressing in
                     isComparing = isPressing
                 }
+            photo
+                .scaleEffect(zoom)
+                .offset(offset)
+                .allowsHitTesting(false)
+        }
+        // The space takes what the screen offers and never grows with the photo.
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .clipped()
+        .onGeometryChange(for: CGSize.self) {
+            $0.size
+        } action: {
+            space = $0
+        }
+        .overlay(alignment: .topTrailing) {
             if zoom > 1 {
                 fitButton
             }
@@ -80,17 +86,11 @@ struct ZoomablePhoto: View {
         .padding()
     }
 
-    /// The photo at the size it fills in the space. Sizing it exactly, rather than letting it
-    /// fit by itself, makes its outline the photo's own, for VoiceOver and the UI tests, also
-    /// where the space is much taller or wider than the photo.
     @ViewBuilder private var photo: some View {
         if let picture {
-            let fitted = FittedPicture.rect(
-                of: CGSize(width: picture.width, height: picture.height), in: space)
             Image(picture, scale: 1, label: Text(photoName, bundle: .module))
                 .resizable()
                 .scaledToFit()
-                .frame(width: fitted.width, height: fitted.height)
         } else {
             ProgressView()
         }
