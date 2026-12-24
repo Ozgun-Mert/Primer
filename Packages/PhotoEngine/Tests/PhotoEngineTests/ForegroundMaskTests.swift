@@ -75,11 +75,11 @@ struct ForegroundMaskTests {
                 Self.coarseMask(), to: picture, orientation: orientation))
         #expect(fitted.extent == picture.extent)
         let mask = try Self.uprightValues(fitted, orientation: orientation)
-        let (middleX, middleY) = (width / 2, height / 2)
+        let (middleX, middleY) = (Self.width / 2, Self.height / 2)
         #expect(mask[x: middleX, y: middleY] > 0.95)
         #expect(mask[x: 10, y: 10] < 0.05)
         // Along the middle row, the mask passes 0.5 within two pixels of the disc's edge.
-        let crossing = (middleX..<width).first { mask[x: $0, y: middleY] < 0.5 }
+        let crossing = (middleX..<Self.width).first { mask[x: $0, y: middleY] < 0.5 }
         let edge = try #require(crossing)
         #expect(abs(Double(edge - middleX) - Self.radius) <= 2)
     }
