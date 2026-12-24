@@ -107,6 +107,9 @@ jobs:
       # A package gets its first tests with its first logic. Until then it is only built,
       # because "swift test" fails when a package has no tests at all.
       - name: Test the photo engine and the editor logic
+        # Prints where a test process crashed, which otherwise shows only as a signal number.
+        env:
+          SWIFT_BACKTRACE: enable=yes,sanitize=no
         run: |
           for package in PhotoEngine EditorUI; do
             if [ -d "Packages/$package/Tests" ]; then
