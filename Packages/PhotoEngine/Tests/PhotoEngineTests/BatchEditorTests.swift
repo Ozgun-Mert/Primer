@@ -2,8 +2,8 @@ import CoreGraphics
 import EditCore
 import Foundation
 import ImageIO
-import os
 import Testing
+import os
 
 @testable import PhotoEngine
 

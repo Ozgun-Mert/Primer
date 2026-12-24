@@ -74,10 +74,15 @@ public actor Renderer {
         return picture
     }
 
-    /// The finished file at full size, in the original's format and with its photo details.
-    public func finishedFile(of photo: PhotoFile, with recipe: EditRecipe) throws -> Data {
+    /// The finished file at full size, in the original's format or the given one, and with
+    /// its photo details. Apple's Photos app may ask for a format of its own.
+    public func finishedFile(
+        of photo: PhotoFile, with recipe: EditRecipe, format: PhotoFormat? = nil
+    ) throws -> Data {
         // With nothing changed, the original bytes are the best possible copy.
-        guard !recipe.changesNothing else { return photo.originalData }
+        guard !recipe.changesNothing || (format != nil && format != photo.format) else {
+            return photo.originalData
+        }
         let orientation = photo.header.orientation
         let geometry = PhotoEncoder.Geometry(
             storedTurn: TurnDrawing.storedTurn(recipe.turn, orientation: orientation),
@@ -85,7 +90,8 @@ public actor Renderer {
             pixelsPerInch: recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch,
             background: gainMapBackground(for: recipe, of: photo))
         return try PhotoEncoder.file(
-            from: fullSizePicture(of: photo, with: recipe), like: photo, geometry: geometry)
+            from: fullSizePicture(of: photo, with: recipe), like: photo, geometry: geometry,
+            format: format ?? photo.format)
     }
 
     /// The photo drawn at full size and cropped, still turned the way the camera stored it, in

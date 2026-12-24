@@ -32,6 +32,9 @@ targets:
     sources: [App]
     dependencies:
       - package: EditorUI
+      # Apple's Photos app offers an editing extension only on iPhone and iPad.
+      - target: PhotosExtension
+        destinationFilters: [iOS]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.ozgun-mert.primer
@@ -50,6 +53,22 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # The app icon comes with task 11.4.
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
+
+  # Primer under Edit in Apple's Photos app, with the same editor.
+  PhotosExtension:
+    type: app-extension
+    platform: iOS
+    sources: [PhotosExtension]
+    dependencies:
+      - package: EditorUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.ozgun-mert.primer.photos
+        PRODUCT_NAME: PrimerPhotos
+        INFOPLIST_FILE: PhotosExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Primer
+        TARGETED_DEVICE_FAMILY: "1,2"
 
   AppUITests:
     type: bundle.ui-testing
