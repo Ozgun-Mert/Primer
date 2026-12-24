@@ -2,7 +2,7 @@ import CoreGraphics
 import EditCore
 import Foundation
 import ImageIO
-import Synchronization
+import os
 import Testing
 
 @testable import PhotoEngine
@@ -73,7 +73,7 @@ struct BatchEditorTests {
 
 /// Keeps weak references to the renderers a batch made, to see that none stays.
 private final class MadeRenderers: Sendable {
-    private let list = Mutex<[WeakRenderer]>([])
+    private let list = OSAllocatedUnfairLock<[WeakRenderer]>(initialState: [])
 
     func add(_ renderer: Renderer) {
         list.withLock { $0.append(WeakRenderer(renderer: renderer)) }
