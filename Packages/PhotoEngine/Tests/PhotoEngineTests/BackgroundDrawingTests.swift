@@ -115,7 +115,10 @@ struct BackgroundReplacingTests {
             edit, to: picture, mask: BackgroundDrawingTests.mask(), otherPhoto: nil)
         let before = try BackgroundDrawingTests.middleRowColours(of: picture)
         let after = try BackgroundDrawingTests.middleRowColours(of: changed)
-        let blue = [0xA9, 0xCB, 0xE4]
+        // The same colour drawn alone, read the same way.
+        let plain = BackgroundDrawing.plain(
+            BackgroundColour.skyBlue.colour, covering: picture.extent)
+        let blue = try BackgroundDrawingTests.middleRowColours(of: plain)[3]
         for (index, value) in after[3].enumerated() {
             #expect(abs(value - blue[index]) <= 2, "The background is sky blue")
         }

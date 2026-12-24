@@ -86,11 +86,14 @@ enum BackgroundDrawing {
     /// The background alone: where the person stood, the background nearby fills in.
     static func emptied(_ picture: CIImage, mask: CIImage) -> CIImage {
         let side = max(picture.extent.width, picture.extent.height)
-        let background = scaled(mask, by: -exclusion, plus: 1)
+        let background = only(picture, where: scaled(mask, by: -exclusion, plus: 1))
         var filled = picture
-        for share in fillShares.reversed() {
-            filled = blurred(only(picture, where: background), sigma: share * side)
-                .composited(over: filled)
+        for (index, share) in fillShares.enumerated().reversed() {
+            // The largest blur fills every gap it reaches, the smaller ones only where they
+            // gathered enough background, so the nearest background wins.
+            let gain = index == fillShares.count - 1 ? 1_000 : surenessGain
+            let nearby = averaged(background, sigma: share * side)
+            filled = blend(nearby.colour, over: filled, mask: scaled(nearby.share, by: gain))
         }
         return filled.cropped(to: picture.extent)
     }
@@ -98,13 +101,38 @@ enum BackgroundDrawing {
     /// The person from the picture laid over a new background.
     static func person(of picture: CIImage, mask: CIImage, over background: CIImage) -> CIImage {
         let side = max(picture.extent.width, picture.extent.height)
-        let surePerson = scaled(mask, by: exclusion, plus: 1 - exclusion)
-        let nearbyPerson = blurred(only(picture, where: surePerson), sigma: edgeColourShare * side)
-            .composited(over: picture)
+        let surePerson = only(picture, where: scaled(mask, by: exclusion, plus: 1 - exclusion))
+        let nearby = averaged(surePerson, sigma: edgeColourShare * side)
+        let nearbyPerson = blend(
+            nearby.colour, over: picture, mask: scaled(nearby.share, by: surenessGain))
         let span = ownColourTo - ownColourFrom
         let ownColour = scaled(mask, by: 1 / span, plus: -ownColourFrom / span)
         let front = blend(picture, over: nearbyPerson, mask: ownColour)
         return blend(front, over: background, mask: mask).cropped(to: picture.extent)
+    }
+
+    /// A blur counts as sure where at least a quarter of what it gathered was chosen.
+    static let surenessGain = 4.0
+
+    /// The average colour of the chosen pixels near each pixel, from a picture that is
+    /// see-through where nothing was chosen, and the share of chosen pixels it gathered, as a
+    /// grey mask.
+    private static func averaged(_ chosen: CIImage, sigma: Double) -> (
+        colour: CIImage, share: CIImage
+    ) {
+        let gathered = blurred(chosen, sigma: sigma)
+        // Laid over black, the unpremultiplied colours come out as they are, with no gaps.
+        let black = CIImage(color: CIColor.black).cropped(to: chosen.extent)
+        let colour = gathered.applyingFilter("CIUnpremultiply").composited(over: black)
+        let alpha = CIVector(x: 0, y: 0, z: 0, w: 1)
+        let share = gathered.applyingFilter(
+            "CIColorMatrix",
+            parameters: [
+                "inputRVector": alpha, "inputGVector": alpha, "inputBVector": alpha,
+                "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0),
+                "inputBiasVector": CIVector(x: 0, y: 0, z: 0, w: 1),
+            ])
+        return (colour.cropped(to: chosen.extent), share.cropped(to: chosen.extent))
     }
 
     /// The picture blurred, with its edge pixels repeated so the edges don't fade.
@@ -128,7 +156,7 @@ enum BackgroundDrawing {
     }
 
     /// A grey mask changed to `factor × value + offset`, kept between 0 and 1.
-    static func scaled(_ mask: CIImage, by factor: Double, plus offset: Double) -> CIImage {
+    static func scaled(_ mask: CIImage, by factor: Double, plus offset: Double = 0) -> CIImage {
         let row = CIVector(x: factor, y: 0, z: 0, w: 0)
         return mask.applyingFilter(
             "CIColorMatrix",
