@@ -33,10 +33,10 @@ public struct GreyPicture: Equatable, Sendable {
     /// edges only the part of the square inside the picture counts, so the edges don't fade.
     public func boxMean(radius: Int) -> GreyPicture {
         guard radius > 0 else { return self }
-        let across = Self.boxMeans(
-            values, lines: height, length: width, step: 1, lineStep: width, radius: radius)
-        let down = Self.boxMeans(
-            across, lines: width, length: height, step: width, lineStep: 1, radius: radius)
+        let rows = Lines(count: height, length: width, step: 1, lineStep: width)
+        let columns = Lines(count: width, length: height, step: width, lineStep: 1)
+        let across = Self.boxMeans(values, along: rows, radius: radius)
+        let down = Self.boxMeans(across, along: columns, radius: radius)
         return GreyPicture(width: width, height: height, values: down)
     }
 
@@ -66,16 +66,23 @@ public struct GreyPicture: Equatable, Sendable {
         return GreyPicture(width: newWidth, height: newHeight, values: result)
     }
 
-    /// Running averages along lines, which costs the same whatever the radius. A line is a row
-    /// or a column, `step` moves along it and `lineStep` moves to the next line.
-    private static func boxMeans(
-        _ values: [Float], lines: Int, length: Int, step: Int, lineStep: Int, radius: Int
-    ) -> [Float] {
+    /// The rows or the columns of a picture: `step` moves along a line and `lineStep` moves to
+    /// the next line.
+    private struct Lines {
+        let count: Int
+        let length: Int
+        let step: Int
+        let lineStep: Int
+    }
+
+    /// Running averages along lines, which costs the same whatever the radius.
+    private static func boxMeans(_ values: [Float], along lines: Lines, radius: Int) -> [Float] {
+        let (length, step) = (lines.length, lines.step)
         var result = values
         values.withUnsafeBufferPointer { input in
             result.withUnsafeMutableBufferPointer { output in
-                for line in 0..<lines {
-                    let start = line * lineStep
+                for line in 0..<lines.count {
+                    let start = line * lines.lineStep
                     // Double keeps long sums exact enough.
                     var sum = 0.0
                     for index in 0..<min(radius, length) {
