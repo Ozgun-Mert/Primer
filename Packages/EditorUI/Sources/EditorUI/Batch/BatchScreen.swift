@@ -69,29 +69,26 @@ struct BatchScreen: View {
     }
 }
 
-/// The chosen photos as numbered buttons. A photo adjusted on its own says so in words.
+/// The chosen photos as numbered buttons, one under the other, so their words have the whole
+/// width at every text size. A photo adjusted on its own says so in words.
 struct BatchGrid: View {
     let model: BatchModel
 
-    @ScaledMetric(relativeTo: .body) private var narrowest = 110.0
-
     var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: narrowest), spacing: 8)], spacing: 8) {
+        VStack(spacing: 8) {
             ForEach(model.entries) { entry in
                 Button {
                     Task { await model.adjust(entry.number) }
                 } label: {
-                    VStack(spacing: 4) {
+                    HStack {
                         Text("Photo \(entry.number)", bundle: .module)
+                        Spacer(minLength: 8)
                         if entry.adjusted != nil {
                             Text("Adjusted", bundle: .module).font(.caption)
                         }
                     }
-                    // With large text, the words wrap and the button grows instead of
-                    // cutting them off.
-                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, minHeight: 60)
+                    .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)
             }
