@@ -11,7 +11,8 @@ import UIKit
 final class PhotoEditingViewController: UIViewController, @preconcurrency PHContentEditingController
 {
     private var input: PHContentEditingInput?
-    private var editing: PhotosEditing?
+    /// Named apart from UIKit's own `editing`, which every view controller has.
+    private var photoEdit: PhotosEditing?
 
     func canHandle(_ adjustmentData: PHAdjustmentData) -> Bool {
         PhotosAdjustment.canContinue(
@@ -30,7 +31,7 @@ final class PhotoEditingViewController: UIViewController, @preconcurrency PHCont
             canHandle(stored) ? PhotosAdjustment.recipe(from: stored.data) : nil
         }
         guard let editing = PhotosEditing(photo: data, continuing: earlier) else { return }
-        self.editing = editing
+        self.photoEdit = editing
         let screen = UIHostingController(rootView: editing.screen)
         addChild(screen)
         screen.view.frame = view.bounds
@@ -40,7 +41,7 @@ final class PhotoEditingViewController: UIViewController, @preconcurrency PHCont
     }
 
     func finishContentEditing(completionHandler: @escaping (PHContentEditingOutput?) -> Void) {
-        guard let input, let editing else {
+        guard let input, let editing = photoEdit else {
             completionHandler(nil)
             return
         }
@@ -62,10 +63,10 @@ final class PhotoEditingViewController: UIViewController, @preconcurrency PHCont
     }
 
     var shouldShowCancelConfirmation: Bool {
-        editing?.hasChanges ?? false
+        photoEdit?.hasChanges ?? false
     }
 
     func cancelContentEditing() {
-        editing = nil
+        photoEdit = nil
     }
 }
