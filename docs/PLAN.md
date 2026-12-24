@@ -66,7 +66,7 @@ Your photos stay on your phone. The repository may be public, so no photo of a r
 | 3.4 | ID photos: head outline, retouching switched off, exact output size | Every size and head position has an official source in SPEC.md |
 | **You** | Try one person, a group, and someone at the edge | The right people end up in the middle |
 
-Fill background comes in milestone 7. Until then the app does not show that button.
+Fill background came in milestone 7. Until then the app did not show that button.
 
 ## Milestone 4: Auto fix, light and filters
 

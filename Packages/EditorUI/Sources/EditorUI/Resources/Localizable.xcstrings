@@ -56,6 +56,17 @@
         }
       }
     },
+    "Background" : {
+      "comment" : "The tool that blurs or changes what lies behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Background"
+          }
+        }
+      }
+    },
     "Berry" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -89,6 +100,28 @@
         }
       }
     },
+    "Blur" : {
+      "comment" : "Blurs the background behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur"
+          }
+        }
+      }
+    },
+    "Blur strength" : {
+      "comment" : "The slider for how strongly the background is blurred",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blur strength"
+          }
+        }
+      }
+    },
     "Blush" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -96,6 +129,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blush"
+          }
+        }
+      }
+    },
+    "Blush pink" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blush pink"
           }
         }
       }
@@ -151,6 +195,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brown"
+          }
+        }
+      }
+    },
+    "Charcoal" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charcoal"
           }
         }
       }
@@ -272,6 +327,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coral"
+          }
+        }
+      }
+    },
+    "Cream" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cream"
           }
         }
       }
@@ -496,6 +562,17 @@
         }
       }
     },
+    "Fill background" : {
+      "comment" : "The crop button that adds a soft copy of the background beyond the photo edge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill background"
+          }
+        }
+      }
+    },
     "Filters" : {
       "comment" : "The tool button that opens the filters",
       "localizations" : {
@@ -573,6 +650,17 @@
         }
       }
     },
+    "ID photos must keep their background as it is, so it can't change." : {
+      "comment" : "Shown in the background tool for ID photos",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID photos must keep their background as it is, so it can't change."
+          }
+        }
+      }
+    },
     "ID photos must show the face as it is, so makeup and retouching are off." : {
       "comment" : "Face tool",
       "localizations" : {
@@ -591,6 +679,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Light"
+          }
+        }
+      }
+    },
+    "Light grey" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light grey"
           }
         }
       }
@@ -782,6 +881,17 @@
         }
       }
     },
+    "Photo" : {
+      "comment" : "Puts another photo behind the people",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
     "Pink" : {
       "comment" : "Makeup tool",
       "localizations" : {
@@ -822,6 +932,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Primer can't find a face. Use a photo that faces the camera."
+          }
+        }
+      }
+    },
+    "Primer can't find a person or a main object, so the background can't change." : {
+      "comment" : "Shown in the background tool when Vision found nothing in front",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primer can't find a person or a main object, so the background can't change."
           }
         }
       }
@@ -936,6 +1057,17 @@
         }
       }
     },
+    "Sage green" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sage green"
+          }
+        }
+      }
+    },
     "Save" : {
       "comment" : "The editor button that saves the photo to Photos",
       "localizations" : {
@@ -1031,6 +1163,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skin"
+          }
+        }
+      }
+    },
+    "Sky blue" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sky blue"
           }
         }
       }
@@ -1255,6 +1398,17 @@
         }
       }
     },
+    "This person is close to the edge. Fill background puts them in the middle." : {
+      "comment" : "Shown above the crop shapes when the person stands at the edge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This person is close to the edge. Fill background puts them in the middle."
+          }
+        }
+      }
+    },
     "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos." : {
       "comment" : "Shown when a chosen photo can't be opened",
       "localizations" : {
@@ -1262,6 +1416,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This photo can't be opened. Primer opens HEIC, JPEG and PNG photos."
+          }
+        }
+      }
+    },
+    "This photo couldn't be opened. Choose a HEIC, JPEG or PNG photo." : {
+      "comment" : "Shown when the photo chosen as background could not be opened",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo couldn't be opened. Choose a HEIC, JPEG or PNG photo."
           }
         }
       }
@@ -1394,6 +1559,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Warmth"
+          }
+        }
+      }
+    },
+    "White" : {
+      "comment" : "A background colour",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
           }
         }
       }

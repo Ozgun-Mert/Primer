@@ -3,7 +3,8 @@ import Foundation
 /// Keeps recent edits in a folder on the device: for each, the original photo and its recipe.
 ///
 /// The folder is the app's private one, so originals and recipes never leave the device.
-/// Each edit has a folder of its own with two files, `original` and `edit.json`.
+/// Each edit has a folder of its own with two files, `original` and `edit.json`, and one file
+/// for each photo that was used as a background.
 public struct RecentEditsStore: Sendable {
     /// The folder that holds one folder per edit.
     public let folder: URL
@@ -47,6 +48,18 @@ public struct RecentEditsStore: Sendable {
         try Data(contentsOf: originalFile(of: edit))
     }
 
+    /// Keeps a copy of a photo for the edit's background, and gives the name it is kept under.
+    public func addBackground(_ photo: Data, to edit: RecentEdit) throws -> UUID {
+        let name = UUID()
+        try photo.write(to: backgroundFile(name, of: edit), options: .atomic)
+        return name
+    }
+
+    /// A photo that the edit uses as its background.
+    public func background(_ name: UUID, of edit: RecentEdit) throws -> Data {
+        try Data(contentsOf: backgroundFile(name, of: edit))
+    }
+
     /// Deletes the edit and its copy of the original. The photo in Photos is not touched.
     public func delete(_ edit: RecentEdit) throws {
         try FileManager.default.removeItem(at: place(of: edit))
@@ -58,6 +71,10 @@ public struct RecentEditsStore: Sendable {
 
     private func originalFile(of edit: RecentEdit) -> URL {
         place(of: edit).appendingPathComponent("original." + edit.format.fileExtension)
+    }
+
+    private func backgroundFile(_ name: UUID, of edit: RecentEdit) -> URL {
+        place(of: edit).appendingPathComponent("background-" + name.uuidString)
     }
 
     private func recipeFile(of edit: RecentEdit) -> URL {

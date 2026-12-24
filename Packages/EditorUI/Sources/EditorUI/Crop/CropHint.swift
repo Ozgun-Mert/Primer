@@ -7,9 +7,34 @@ struct CropHint: View {
     let model: EditorModel
 
     var body: some View {
+        VStack(spacing: 8) {
+            hint
+            if model.canFillBackground {
+                Button {
+                    model.fillBackground()
+                } label: {
+                    Label {
+                        Text("Fill background", bundle: .module)
+                    } icon: {
+                        Image(systemName: "rectangle.righthalf.inset.filled")
+                    }
+                    .frame(minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+    }
+
+    private var hint: some View {
         Group {
             if case .idPhoto = model.cropChoice {
                 warning(idPhotoText)
+            } else if model.canFillBackground {
+                Text(
+                    "This person is close to the edge. Fill background puts them in the middle.",
+                    bundle: .module
+                )
+                .foregroundStyle(.primary)
             } else if isBlurryPrint {
                 warning("This print would look blurry. Choose a smaller size.")
             } else {

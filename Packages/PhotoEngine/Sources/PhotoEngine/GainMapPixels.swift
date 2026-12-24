@@ -39,10 +39,7 @@ struct GainMapPixels {
     /// The bytes for one pixel of a Core Video pixel format, or nil for one Primer can't cut.
     static func bytesPerPixel(of format: UInt32) -> Int? {
         // The formats are four letters, such as L008 for one 8-bit channel.
-        let letters = (0..<4).map { index in
-            Character(UnicodeScalar(UInt8((format >> (24 - index * 8)) & 0xFF)))
-        }
-        switch String(letters) {
+        switch String(fourLetters: format) {
         case "L008": return 1
         case "L016", "L00h", "2C08": return 2
         case "24RG": return 3
@@ -52,22 +49,39 @@ struct GainMapPixels {
         }
     }
 
-    /// The pixels inside the rectangle, or nil if it reaches past the edges.
+    /// The pixels inside the rectangle. Where it reaches past an edge, as with Fill
+    /// background, the gain map is mirrored at that edge, like the photo. Nil for a rectangle
+    /// that reaches further than the gain map's own size past an edge.
     func cut(to rect: PixelRect) -> GainMapPixels? {
-        guard rect.width > 0, rect.height > 0, rect.x >= 0, rect.y >= 0,
-            rect.x + rect.width <= width, rect.y + rect.height <= height
+        guard rect.width > 0, rect.height > 0, rect.x >= -width, rect.y >= -height,
+            rect.x + rect.width <= 2 * width, rect.y + rect.height <= 2 * height
         else { return nil }
-        let used = rect.width * bytesPerPixel
         let rowLength = Self.rowLength(width: rect.width, bytesPerPixel: bytesPerPixel)
         var cut = Data(capacity: rowLength * rect.height)
+        let inside = rect.x >= 0 && rect.x + rect.width <= width
         for row in rect.y..<(rect.y + rect.height) {
-            let start = row * bytesPerRow + rect.x * bytesPerPixel
-            cut.append(bytes.subdata(in: start..<(start + used)))
-            cut.append(Data(count: rowLength - used))
+            let rowStart = Self.mirrored(row, within: height) * bytesPerRow
+            if inside {
+                let start = rowStart + rect.x * bytesPerPixel
+                cut.append(bytes.subdata(in: start..<(start + rect.width * bytesPerPixel)))
+            } else {
+                for column in rect.x..<(rect.x + rect.width) {
+                    let start = rowStart + Self.mirrored(column, within: width) * bytesPerPixel
+                    cut.append(bytes.subdata(in: start..<(start + bytesPerPixel)))
+                }
+            }
+            cut.append(Data(count: rowLength - rect.width * bytesPerPixel))
         }
         return GainMapPixels(
             bytes: cut, width: rect.width, height: rect.height, bytesPerRow: rowLength,
             bytesPerPixel: bytesPerPixel)
+    }
+
+    /// A row or column number mirrored at the edges of `count` rows or columns.
+    private static func mirrored(_ index: Int, within count: Int) -> Int {
+        if index < 0 { return min(-index - 1, count - 1) }
+        if index >= count { return max(2 * count - index - 1, 0) }
+        return index
     }
 
     /// The same picture at another size. Each new pixel copies its nearest old pixel, which

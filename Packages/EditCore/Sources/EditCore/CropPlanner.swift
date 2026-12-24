@@ -52,7 +52,12 @@ public struct CropPlanner: Sendable {
         crop.maxY = crop.minY + height
         crop = keepingFacesWhole(people.faces, in: crop, shape: shape, largestWidth: largest)
         let rect = shape.rect(width: crop.width, middleX: crop.middleX, top: crop.minY, on: photo)
-        return CropPlan(rect: rect, fillBackgroundSide: fillSide)
+        // With Fill background, the crop keeps the people in the middle and reaches past the
+        // edge, where a soft copy of the background fills in.
+        let filled = fillSide.map { _ in
+            shape.filledRect(width: crop.width, middleX: middle.x, top: crop.minY, on: photo)
+        }
+        return CropPlan(rect: rect, fillBackgroundSide: fillSide, filledRect: filled)
     }
 
     /// Step 3: the width of the biggest crop of this shape that fits into the photo.

@@ -23,9 +23,12 @@ enum PhotoEncoder {
         /// Set for ID photos, so that they print at their exact size.
         var pixelsPerInch: Double?
 
-        /// True when the gain map must be turned, cut or resized.
-        var movesPixels: Bool {
-            storedTurn != 0 || storedArea != nil
+        /// Set when the background changed, so the gain map's background changes too.
+        var background: GainMapBackground?
+
+        /// True when the gain map must be changed, turned, cut or resized.
+        var changesGainMap: Bool {
+            storedTurn != 0 || storedArea != nil || background != nil
         }
     }
 
@@ -55,10 +58,11 @@ enum PhotoEncoder {
             else { continue }
             let area = geometry.storedArea ?? Area(x: 0, y: 0, width: 1, height: 1)
             let fitting =
-                geometry.movesPixels
+                geometry.changesGainMap
                 ? GainMapCrop.fitted(
                     gainMap, turn: geometry.storedTurn, area: area,
-                    scale: scale(of: picture, from: area, of: source))
+                    scale: scale(of: picture, from: area, of: source),
+                    background: geometry.background)
                 : gainMap
             if let fitting {
                 CGImageDestinationAddAuxiliaryDataInfo(destination, type, fitting)

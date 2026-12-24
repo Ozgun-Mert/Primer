@@ -14,6 +14,10 @@ struct CropSession {
 
     /// What went wrong with the last ID photo, if anything.
     var idPhotoProblem: IDPhotoProblem?
+
+    /// The crop that Fill background would give, reaching past the photo's edge, when the
+    /// person stands too close to the edge to be put in the middle without it.
+    var filledArea: Area?
 }
 
 /// Why an ID photo can't be made as the document asks.

@@ -10,14 +10,24 @@ import ImageIO
 /// than any photo, so nothing is rounded away between steps. The preview may be small. The saved
 /// photo is always drawn from the full-size original.
 public actor Renderer {
-    private let context: CIContext
+    let context: CIContext
+
+    /// Finds the people or the main object, for the background tools.
+    let foregroundFinder: ForegroundFinder
+
+    /// The foreground masks of the open photo, worked out once.
+    var foregroundMasks = ForegroundMasks()
+
+    /// The photos that edits use as their backgrounds, by the names the recipes give them.
+    var backgroundPhotos: [UUID: Data] = [:]
 
     /// The last small upright copy, so that moving a slider doesn't decode the file again
     /// for every new position.
     private var lastPreviewPicture: PreviewPictureCopy?
 
-    /// Creates a renderer with its own drawing context.
-    public init() {
+    /// Creates a renderer with its own drawing context. Tests may pass a made-up foreground.
+    public init(foregroundFinder: ForegroundFinder = .vision) {
+        self.foregroundFinder = foregroundFinder
         var options: [CIContextOption: Any] = [.workingFormat: CIFormat.RGBAh]
         if let wideColours = CGColorSpace(name: CGColorSpace.extendedLinearDisplayP3) {
             options[.workingColorSpace] = wideColours
@@ -34,7 +44,8 @@ public actor Renderer {
         let kept = recipe.crop.area?.pixels(on: size)
         let keptRect = kept.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) }
         guard !recipe.changesNothing || keptRect != nil else { return whole }
-        let picture = edited(CIImage(cgImage: whole), with: recipe, orientation: .up)
+        let picture = edited(
+            CIImage(cgImage: whole), with: recipe, orientation: .up, photo: photo.originalData)
         // Core Image counts from the bottom left, the crop from the top left.
         let part = keptRect.map {
             CGRect(
@@ -67,7 +78,8 @@ public actor Renderer {
         let geometry = PhotoEncoder.Geometry(
             storedTurn: TurnDrawing.storedTurn(recipe.turn, orientation: orientation),
             storedArea: recipe.crop.area.map { StoredArea.of($0, orientation: orientation) },
-            pixelsPerInch: recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch)
+            pixelsPerInch: recipe.exactSize == nil ? nil : IDDocument.pixelsPerInch,
+            background: gainMapBackground(for: recipe, of: photo))
         return try PhotoEncoder.file(
             from: fullSizePicture(of: photo, with: recipe), like: photo, geometry: geometry)
     }
@@ -80,7 +92,9 @@ public actor Renderer {
         guard let original = CIImage(data: photo.originalData, options: options) else {
             throw UnreadablePhoto()
         }
-        var picture = edited(original, with: recipe, orientation: photo.header.orientation)
+        var picture = edited(
+            original, with: recipe, orientation: photo.header.orientation,
+            photo: photo.originalData)
         var drawnPart = kept(of: original.extent, by: recipe, photo: photo)
         if let size = storedExactSize(of: recipe, photo: photo) {
             picture = resized(picture.cropped(to: drawnPart), to: size)
@@ -135,7 +149,8 @@ public actor Renderer {
     /// after, when the picture is drawn. `orientation` says how this picture's pixels are turned
     /// from the upright photo that the recipe measures on.
     private func edited(
-        _ picture: CIImage, with recipe: EditRecipe, orientation: CGImagePropertyOrientation
+        _ picture: CIImage, with recipe: EditRecipe, orientation: CGImagePropertyOrientation,
+        photo: Data
     ) -> CIImage {
         var picture = picture
         if recipe.retouch.isVisible && recipe.allowsRetouching {
@@ -148,12 +163,23 @@ public actor Renderer {
                 recipe.makeup, to: picture, upright: uprightSize(of: picture, orientation),
                 orientation: orientation)
         }
+        if recipe.background.isVisible && recipe.allowsRetouching,
+            let mask = foregroundMask(of: photo, for: picture, orientation: orientation)
+        {
+            picture = BackgroundDrawing.applying(
+                recipe.background, to: picture, mask: mask,
+                otherPhoto: otherPhoto(for: recipe.background, covering: picture, orientation))
+        }
         picture = LightDrawing.applying(recipe.combinedLight, to: picture)
         if let filter = recipe.filter {
             picture = LightDrawing.applying(filter, to: picture)
         }
         let turn = TurnDrawing.storedTurn(recipe.turn, orientation: orientation)
-        return TurnDrawing.turning(picture, by: turn)
+        let turned = TurnDrawing.turning(picture, by: turn)
+        guard recipe.crop.fillsBackground else { return turned }
+        // The mask is fitted to the picture before it turns, then turns with it.
+        let mask = foregroundMask(of: photo, for: picture, orientation: orientation)
+        return BackgroundFill.extended(turned, mask: mask.map { TurnDrawing.turning($0, by: turn) })
     }
 
     /// The size of the upright photo, for a picture whose pixels are turned by `orientation`.

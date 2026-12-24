@@ -59,11 +59,14 @@ final class EditorModel {
     /// What the makeup tool shows: the chosen face and part.
     var makeupSession = MakeupSession()
 
-    @ObservationIgnored let renderer = Renderer()
+    /// What the background tool knows.
+    var backgroundSession = BackgroundSession()
+
+    @ObservationIgnored let renderer: Renderer
 
     /// Where the edit is kept for later, or nil if it couldn't be kept.
-    @ObservationIgnored private var recentEdit: RecentEdit?
-    @ObservationIgnored private let recentEdits: RecentEditsStore
+    @ObservationIgnored private(set) var recentEdit: RecentEdit?
+    @ObservationIgnored let recentEdits: RecentEditsStore
 
     /// Opens a photo as a new edit, or continues a recent one with its recipe.
     init(photo: PhotoFile, recentEdit: RecentEdit?, recentEdits: RecentEditsStore) {
@@ -71,6 +74,11 @@ final class EditorModel {
         self.recentEdit = recentEdit
         self.recentEdits = recentEdits
         history = EditHistory(startingWith: recentEdit?.recipe ?? EditRecipe())
+        #if DEBUG
+            renderer = Renderer(foregroundFinder: TestLaunch.foregroundFinder() ?? .vision)
+        #else
+            renderer = Renderer()
+        #endif
     }
 
     /// What the screen shows right now: the edit, or the original while comparing.
@@ -82,9 +90,17 @@ final class EditorModel {
     func drawPreviews() async {
         // Looking for faces early lets a tap on the lips open lipstick at once.
         startLookingForPeople()
+        await loadBackgroundPhoto()
         let side = Self.previewSide
         preview = await renderer.preview(of: photo, with: history.current, longestSide: side)
         originalPreview = await renderer.preview(of: photo, with: EditRecipe(), longestSide: side)
+    }
+
+    /// The point of the whole upright photo under a point of the shown edit, which may be
+    /// cropped. Faces and the background are found on the whole photo.
+    func photoPosition(ofShown position: Position) -> Position {
+        guard !isComparing, let area = history.current.crop.area else { return position }
+        return Position(x: area.x + position.x * area.width, y: area.y + position.y * area.height)
     }
 
     /// The upright photo's size in pixels, which the crop is measured on.
@@ -167,6 +183,7 @@ enum EditorTool {
     case light
     case filters
     case face
+    case background
 }
 
 /// How far saving has got.

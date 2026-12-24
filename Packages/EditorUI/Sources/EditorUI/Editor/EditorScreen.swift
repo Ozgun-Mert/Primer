@@ -29,7 +29,7 @@ struct EditorScreen: View {
                     picture: model.shownPicture, isComparing: $model.isComparing,
                     isDrawing: model.isDrawingPreview
                 ) { position in
-                    Task { await model.tapped(at: position) }
+                    Task { await model.tapped(at: model.photoPosition(ofShown: position)) }
                 }
                 if model.openTool == .light {
                     LightPanel(model: model)
@@ -41,6 +41,10 @@ struct EditorScreen: View {
                 }
                 if model.openTool == .face {
                     MakeupPanel(model: model)
+                        .padding(.top, 8)
+                }
+                if model.openTool == .background {
+                    BackgroundPanel(model: model)
                         .padding(.top, 8)
                 }
             }

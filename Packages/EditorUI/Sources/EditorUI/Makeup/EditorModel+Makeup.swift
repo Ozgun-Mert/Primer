@@ -17,14 +17,18 @@ extension EditorModel {
         makeupSession.face = faces.max { $0.box.width < $1.box.width }
     }
 
-    /// Opens the tools for the part of the face under a tap on the photo, if it hit a face.
+    /// Opens the tools for the part of the face under a tap on the photo, if it hit a face, or
+    /// the background tool if it hit the background.
     func tapped(at position: Position) async {
         let faces = await findings.faces
         if openTool == .face && makeupSession.section == .spots {
             removeSpot(at: position, faces: faces)
             return
         }
-        guard let tap = MakeupTap.at(position, faces: faces, photo: photoSize) else { return }
+        guard let tap = MakeupTap.at(position, faces: faces, photo: photoSize) else {
+            if await isBackground(at: position) { await openBackground() }
+            return
+        }
         makeupSession.face = tap.face
         makeupSession.faceCount = faces.count
         makeupSession.foundNoFace = false
