@@ -29,7 +29,8 @@ func removalLeavesPixelsOutsideTheGapUnchanged(orientation: CGImagePropertyOrien
             StoredPoint.of($0, upright: upright, orientation: orientation)
         },
         radius: uprightGap.radius)
-    let width = orientation.isSideways ? 240 : 320
+    // The test picture's stored pixels are 320 wide, however the photo is turned.
+    let width = 320
     var changed = 0
     for pixel in 0..<(plain.count / 4)
     where plain[pixel * 4..<pixel * 4 + 3] != removed[pixel * 4..<pixel * 4 + 3] {
