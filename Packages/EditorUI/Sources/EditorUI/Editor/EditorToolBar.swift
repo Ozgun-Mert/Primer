@@ -1,33 +1,44 @@
 import SwiftUI
 
 /// The tools below the photo, or beside it on wide screens. Each one is a button with its word
-/// under its icon, so they fit side by side on a phone, and the one that is on shows a tick,
-/// so colour is not the only sign. With large text, the row scrolls.
+/// under its icon, and the one that is on shows a tick, so colour is not the only sign. Below
+/// the photo they stand in one row where they fit, and in two rows on a narrow phone, so every
+/// tool is in sight. With large text, the row scrolls, because two rows of large words would
+/// hide the photo.
 struct EditorToolBar: View {
     let model: EditorModel
 
     /// Beside the photo, the tools wrap onto more lines, so all of them show at once.
     let isWide: Bool
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
-        if isWide {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
-                tools
-            }
-            .padding()
-            .buttonStyle(.bordered)
-        } else {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
+        Group {
+            if isWide {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 8)], spacing: 8) {
                     tools
                 }
                 .padding()
+            } else if textSize.isAccessibilitySize {
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) { tools }.padding()
+                }
+                .scrollIndicators(.hidden)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { tools }.padding()
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 8) {
+                        tools
+                    }
+                    .padding()
+                }
             }
-            .scrollIndicators(.hidden)
-            .buttonStyle(.bordered)
         }
+        .buttonStyle(.bordered)
     }
 
+    /// Every tool, in the order of the spec.
     @ViewBuilder private var tools: some View {
         toolToggle("Auto", icon: "wand.and.stars", isOn: model.isAutoOn) {
             Task { await model.toggleAuto() }

@@ -6,7 +6,24 @@ extension XCTestCase {
     @MainActor
     func toggle(_ name: String, in app: XCUIApplication) -> XCUIElement {
         let button = app.buttons[name]
-        return button.exists ? button : app.switches[name]
+        let tool = button.exists ? button : app.switches[name]
+        scrollIntoSight(tool, in: app)
+        return tool
+    }
+
+    /// With large text the tools stand in one row that scrolls, so a person swipes the row
+    /// until the tool shows. This does the same.
+    @MainActor
+    func scrollIntoSight(_ tool: XCUIElement, in app: XCUIApplication) {
+        let row = app.scrollViews.containing(NSPredicate(format: "label == %@", tool.label))
+            .firstMatch
+        for _ in 0..<4 where tool.exists && !tool.isHittable && row.exists {
+            if tool.frame.minX > app.frame.midX {
+                row.swipeLeft()
+            } else {
+                row.swipeRight()
+            }
+        }
     }
 
     /// Waits until the photo shows the newest change, so the accessibility audit sees a screen
