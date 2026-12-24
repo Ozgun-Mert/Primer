@@ -29,7 +29,7 @@ struct EditorScreen: View {
                     picture: model.shownPicture, isComparing: $model.isComparing,
                     isDrawing: model.isDrawingPreview
                 ) { position in
-                    Task { await model.tapped(at: position) }
+                    Task { await model.tapped(at: model.photoPosition(ofShown: position)) }
                 }
                 if model.openTool == .light {
                     LightPanel(model: model)

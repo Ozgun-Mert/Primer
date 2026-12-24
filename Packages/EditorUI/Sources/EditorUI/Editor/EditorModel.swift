@@ -96,6 +96,13 @@ final class EditorModel {
         originalPreview = await renderer.preview(of: photo, with: EditRecipe(), longestSide: side)
     }
 
+    /// The point of the whole upright photo under a point of the shown edit, which may be
+    /// cropped. Faces and the background are found on the whole photo.
+    func photoPosition(ofShown position: Position) -> Position {
+        guard !isComparing, let area = history.current.crop.area else { return position }
+        return Position(x: area.x + position.x * area.width, y: area.y + position.y * area.height)
+    }
+
     /// The upright photo's size in pixels, which the crop is measured on.
     var photoSize: PixelSize {
         PixelSize(width: photo.header.uprightWidth, height: photo.header.uprightHeight)
