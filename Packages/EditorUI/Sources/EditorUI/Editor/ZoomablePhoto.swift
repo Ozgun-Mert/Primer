@@ -78,11 +78,16 @@ struct ZoomablePhoto: View {
         .padding()
     }
 
+    /// The photo at the size it fills in the space. Sizing it exactly, rather than letting it
+    /// fit by itself, makes its outline the photo's own, for VoiceOver and the UI tests, also
+    /// where the space is much taller or wider than the photo.
     @ViewBuilder private var photo: some View {
         if let picture {
+            let fitted = FittedPicture.rect(
+                of: CGSize(width: picture.width, height: picture.height), in: space)
             Image(picture, scale: 1, label: Text(photoName, bundle: .module))
                 .resizable()
-                .scaledToFit()
+                .frame(width: fitted.width, height: fitted.height)
         } else {
             ProgressView()
         }
