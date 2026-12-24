@@ -9,10 +9,18 @@ public struct CropPlan: Equatable, Sendable {
     /// too much of the photo.
     public var fillBackgroundSide: CropSide?
 
-    /// Creates a plan from the rectangle to keep and the side that needs more background.
-    public init(rect: PixelRect, fillBackgroundSide: CropSide? = nil) {
+    /// With Fill background, the crop that puts the people in the middle, reaching past the
+    /// photo's edge on `fillBackgroundSide`. Nil when the people fit without.
+    public var filledRect: PixelRect?
+
+    /// Creates a plan from the rectangle to keep and, if needed, the side that needs more
+    /// background and the crop that reaches past it.
+    public init(
+        rect: PixelRect, fillBackgroundSide: CropSide? = nil, filledRect: PixelRect? = nil
+    ) {
         self.rect = rect
         self.fillBackgroundSide = fillBackgroundSide
+        self.filledRect = filledRect
     }
 }
 

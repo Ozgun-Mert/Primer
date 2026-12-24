@@ -175,7 +175,11 @@ public actor Renderer {
             picture = LightDrawing.applying(filter, to: picture)
         }
         let turn = TurnDrawing.storedTurn(recipe.turn, orientation: orientation)
-        return TurnDrawing.turning(picture, by: turn)
+        let turned = TurnDrawing.turning(picture, by: turn)
+        guard recipe.crop.fillsBackground else { return turned }
+        // The mask is fitted to the picture before it turns, then turns with it.
+        let mask = foregroundMask(of: photo, for: picture, orientation: orientation)
+        return BackgroundFill.extended(turned, mask: mask.map { TurnDrawing.turning($0, by: turn) })
     }
 
     /// The size of the upright photo, for a picture whose pixels are turned by `orientation`.

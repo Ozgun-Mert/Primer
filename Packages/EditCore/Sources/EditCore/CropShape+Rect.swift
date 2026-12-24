@@ -14,4 +14,20 @@ extension CropShape {
         let y = min(max(Int(top.rounded()), 0), photo.height - rows)
         return PixelRect(x: x, y: y, width: pixels, height: rows)
     }
+
+    /// Like `rect(width:middleX:top:on:)`, but the rectangle may reach past the left or right
+    /// edge of the photo, where Fill background adds a soft copy of the background. It stays
+    /// inside at the top and bottom.
+    public func filledRect(width: Double, middleX: Double, top: Double, on photo: PixelSize)
+        -> PixelRect
+    {
+        var pixels = max(Int(width.rounded()), 1)
+        while pixels > 1 && height(forWidth: pixels) > photo.height {
+            pixels -= 1
+        }
+        let rows = max(min(height(forWidth: pixels), photo.height), 1)
+        let x = Int((middleX - Double(pixels) / 2).rounded())
+        let y = min(max(Int(top.rounded()), 0), photo.height - rows)
+        return PixelRect(x: x, y: y, width: pixels, height: rows)
+    }
 }

@@ -59,6 +59,7 @@ extension EditorModel {
     /// Crops to a shape with the people in the middle. With `tapped`, that person alone.
     func crop(to choice: CropChoice, tapped: Position? = nil) async {
         cropSession.idPhotoProblem = nil
+        cropSession.filledArea = nil
         if case .idPhoto(let document) = choice,
             await cropIDPhoto(document, tapped: tapped)
         {
@@ -72,9 +73,24 @@ extension EditorModel {
         }
         let planner = CropPlanner(photo: photoSize, findings: await findings)
         let plan = planner.plan(for: choice.shape(for: photoSize), tapped: tapped)
+        cropSession.filledArea = plan.filledRect?.area(on: photoSize)
         var recipe = history.current
         recipe.crop = CropEdit(choice: choice, area: plan.rect.area(on: photoSize))
         change(to: recipe)
+    }
+
+    /// Puts the person in the middle and fills the part of the crop beyond the photo's edge
+    /// with a soft copy of the background, as one step for Undo.
+    func fillBackground() {
+        guard let choice = cropChoice, let area = cropSession.filledArea else { return }
+        var recipe = history.current
+        recipe.crop = CropEdit(choice: choice, area: area, fillsBackground: true)
+        change(to: recipe)
+    }
+
+    /// True when Fill background can put the person in the middle of the current crop.
+    var canFillBackground: Bool {
+        cropSession.filledArea != nil && !history.current.crop.fillsBackground
     }
 
     /// Places the head the way the document asks. Returns false without a face, after noting
@@ -107,8 +123,10 @@ extension EditorModel {
 
     /// The crop area after moving the photo inside the frame by fractions of the photo, and
     /// zooming it, where a zoom above 1 makes the frame cover less of the photo.
+    /// Moving the frame keeps it inside the photo, so it ends Fill background.
     func movedCrop(by offset: CGSize, zoom: Double) -> Area? {
         guard let area = history.current.crop.area else { return nil }
+        guard offset != .zero || zoom != 1 else { return area }
         let smallest = Self.smallestCropShare * min(1, area.height / area.width)
         let width = min(max(area.width / zoom, smallest), 1, area.width / area.height)
         let height = width * area.height / area.width

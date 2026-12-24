@@ -562,6 +562,17 @@
         }
       }
     },
+    "Fill background" : {
+      "comment" : "The crop button that adds a soft copy of the background beyond the photo edge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill background"
+          }
+        }
+      }
+    },
     "Filters" : {
       "comment" : "The tool button that opens the filters",
       "localizations" : {
@@ -1383,6 +1394,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This face is turned too far to the side for makeup."
+          }
+        }
+      }
+    },
+    "This person is close to the edge. Fill background puts them in the middle." : {
+      "comment" : "Shown above the crop shapes when the person stands at the edge",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This person is close to the edge. Fill background puts them in the middle."
           }
         }
       }

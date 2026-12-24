@@ -165,7 +165,7 @@ The graphics code in PhotoEngine must give the same results as EditCore, and a t
 - **Colour and Photo:** the person goes over a plain colour or another photo, which fills the picture and is cut to it. The other photo is kept next to the edit, like the original, so the edit can be continued later.
 - **HDR:** the gain map's background changes with the photo's. A blurred background gets its extra brightness blurred too, and a replaced background gets none, so the old background's highlights don't shine through. Gain maps with 16-bit or floating point numbers keep their brightness as it was.
 - Without a person, Vision's mask of the main object is used. ID photos keep their background, like their face.
-- **Fill missing background:** mirror the edge of the photo outwards and blur it more the further out it goes. The original part of the photo is never changed.
+- **Fill missing background:** mirror the edge of the photo outwards and blur it more the further out it goes. The original part of the photo is never changed. The mirrored copy is made of the background alone, with the person taken out as for Blur, because a person at the edge would otherwise appear a second time, mirrored. The HDR gain map is mirrored the same way. Moving the crop frame by hand keeps it inside the photo, so it ends Fill background.
 
 ## 10. Removing objects without AI
 

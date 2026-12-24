@@ -1,4 +1,5 @@
 import EditCore
+import Foundation
 import Testing
 
 // The test cases from docs/ARCHITECTURE.md, section 6. Faces are made up, never real people.
@@ -41,6 +42,34 @@ func personAtTheEdgeStaysWholeAndGetsFillBackground(middleX: Double, side: CropS
 
     #expect(holds(person.box, plan.rect, on: portrait))
     #expect(plan.fillBackgroundSide == side)
+}
+
+@Test(arguments: [(0.06, CropSide.left), (0.94, CropSide.right)])
+func fillBackgroundPutsThePersonAtTheEdgeInTheMiddle(middleX: Double, side: CropSide) throws {
+    let person = face(middleX: middleX, top: 0.3, height: 0.08)
+    let findings = PhotoFindings(faces: [person])
+
+    let plan = CropPlanner(photo: portrait, findings: findings).plan(for: post)
+
+    let filled = try #require(plan.filledRect)
+    let middle = Double(filled.x) + Double(filled.width) / 2
+    #expect(abs(middle - middleX * Double(portrait.width)) <= 1, "The person is in the middle")
+    #expect(filled.width == plan.rect.width && filled.height == plan.rect.height)
+    #expect(filled.y >= 0 && filled.y + filled.height <= portrait.height)
+    let reachesPast = side == .left ? filled.x < 0 : filled.x + filled.width > portrait.width
+    #expect(reachesPast, "The crop reaches past the edge that gets filled")
+}
+
+@Test func personInTheMiddleNeedsNoFill() {
+    let findings = PhotoFindings(faces: [face(middleX: 0.5, top: 0.3, height: 0.12)])
+    #expect(CropPlanner(photo: landscape, findings: findings).plan(for: story).filledRect == nil)
+}
+
+@Test func cropSavedBeforeFillBackgroundDoesNotFill() throws {
+    let saved = #"{"choice":{"original":{}},"area":{"x":0,"y":0,"width":0.5,"height":0.5}}"#
+    let crop = try JSONDecoder().decode(CropEdit.self, from: Data(saved.utf8))
+    #expect(!crop.fillsBackground)
+    #expect(crop.area == Area(x: 0, y: 0, width: 0.5, height: 0.5))
 }
 
 @Test func groupOfThreeIsCentredWithNoFaceCut() {
