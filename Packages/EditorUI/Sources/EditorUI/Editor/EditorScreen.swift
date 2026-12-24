@@ -34,12 +34,19 @@ struct EditorScreen: View {
                     photo
                     Divider()
                     VStack(spacing: 0) {
-                        ScrollView {
-                            panel.padding(.vertical, 8)
+                        // A scroll view only where the panel doesn't fit: its soft fading
+                        // edges lowered the contrast of the words there below what the
+                        // accessibility audit allows.
+                        ViewThatFits(in: .vertical) {
+                            VStack(spacing: 0) {
+                                panel.padding(.vertical, 8)
+                                Spacer(minLength: 0)
+                            }
+                            ScrollView {
+                                panel.padding(.vertical, 8)
+                            }
+                            .scrollEdgeEffectHidden(true, for: .all)
                         }
-                        // The soft fade at the scroll view's edges lowered the contrast of the
-                        // controls there below what the accessibility audit allows.
-                        .scrollEdgeEffectHidden(true, for: .all)
                         EditorToolBar(model: model, isWide: true)
                     }
                     .frame(width: Self.toolsWidth)
