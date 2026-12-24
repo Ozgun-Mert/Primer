@@ -57,6 +57,11 @@ struct EditorScreen: View {
                 }
         }
         .navigationBarBackButtonHidden(true)
+        #if os(iOS)
+            // A double tap on Apple Pencil takes back the last change, next to every finger
+            // gesture, which stays as it is.
+            .onPencilDoubleTap { _ in model.undo() }
+        #endif
         .task { await model.drawPreviews() }
         .sheet(isPresented: isShowingSaved) {
             SavedConfirmation(shareable: savedCopy, done: model.finishSaving)

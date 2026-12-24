@@ -9,6 +9,10 @@ struct RemoveCanvas: View {
     /// Where the finger went so far, in shares of the shown picture.
     @State private var path: [Position] = []
 
+    /// Where a hovering Apple Pencil or the Mac's pointer is, so its outline shows how much a
+    /// line there would remove.
+    @State private var hover: CGPoint?
+
     var body: some View {
         GeometryReader { space in
             if let picture = model.shownPicture {
@@ -20,6 +24,14 @@ struct RemoveCanvas: View {
                         .frame(width: photo.width, height: photo.height)
                         .position(x: photo.midX, y: photo.midY)
                     line(on: photo)
+                    if let hover, path.isEmpty {
+                        let radius = brushRadius(on: photo)
+                        Circle()
+                            .strokeBorder(Color.accentColor, lineWidth: 2)
+                            .frame(width: 2 * radius, height: 2 * radius)
+                            .position(hover)
+                            .allowsHitTesting(false)
+                    }
                     if let finger = path.last {
                         RemoveMagnifier(
                             picture: picture, photo: photo, finger: finger,
@@ -28,6 +40,12 @@ struct RemoveCanvas: View {
                 }
                 .contentShape(Rectangle())
                 .gesture(drawing(on: photo))
+                .onContinuousHover { phase in
+                    switch phase {
+                    case .active(let point): hover = point
+                    case .ended: hover = nil
+                    }
+                }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("Your photo", bundle: .module))
                 .accessibilityHint(
@@ -38,12 +56,17 @@ struct RemoveCanvas: View {
         }
     }
 
-    /// The finger's line, as wide as the part it removes.
-    private func line(on photo: CGRect) -> some View {
+    /// How far the line reaches on the screen, in points.
+    private func brushRadius(on photo: CGRect) -> Double {
         // The shown picture may be cropped, so it shows only part of the photo's width.
         let cropShare = max(model.history.current.crop.area?.width ?? 1, 0.01)
         let pointsPerPixel = photo.width / (cropShare * Double(model.photoSize.width))
-        let radius = model.brushRadius(pointsPerPixel: pointsPerPixel)
+        return model.brushRadius(pointsPerPixel: pointsPerPixel)
+    }
+
+    /// The finger's line, as wide as the part it removes.
+    private func line(on photo: CGRect) -> some View {
+        let radius = brushRadius(on: photo)
         return Path { line in
             let points = path.map {
                 CGPoint(x: photo.minX + $0.x * photo.width, y: photo.minY + $0.y * photo.height)
