@@ -8,16 +8,14 @@ struct FiltersPanel: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 8) {
-                    lookButton(nil)
-                    ForEach(FilterLook.allCases, id: \.self) { look in
-                        lookButton(look)
-                    }
+            // The filters wrap onto more lines, because a row that scrolls sideways leaves a
+            // filter half cut off at the edge, where the accessibility audit can't read it.
+            ChoiceGrid {
+                lookButton(nil)
+                ForEach(FilterLook.allCases, id: \.self) { look in
+                    lookButton(look)
                 }
-                .padding(.horizontal)
             }
-            .scrollIndicators(.hidden)
             if model.shownRecipe.filter != nil {
                 RecipeSlider(model: model, name: "Strength", range: 0...1, value: \.filterStrength)
                     .padding(.horizontal)
@@ -38,7 +36,7 @@ struct FiltersPanel: View {
                 }
                 Text(look?.name ?? "None", bundle: .module)
             }
-            .frame(minWidth: 44, minHeight: 44)
+            .frame(maxWidth: .infinity, minHeight: 44)
         }
         .buttonStyle(.bordered)
         .accessibilityAddTraits(isChosen ? .isSelected : [])

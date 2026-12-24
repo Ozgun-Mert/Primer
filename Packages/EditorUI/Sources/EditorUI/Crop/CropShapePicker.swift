@@ -35,12 +35,10 @@ struct CropShapePicker: View {
         group ?? CropGroup(of: model.cropChoice)
     }
 
+    /// The choices of one line, which wrap onto more lines instead of scrolling sideways, so
+    /// no choice is left half cut off at the edge.
     private func row(@ViewBuilder content: () -> some View) -> some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8, content: content)
-                .padding(.horizontal)
-        }
-        .scrollIndicators(.hidden)
+        ChoiceGrid(content: content)
     }
 
     private func tickButton(

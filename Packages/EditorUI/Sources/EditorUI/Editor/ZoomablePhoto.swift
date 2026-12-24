@@ -25,18 +25,12 @@ struct ZoomablePhoto: View {
     @State private var space = CGSize.zero
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            photo
-                .scaleEffect(zoom)
-                .offset(offset)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
+        ZStack {
+            // The gestures sit on a layer of their own under the photo. On the photo itself,
+            // they would make the photo's outline the whole space, for VoiceOver and the UI
+            // tests, also where the space is much wider or taller than the photo.
+            Color.clear
                 .contentShape(Rectangle())
-                .onGeometryChange(for: CGSize.self) {
-                    $0.size
-                } action: {
-                    space = $0
-                }
                 .onTapGesture { location in
                     if let position = photoPosition(of: location) { tapped(position) }
                 }
@@ -45,6 +39,20 @@ struct ZoomablePhoto: View {
                 .onLongPressGesture(minimumDuration: 0.3, perform: {}) { isPressing in
                     isComparing = isPressing
                 }
+            photo
+                .scaleEffect(zoom)
+                .offset(offset)
+                .allowsHitTesting(false)
+        }
+        // The space takes what the screen offers and never grows with the photo.
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .clipped()
+        .onGeometryChange(for: CGSize.self) {
+            $0.size
+        } action: {
+            space = $0
+        }
+        .overlay(alignment: .topTrailing) {
             if zoom > 1 {
                 fitButton
             }

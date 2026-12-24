@@ -70,6 +70,10 @@ public struct StartScreen: View {
             }
         }
         .task { start() }
+        .modifier(
+            PhotoFileOpening(isEnabled: editor == nil && batch == nil) { data in
+                if let data { openNewEdit(of: data) } else { couldNotOpen = true }
+            })
     }
 
     private var choosePhotoButton: some View {
