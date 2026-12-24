@@ -87,6 +87,10 @@ struct BatchGrid: View {
                             Text("Adjusted", bundle: .module).font(.caption)
                         }
                     }
+                    // With large text, the words wrap and the button grows instead of
+                    // cutting them off.
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, minHeight: 60)
                 }
                 .buttonStyle(.bordered)

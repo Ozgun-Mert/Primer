@@ -54,15 +54,7 @@ struct PatchDrawing {
     private func pixels(
         of picture: CIImage, in bounds: CGRect, _ colours: CGColorSpace
     ) -> [Float] {
-        let width = Int(bounds.width)
-        var pixels = [Float](repeating: 0, count: width * Int(bounds.height) * 4)
-        pixels.withUnsafeMutableBytes { memory in
-            guard let start = memory.baseAddress else { return }
-            context.render(
-                picture, toBitmap: start, rowBytes: width * 16, bounds: bounds, format: .RGBAf,
-                colorSpace: colours)
-        }
-        return pixels
+        context.pixels(of: picture, in: bounds, colours)
     }
 
     /// A picture made from pixels, from the top row down, placed at `bounds`.
