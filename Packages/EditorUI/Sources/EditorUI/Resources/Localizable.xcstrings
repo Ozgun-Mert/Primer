@@ -925,6 +925,17 @@
         }
       }
     },
+    "Open a Photo…" : {
+      "comment" : "The menu item that opens a photo file",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a Photo…"
+          }
+        }
+      }
+    },
     "Opening the photo" : {
       "comment" : "Shown while a chosen photo opens",
       "localizations" : {
@@ -1636,6 +1647,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "To save, allow Primer to add photos in Settings, under Privacy."
+          }
+        }
+      }
+    },
+    "Tools" : {
+      "comment" : "The menu with one item for each tool",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tools"
           }
         }
       }

@@ -57,6 +57,7 @@ struct EditorScreen: View {
                 }
         }
         .navigationBarBackButtonHidden(true)
+        .focusedSceneValue(\.editorFocus, EditorFocus(model: model, place: place))
         #if os(iOS)
             // A double tap on Apple Pencil takes back the last change, next to every finger
             // gesture, which stays as it is.
