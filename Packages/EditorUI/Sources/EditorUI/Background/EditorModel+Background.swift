@@ -36,7 +36,7 @@ extension EditorModel {
     }
 
     /// Chooses what happens behind the people, or keeps the original background with nil.
-    func choose(_ choice: BackgroundChoice?) {
+    func chooseBackground(_ choice: BackgroundChoice?) {
         var recipe = history.current
         recipe.background.choice = choice
         change(to: recipe)
@@ -53,7 +53,7 @@ extension EditorModel {
         // Without a recent edit, the photo is only kept while the editor is open.
         let name = recentEdit.flatMap { try? recentEdits.addBackground(data, to: $0) } ?? UUID()
         await renderer.useBackgroundPhoto(data, named: name)
-        choose(.photo(name))
+        chooseBackground(.photo(name))
     }
 
     /// Gives the renderer the background photo of a continued edit.

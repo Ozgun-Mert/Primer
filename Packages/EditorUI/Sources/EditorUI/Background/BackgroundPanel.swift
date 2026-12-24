@@ -17,13 +17,13 @@ struct BackgroundPanel: View {
             } else {
                 ChoiceGrid {
                     choiceButton("None", isChosen: model.backgroundChoice == nil) {
-                        model.choose(nil)
+                        model.chooseBackground(nil)
                     }
                     choiceButton("Blur", isChosen: model.backgroundChoice == .blur) {
-                        model.choose(.blur)
+                        model.chooseBackground(.blur)
                     }
                     choiceButton("Colour", isChosen: isColour) {
-                        if !isColour { model.choose(.colour(.white)) }
+                        if !isColour { model.chooseBackground(.colour(.white)) }
                     }
                     BackgroundPhotoButton(model: model, isChosen: isPhoto)
                 }
