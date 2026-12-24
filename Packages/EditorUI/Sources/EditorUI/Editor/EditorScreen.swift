@@ -37,6 +37,9 @@ struct EditorScreen: View {
                         ScrollView {
                             panel.padding(.vertical, 8)
                         }
+                        // The soft fade at the scroll view's edges lowered the contrast of the
+                        // controls there below what the accessibility audit allows.
+                        .scrollEdgeEffectHidden(true, for: .all)
                         EditorToolBar(model: model, isWide: true)
                     }
                     .frame(width: Self.toolsWidth)
